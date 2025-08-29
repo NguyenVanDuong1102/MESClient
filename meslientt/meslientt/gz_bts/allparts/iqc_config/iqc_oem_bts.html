@@ -1,0 +1,47 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-primary">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;IQC OEM BTS</th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <button type="button" id="iqc_oem_bts_btn_refresh" class="btn btn-primary">
+                        <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                        Refresh
+                    </button>
+
+                    <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                        <fieldset>
+                            <div class="form-group">
+                                <label class="control-label col-lg-1 text-bold">GRN:</label>
+                                <div class="col-lg-5">
+                                    <input id="iqc_oem_bts_grn" type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-lg-1 text-bold">TR_SN:</label>
+                                <div class="col-lg-5">
+                                    <input id="iqc_oem_bts_trsn" type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                <div class="col-lg-5">
+                                    <textarea id="iqc_oem_bts_message" readonly rows="2" cols="5" class="form-control text-bold" placeholder="Message">PLEASE SCAN GRN.</textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div id="iqc_oem_bts_div_data_table" class="panel-body">
+            <table id="iqc_oem_bts_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped">
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_oem_bts.js"></script>

@@ -1,0 +1,101 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;SMT SN Scan | Line: <label id="smt_sn_scan_txt_line"></label> - Station: <label id="smt_sn_scan_txt_station"></label></th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <button type="button" id="smt_sn_scan_btn_config_line" class="btn btn-primary" data-target="#smt_sn_scan_config_line_modal" data-toggle="modal">
+                        <i class="icon-pencil7" style="padding-right: 4px;"></i>
+                        Config line
+                    </button>
+
+                    <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                        <fieldset>
+                            <div class="form-group">
+                                <label class="control-label col-lg-1 text-bold">DATA SCAN:</label>
+                                <div class="col-lg-5">
+                                    <input id="smt_sn_scan_data_scan" type="text" class="form-control">
+                                </div>
+
+                                <label class="control-label col-lg-1 text-bold">WO:</label>
+                                <div class="col-lg-5">
+                                    <input id="smt_sn_scan_wo" class="form-control" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-lg-1 text-bold">SN:</label>
+                                <div class="col-lg-5">
+                                    <input id="smt_sn_scan_sn" type="text" class="form-control">
+                                </div>
+
+                                <label class="control-label col-lg-1 text-bold">INPUT QTY:</label>
+                                <div class="col-lg-5">
+                                    <input id="smt_sn_scan_input_qty" class="form-control" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                <div class="col-lg-5">
+                                    <textarea id="smt_sn_scan_message" readonly rows="1" cols="5" class="form-control text-bold"></textarea>
+                                </div>
+
+                                <label class="control-label col-lg-1 text-bold">TARGET QTY:</label>
+                                <div class="col-lg-5">
+                                    <input id="smt_sn_scan_input_target_qty" class="form-control" readonly>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+
+                    <div id="smt_sn_scan_div_data_table_material">
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="smt_sn_scan_config_line_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIG LINE</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LINE:</label>
+						<div class="col-sm-9">
+                            <select id="smt_sn_scan_line" class="form-control">
+                                <option value=""></option>
+                            </select>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION:</label>
+						<div class="col-sm-9">
+                            <select id="smt_sn_scan_station" class="form-control">
+                                <option value=""></option>
+                            </select>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="smt_sn_scan_btn_confirm" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/smt_process/smt_sn_scan.js"></script>

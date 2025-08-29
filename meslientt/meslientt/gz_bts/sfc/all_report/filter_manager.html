@@ -1,0 +1,203 @@
+<div class="panel panel-flat" id="filter_manager_mainForm">
+    <table class="table table-bordered table-striped table-hover table-lg">
+        <tr class="border-double active">
+            <th colspan="6" style="font-size: 20px">
+                <div style="display: flex; align-items: center;">
+                    <i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+                    <span id="filter_manager_function_name" style="white-space: nowrap;">Function name</span>
+                    <marquee style="WIDTH: 500px; margin-left: 100px;" scrolldelay="100">
+                        <img src="assets\images\gg.gif" width="30px" height="20px" />&nbsp;
+                        <font color="#ff0000" style="font-size: 15px;">Welcome to Cloud MES SFC 3.0</font>
+                    </marquee>
+                </div>
+            </th>
+
+
+            <a href="gz_bts/sfc/sop/filter_manager.pdf" target="_blank"
+                style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left"
+                data-popup="tooltip-custom">
+                <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+            </a>
+
+            <script>
+                $('[data-popup=tooltip-custom]').tooltip({
+                    template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                });
+            </script>
+        </tr>
+    </table>
+
+    <div id="myPanel" class="panel panel-flat">
+        <div class="panel-heading">
+            <div class="heading-title">
+                <ul class="icons-list">
+                    <li><a href="#" id="collapseBtn"><i class="icon-circle-up2"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="row" style="display: flex;">
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center" style="width: 100%;" type="button">WORKORDER
+                                NO</button>
+                        </span>
+                        <input class="form-control" id="filter_manager_WO">
+
+                        </input>
+                    </div>
+                </div>
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center" style="width: 100%;" type="button">Date
+                                From</button>
+                        </span>
+                        <div>
+                            <input id="filter_manager_txtDateFrom" type="text" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center" style="width: 100%;" type="button">Date
+                                To</button>
+                        </span>
+                        <div>
+                            <input id="filter_manager_txtDateTo" type="text" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center text-center" style="width: 100%;"
+                                type="button">SKUNO</button>
+                        </span>
+                        <div id="filter_manager_div_cbb_skuno">
+                            <select class="select-search" id="filter_manager_cbbSKUNO" data-width="100%">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="display: flex;">
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center text-center" style="width: 100%;"
+                                type="button">EMP_NO</button>
+                        </span>
+                        <input class="form-control" id="filter_manager_EMP" value="ALL" required>
+                        </input>
+                    </div>
+                </div>
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center text-center" style="width: 100%;"
+                                type="button">STATION_NO</button>
+                        </span>
+                        <input class="form-control" id="filter_manager_StationNo" value="ALL" required>
+                        </input>
+                    </div>
+                </div>
+                <div class="form-group col-sm-3" style="padding-left: 10px;">
+                    <div class="input-group">
+                        <span class="input-group-btn span-custom-width">
+                            <button class="btn btn-grey-500 text-center text-center" style="width: 100%;"
+                                type="button">STATION_NAME</button>
+                        </span>
+                        <input class="form-control" id="filter_manager_StationName" value="ALL" required>
+                        </input>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <button id="filter_manager_btnSearch" style="width: 50%;"
+                        class="btn btn-primary text-center d-block">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-flat hidden" id="filter_manager_panel_1">
+    <div class="panel-heading">
+        <h6 class="panel-title">FILTER REPORT</h6>
+        <div class="heading-elements">
+            <ul class="icons-list">
+                <li><a data-action="collapse"></a></li>
+                <li><a data-action="close"></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="panel-body">
+        <div id="filter_manager_div_table_1">
+            <table id="filter_manager_show_data_1"
+                class="table  table-bordered ">
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Bắt sự kiện click trên nút collapse
+        $("#collapseBtn").click(function () {
+            // Đảo ngược trạng thái collapse bằng cách thêm hoặc xóa lớp 'collapsed'
+            $("#myPanel").toggleClass("collapsed");
+            // Cập nhật biểu tượng icon
+            var $icon = $(this).find('i');
+            if ($("#myPanel").hasClass("collapsed")) {
+                $icon.removeClass('icon-circle-up2').addClass('icon-circle-down2');
+            } else {
+                $icon.removeClass('icon-circle-down2').addClass('icon-circle-up2');
+            }
+        });
+    });
+    // Hàm để định dạng thời gian thành 'YYYY/MM/DD HH24:MI:SS'
+    function filter_manager_getCurrentDate() {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = (now.getMonth() + 1).toString().padStart(2, '0');
+        var day = now.getDate().toString().padStart(2, '0');
+        var dateTime = year + '-' + month + '-' + day;
+        return dateTime;
+    }
+
+    // Lấy thẻ input "DateFrom" và "DateTo"
+    var dateFromInput = document.getElementById("filter_manager_txtDateFrom");
+    var dateToInput = document.getElementById("filter_manager_txtDateTo");
+
+    // Thiết lập giá trị mặc định cho các trường "DateFrom" và "DateTo" khi trang được tải
+    dateFromInput.value = filter_manager_getCurrentDate() + ' 00:00';
+    dateToInput.value = filter_manager_getCurrentDate() + ' 23:59';
+</script>
+<style>
+    .panel-body {
+        display: block;
+        /* Hiển thị nội dung của panel mặc định */
+    }
+
+    .collapsed .panel-body {
+        display: none;
+        /* Ẩn nội dung của panel khi nó được thu gọn */
+    }
+
+    .span-custom-width {
+        min-width: 110px;
+    }
+</style>
+
+
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_select2.js"></script>
+<!-- /theme JS files -->
+
+<script type="text/javascript" src="gz_bts/sfc/all_report/filter_manager.js"></script>

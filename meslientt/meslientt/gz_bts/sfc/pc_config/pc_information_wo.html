@@ -1,0 +1,179 @@
+<div class="panel panel-flat">
+	<table class="table table-striped table-hover table-lg" style="border-collapse: collapse;width: 100%;">
+		<tr class="border-double active">
+			<td style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="pc_information_wo-function-name">Function name</span>		
+				<a href="gz_bts/sfc/sop/pc_information_wo.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>
+			</td>
+			<td>
+				
+			</td>	
+			<td></td>
+			<td></td>
+			<td></td>
+		</tr>
+		<tr id="pc_information_wo_AreaTypeInput" class="border-double active" >
+			<td >
+			</td>
+			<td></td>
+			<td></td>
+			<td></td>
+			<td >
+				<div class="input-group">
+                    <div class="has-feedback has-feedback-left">
+                        <input type="text" id="pc_information_wo_input_skuno" class="form-control input-xlg" placeholder="Search by WORKORDER" maxlength="12">
+                        <div class="form-control-feedback">
+                            <i class="icon-search4 text-muted text-size-base"></i>
+                        </div>
+                    </div>
+                    <div class="input-group-btn">
+                        <button type="submit" id="pc_information_wo_btnSearch" class="btn btn-primary btn-xlg">Search</button>
+                    </div>
+                </div>
+			</td>
+			
+		</tr>
+		<tr id="pc_information_wo_AreaShowDetail" class="border-double active" style="display: none;">
+			<td colspan="1">
+				<div class="input-group" style="position: relative; text-align: center;">
+					<div style="position: absolute; left: 0; top: 50%; transform: translateY(-50%);font-size: 20px;">
+						<a href="#" id="pc_information_wo_reload"
+							data-original-title="Back to main function" data-placement="bottom"
+							data-popup="tooltip-custom"><i class="icon-arrow-left7"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+						</a>
+					</div>
+					<div style="margin-left: 30px;">
+						<span style="vertical-align: middle; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold;">Work Order Status Report</span>
+					</div> 
+				</div>
+			</td>
+			<td colspan="12">
+				<table class="table" style="border-collapse: collapse; width: 100%;table-layout: auto;">
+					<tr>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;color: rgba(32, 149, 160, 0.953);">WORKORDER</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">FactoryID</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">Closed</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">Shift</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+					</tr>
+					<tr>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">SKU NO</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">WO Qty</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">Close Date</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">	 Assign Date: </td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+					</tr>
+					<tr>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">SKU VER</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">Finished Qty</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td class="text-primary-300" style="border: 1px solid #000; padding: 8px;">Line</td>
+						<td name="pc_information_wo_data" style="border: 1px solid #000; padding: 8px;">______</td>
+						<td style="border: 1px solid #000; padding: 8px;"></td>
+						<td style="border: 1px solid #000; padding: 8px;"></td>
+					</tr>
+				</table>
+			</td>
+			
+			
+		</tr>
+	</table>
+	<div id="pc_information_wo_div_table">
+		<table id="pc_information_wo_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+			<!-- Content auto load from API response -->
+			
+			<!-- /Content auto load from API response -->
+		</table>
+	</div>
+</div>
+
+<!-- Update modal -->
+<div id="pc_information_wo_show_data-update-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Edit WORKORDER status</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">WORKORDER NO:</label>
+						<div class="col-sm-9">
+							<input id="pc_information_wo_WORKORDERNO-u" type="text" class="form-control" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">WORKORDER TYPE:</label>
+						<div class="col-sm-9">
+							<select id="pc_information_wo_WORKORDERTYPE-u"  class="form-control">								 
+								<option value="REGULAR" >REGULAR</option>	
+								<option value="REWORK" >REWORK</option>															
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO:</label>
+						<div class="col-sm-9">
+							<input id="pc_information_wo_SKUNO-u" type="text" class="form-control" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO VERSION:</label>
+						<div class="col-sm-9">
+							<input id="pc_information_wo_SKUVERSION-u" type="text" class="form-control">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ROUTEID:</label>
+						<div class="col-sm-9">
+							<input id="pc_information_wo_ROUTEID-u" type="text" class="form-control">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">WORKORDER QTY:</label>
+						<div class="col-sm-9">
+							<input id="pc_information_wo_WORKORDERQTY-u" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FINISHED QTY:</label>
+						<div class="col-sm-9">
+							<input id="pc_information_wo_FINISHEDQTY-u" type="text" class="form-control" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">CLOSED:</label>
+						<div class="col-sm-9">
+							<select id="pc_information_wo_CLOSED-u"  class="form-control">								 
+								<option value="1" >1</option>
+								<option value="0" >0</option>								
+							</select>
+						</div>
+					</div>
+				
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="pc_information_wo_btnCancelUpdate" type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="pc_information_wo_btnSaveUpdate" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Update modal -->
+
+
+<!--script type="text/javascript" src="scripts/pages/form_search.js"></script-->
+<script type="text/javascript" src="gz_bts/sfc/pc_config/pc_information_wo.js"></script>
+

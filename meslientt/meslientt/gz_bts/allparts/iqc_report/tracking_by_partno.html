@@ -1,0 +1,59 @@
+<div class="panel panel-flat" id="mainForm">
+    <table class="table table-striped table-hover table-lg">
+        <tr class="border-double active">
+            <th colspan="6" style="font-size: 20px">
+                <div style="display: flex; align-items: center;">
+                    <i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+                    <span id="function_name" style="white-space: nowrap;" class=" tracking-by-partno ">Function name</span>
+                    <marquee style="WIDTH: 500px; margin-left: 100px;" scrolldelay="100">
+                        <img src="assets/images/gg.gif" width="30px" height="20px" />&nbsp;
+                        <font color="#ff0000" style="font-size: 15px;">Welcome to Cloud MES APS 3.0</font>
+                    </marquee>
+                </div>                
+            </th>
+        </tr>
+    </table>
+    <div class="row" style="padding-top: 20px;">
+        <div class="form-group col-lg-3" style="padding-left: 30px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">KP_NO</button>
+                </span>
+                <div>
+                    <input id="txtKP_NO" type="text" class="form-control tracking-by-partno typeahead-basic-for-kp_no" placeholder="Example: P488210" maxlength="30" style="float: none;">
+                </div>
+            </div>      
+        </div> 
+        <div class="form-group col-lg-3" style="padding-left: 30px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">DATE_CODE</button>
+                </span>
+                <div>
+                    <input id="txtDATE_CODE" type="text" class="form-control  tracking-by-partno typeahead-basic-for-date_code" placeholder="Example: 20211020" maxlength="30" style="float: none;">
+                </div>
+            </div>      
+        </div>  
+        <div class="form-group col-lg-3" style="padding-left: 30px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">MFR_CODE</button>
+                </span>
+                <div>
+                    <input id="txtMFR_CODE" type="text" class="form-control  tracking-by-partno typeahead-basic-for-mfr_code" placeholder="Example: E3" maxlength="30" style="float: none;">
+                </div>
+            </div>      
+        </div>        
+        <div class="form-group col-lg-2">
+            <button id="btnSearch" class="btn btn-primary d-block tracking-by-partno">Query</button>
+        </div>
+    </div>
+    
+    <div id="div_table" class=" tracking-by-partno">
+        <table id="show_data" class="table table-bordered tracking-by-partno">
+            <!-- Content auto load from API response -->
+        </table>
+    </div>
+</div>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/typeahead/typeahead.bundle.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/iqc_report/tracking_by_partno.js"></script>

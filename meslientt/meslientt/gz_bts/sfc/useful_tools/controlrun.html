@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CONTROLRUN</title>
+    <link href="assets/css/useful_tools/controlrun.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+
+    <script type="text/javascript" src="assets/js/pages/form_checkboxes_radios.js"></script>
+
+    <!-- Core JS files -->
+    <script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script>
+    <script type="text/javascript" src="assets/js/core/libraries/bootstrap.min.js"></script>
+    <!-- /core JS files -->
+</head>
+
+<body >
+    <!-- Basic layout-->
+    <form action="#">
+        <div class="panel panel-flat ">
+            <div class="panel-heading">
+                <h5 class="panel-title">CONTROLRUN</h5>
+                <div class="heading-elements">
+                    <ul class="icons-list">
+                        <li><a data-action="collapse"></a></li>
+                        <li><a data-action="reload"></a></li>
+                        <li><a data-action="close"></a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="panel-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="panel panel-default col-xs-12 no-padding">
+                                <div class="panel-heading leftInfor">
+                                    <span id="spMENU"> MENU </span>
+                                </div>
+                                <div class="panel-body no-padding">
+                                    <div class="form-group radMenu">
+                                        <div class="radio">
+                                            <label>
+                                                <input id="rdByWO" name="group1" type="radio" checked ="checked">
+                                                By WO
+                                            </label>
+                                        </div>
+        
+                                        <div class="radio" >
+                                            <label>
+                                                <input id="rdBySSN" name="group1" type="radio" >
+                                                By SSN
+                                            </label>
+                                        </div>                                          
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="panel panel-default col-xs-12 no-padding">
+                                <div class="panel-heading leftInfor">
+                                    <span id="spStation"> INFORMATION </span>
+                                </div>
+    
+                                <div class="panel-body no-padding" style="font-size: 18px;">
+                                    <div class="col-xs-10 col-xs-offset-1 no-padding" id="outputsite">
+                                        <div class="row lablelInfor">
+                                            <div class="form-group" view-group="EventPoint" >
+                                                <div class="col-xs-5"> <label class="control-label ">Event Point:</label></div>                                               
+                                                <div class="col-xs-7">
+                                                    <span id="txtEventPoint" class="form-control-static">CONTROLRUN</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row lablelInfor">
+                                            <div class="form-group" view-group="StationType" >
+                                                <div class="col-xs-5">
+                                                    <label  class="control-label ">Station Type:</label>
+                                                </div>                                              
+                                                <div class="col-xs-7">
+                                                    <span id="txtStationType" class="form-control-static">EVENPOINT</span>
+                                                </div>
+                                            </div>  
+                                        </div>
+                                         
+                                        <div class="row lablelInfor">
+                                            <div class="form-group" view-group="User" >
+                                                <div class="col-xs-5"><label class="control-label ">User:</label></div>                                            
+                                                <div class="col-xs-7">
+                                                    <span id="txtUser" class="form-control-static">N/A</span>
+                                                </div>
+                                            </div> 
+                                        </div>
+                                       
+                                        <div class="row lablelInfor">
+                                            <div class="form-group" view-group="Line" >
+                                                <div class="col-xs-5"><label  class="control-label ">Line:</label></div>                                               
+                                                <div class="col-xs-7">
+                                                    <span id="txtLine" class="form-control-static">LINE1</span>
+                                                </div>
+                                            </div>  
+                                        </div>
+                                        
+                                       <div class="row lablelInfor">
+                                            <div class="form-group" view-group="Shift" >
+                                                <div class="col-xs-5"><label  class="control-label ">Shift:</label></div>                                              
+                                                <div class="col-xs-7">
+                                                    <span id="txtShift" class="form-control-static">SHIFT1</span>
+                                                </div>
+                                            </div> 
+                                       </div>     
+
+                                       <div class="row lablelInfor">
+                                            <div class="form-group" view-group="Shift" >
+                                                <div class="col-xs-5"><label  class="control-label ">IP:</label></div>                                              
+                                                <div class="col-xs-7">
+                                                    <span id="txtIP" class="form-control-static">IP</span>
+                                                </div>
+                                            </div> 
+                                        </div>  
+                                       
+                                       <div class="row lablelInfor">
+                                        <div class="form-group" view-group="Shift" >
+                                            <div class="col-lg-2"><label  class="control-label ">API:</label></div>                                              
+                                            <div class="col-lg-10">
+                                                <span id="txtAPI" class="form-control-static">API</span>
+                                            </div>
+                                        </div> 
+                                   </div>  
+                                    </div>                                                                                                                                                                          
+                                </div>
+                            </div>
+                        </div>    
+                        <div class="col-md-9"> 
+                            <div class="row">
+                                <button id="btnNew" type="button" class="btn btn-success button"><i class="fa fa-plus-square"></i> NEW</button>
+                                <button id="btnSave" type="button" class="btn btn-info button" ><i class="fa fa-save" ></i>SAVE</button>
+                            </div>   
+                            <div class="row">
+                                <div class="panel panel-default col-xs-12 no-padding">
+                                    <div class="panel-heading leftInfor" set-lan="html:StationInput">INPUT</div>
+                                    <div class="panel-body no-padding">
+                                        <div class="col-xs-12 no-padding" id="toolsite"></div>
+                                        <div class="panel-body no-padding control">
+                                            <div class="col-xs-6 no-padding" id="inputsite">
+                                                <div class="form-group" id="cl">
+                                                    <label id="lblCTRNO" for="" class="col-xs-2 control-label text-right">CTR-NO:</label>
+                                                    <div class="col-xs-9">
+                                                        <input id="txtCTRNO" name="txtCTRNO" type="text" class="form-control" placeholder="" value=""   onblur="this.setAttribute('readonly', true);" readonly="true">
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 no-padding" id="inputsite">
+                                                    <div class="form-group" view-group="" id="clWO">
+                                                        <label id="lblWO" for="" class="col-xs-2 control-label text-right">WO:</label>
+                                                        <div class="col-xs-9">
+                                                            <input id="txtWoOrSN" name="WO" type="text" class="form-control" placeholder="" value="" onfocus="this.removeAttribute('readonly'); " onblur="this.setAttribute('readonly', true);" readonly="true">
+                                                        </div>
+                                                    </div>
+                                                </div>                                                                                             
+                                            </div>
+                                            <div class="col-xs-6 no-padding" id="inputsite">
+                                                <div class="col-xs-12 no-padding" id="inputsite">
+                                                    <div id="clSkuno" class="form-group" view-group="">
+                                                        <label for="" class="col-xs-2 control-label text-right">SKUNO:</label>
+                                                        <div class="col-xs-9">
+                                                            <input id="" name="txtSkuno" type="text" class="form-control" placeholder="" value=""  onblur="this.setAttribute('readonly', true);" readonly="true">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-xs-12 no-padding" id="inputsite">
+                                                    <div class="form-group" view-group="" id="clStation" >
+                                                        <label for="" class="col-xs-2 control-label text-right">STATION:</label>
+                                                        <div class="col-xs-9">
+                                                            <input id="txtStation" name="Station" type="text" class="form-control" placeholder=" " value="" onfocus="this.removeAttribute('readonly'); " onblur="this.setAttribute('readonly', true);" readonly="true">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <div class="row">
+                                <div class="panel panel-default col-xs-12 no-padding">
+                                    <div class="panel-heading leftInfor"  set-lan="html:StationInput">CONTROL</div>
+                                    <div class="panel-body no-padding">
+                                        <div class="col-md-6 no-padding" >
+                                            <div class="form-group control" >
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input id="rdSelectALL" name="group2" type="radio"  >
+                                                        Sellect All
+                                                    </label>
+                                                </div>  
+                                                <div class="radio-inline" style="margin-left:100px">
+                                                    <label>
+                                                        <input id="rdCancelSelect" name="group2" type="radio" checked="checked">
+                                                        Cancel Sellect
+                                                    </label>
+                                                </div>                                                                                 
+                                            </div>
+                                            <div class="form-group listSN">  
+                                                <ul id="checkboxListSN">
+                                                    <!-- <div class="checkbox">
+                                                        <label>
+                                                            <input type="checkbox" class="styled" checked="checked">
+                                                            Checked styled
+                                                        </label>
+                                                    </div>
+            
+                                                    <div class="checkbox">
+                                                        <label>
+                                                            <input type="checkbox"  class="styled">
+                                                            Unchecked styled
+                                                        </label>
+                                                    </div>                                               
+            
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox" disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                     <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox"  disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox"  disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox"  disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox" disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox" disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div> -->
+                                               </ul>                                                                                        
+                                            </div>
+                                            <div class="form-group" style="margin-top: auto; margin-bottom: 0px !important;">
+                                                <div class="col-md-6">
+                                                    <div class="col-xs-2"><label  class="control-label ">QTY: </label></div>                                              
+                                                    <div class="col-xs-10">
+                                                        <span id="txtQTY" class="form-control-static">0</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="col-xs-6"><label  class="control-label selectQTY">Select QTY: </label></div>                                              
+                                                    <div class="col-xs-6">
+                                                        <span id="txtSelectQTY" class="form-control-static">0</span>
+                                                    </div>
+                                                </div>                                          
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 no-padding" >
+                                            <div class="form-group control" >
+                                                <div class="radio-inline">
+                                                    <label>
+                                                        <input name="group3" type="radio"  checked="checked">
+                                                        Right point
+                                                    </label>
+                                                </div>  
+                                                <div class="radio-inline" >
+                                                    <label>
+                                                        <input name="group3" type="radio" >
+                                                        Hold wip
+                                                    </label>
+                                                </div>                                                                                 
+                                            </div>
+                                            <div class="panel-heading rightpoint" set-lan="html:StationInput">Control Point</div>
+                                            <div class="form-group listControlPoint" >
+                                                <ul id="listControlPoint">
+                                                    <!-- <div class="checkbox">
+                                                        <label>
+                                                            <input type="checkbox"  checked="checked">
+                                                            Checked styled
+                                                        </label>
+                                                    </div>
+            
+                                                    <div class="checkbox">
+                                                        <label>
+                                                            <input type="checkbox" >
+                                                            Unchecked styled
+                                                        </label>
+                                                    </div>                                               
+            
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox"  disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox"  disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div>
+                                                    <div class="checkbox disabled">
+                                                        <label>
+                                                            <input type="checkbox"  disabled="disabled">
+                                                            Disabled styled
+                                                        </label>
+                                                    </div> -->
+                                                </ul>                                            
+                                                
+                                            </div>
+                                            <div class="panel-heading rightpoint" set-lan="html:StationInput">Reason</div>                                           
+                                            <div class="form-group reason">
+                                                <div>
+                                                    <textarea rows="1" cols="5" class="form-control" placeholder="Reason"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                   </div>
+                                </div>
+                                
+                            </div> 
+                            <div class="row">
+                                <div class="panel panel-default col-xs-12 no-padding">
+                                    <div class="panel-heading message"  set-lan="html:StationMessage"><marquee direction="right"><i id="txtMsg" >Created by BTS IT_MES</i></marquee></div>
+                                    <div class="panel-body no-padding" id="messagesite">
+                                        <table class="table table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th class="col-md-1">#</th>
+                                                    <th class="col-md-1">Type</th>
+                                                    <th class="col-md-9">Message</th>
+                                                    <th class="col-md-1"></th>
+                
+                                                </tr>
+                                            </thead>
+                                            <tbody id="showtable"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>       
+                            
+                        </div>
+                        
+                    </div>
+                </div>               
+            </div>
+        </div>
+    </form>
+    <!-- /basic layout -->
+</body>
+</html>
+
+<script type="text/javascript" src="gz_bts/sfc/useful_tools/controlrun.js"></script>
+
+<script type="text/javascript" src="scripts/pages/form_search.js"></script>
+

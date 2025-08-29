@@ -1,0 +1,22 @@
+{
+    "chatbot": {
+        "start": "你好！\n请输错错误代码以检查解决方案",
+        "error1": "对不起，我只能回答与MES系统错误代码相关的问题",
+        "error2": "该错误代码在系统中不存在，请检查！",
+        "title": "MES 小助手",
+        "input_message": "输入消息..."    
+    },
+    "nav": {
+        "category": {
+            "main": "Main",
+            "form": "Forms",
+            "appearance": "Appearance",
+            "layout": "Layout",
+            "options": "Layout options",
+            "datavis": "Data visualization",
+            "extensions": "Extensions",
+            "tables": "Tables",
+            "pages": "Page kits"
+        }
+    }
+}

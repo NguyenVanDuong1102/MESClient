@@ -1,0 +1,63 @@
+<div id="main-content" class="SHOW-AOI-TITUATION">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px">
+                        <i class="icon-paragraph-justify3" style="font-size: 19px;"></i>   
+                        <span id="function_name" class="SHOW-AOI-TITUATION"></span>
+                    </th>
+                </tr>
+                <tr class="border-double active">
+                    <td>
+                        <div class="form-row" style="display: flex; align-items: center; gap: 15px; padding: 10px;">
+                            <!-- DATE FROM -->
+                            <div class="input-group" style="flex: 1; min-width: 200px;">
+                                <label class="control-label" for="txtDateFrom" style="font-weight: bold; margin-bottom: 5px;">DATE FROM:</label>
+                                <input type="date" id="txtDateFrom" class="form-control SHOW-AOI-TITUATION" value="">
+                            </div>
+                            <!-- DATE TO -->
+                            <div class="input-group" style="flex: 1; min-width: 200px;">
+                                <label class="control-label" for="txtDateTo" style="font-weight: bold; margin-bottom: 5px;">DATE TO:</label>
+                                <input type="date" id="txtDateTo" class="form-control SHOW-AOI-TITUATION" value="">
+                            </div>
+                            <!-- STATION -->
+                            <div class="input-group" style="flex: 1; min-width: 150px;">
+                                <label class="control-label" for="cbbStation" style="font-weight: bold; margin-bottom: 5px;">STATION:</label>
+                                <select class="select-search SHOW-AOI-TITUATION form-control" id="cbbStation">
+                                    <option value="ALL" selected>ALL</option>
+                                    <option value="AOI2">AOI2</option>
+                                    <option value="AOI4">AOI4</option>
+                                    <option value="BST">BST</option>
+                                </select>
+                            </div>
+                            <!-- FACTORY (LINE) -->
+                            <div class="input-group" style="flex: 1; min-width: 150px;">
+                                <label class="control-label" for="cbbLine" style="font-weight: bold; margin-bottom: 5px;">FACTORY:</label>
+                                <select class="select-search SHOW-AOI-TITUATION form-control" id="cbbLine">
+                                    <option value="ALL" selected>ALL</option>
+                                    <option value="A01">A01</option>
+                                    <option value="B01">B01</option>
+                                </select>
+                            </div>
+                            <!-- SEARCH BUTTON -->
+                            <div class="input-group" style="flex: 0;">
+                                <button type="button" id="btnSearch" class="btn btn-primary SHOW-AOI-TITUATION" style="margin-top: 25px;">
+                                    <i class="icon-folder-search" style="padding-right: 4px;"></i>
+                                    SEARCH
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="div_data_table" class="panel-body SHOW-AOI-TITUATION">
+            <table id="data_table_wrapper" class="table SHOW-AOI-TITUATION table-bordered">
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/sfc/all_report/show_aoi_tituation.js"></script>

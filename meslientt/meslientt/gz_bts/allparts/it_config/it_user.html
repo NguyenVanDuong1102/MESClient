@@ -1,0 +1,297 @@
+<div id="main-content"><div class="col-md">
+	<div class="panel panel-success">
+		<table class="table table-bordered table-striped table-hover table-lg">
+			<tbody>
+				<tr class="border-double active">
+					<th style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;IT User</th>
+				</tr>
+				<tr class="border-double active">
+					<td>
+						<a href="#" data-original-title="Add new user" data-target="#it_user_add_new_user_modal" data-toggle="modal" data-placement="bottom" data-popup="tooltip-custom"><i id="it_user_btn_add_new_user" class="icon-add"></i></a>
+						<a href="#" data-original-title="Copy permission" data-target="#it_user_copy_permission_modal" data-toggle="modal" data-placement="bottom" data-popup="tooltip-custom" style="margin-left: 30px;"><i id="it_user_btn_copy_permission" class="icon-users2"></i></a>
+						<!-- <a href="#" id="it_user_btn_confirm_account" data-original-title="Confirm new accounts" data-placement="bottom" data-popup="tooltip-custom" style="margin-left: 30px;"><i class="icon-checkbox-checked2"></i></a> -->
+						<a href="#" data-original-title="Refresh" data-placement="bottom" data-popup="tooltip-custom" style="margin-left: 30px;"><i id="it_user_btn_refresh" class="icon-rotate-cw3"></i></a>
+					</td>
+				</tr>
+
+				<tr class="active">
+					<td id="it_user_td_confirm" style="display: none;">
+						<div>
+							<div class="form-group col-lg-2">
+								<button type="button" id="it_user_btn_approval" class="form-control btn bg-success-400 btn-labeled">
+									<b><i class=" icon-checkmark4"></i></b>
+									Approval
+								</button>								
+							</div>	
+							<div class="form-group col-lg-2">
+								<button type="button" id="it_user_btn_reject" class="form-control btn bg-danger-400 btn-labeled">
+									<b><i class="icon-cross2"></i></b>
+									Reject
+								</button>
+							</div>
+						</div>									
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<div id="it_user_div_data_table" class="">
+			<table id="it_user_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+			</table>
+		</div>
+	</div>
+</div>
+
+<!-- Add new user modal -->
+<div id="it_user_add_new_user_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-success">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">ADD NEW USER</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="it_user_emp_no" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_NAME:</label>
+						<div class="col-sm-9">
+							<input id="it_user_emp_name" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DPT_NAME:</label>
+						<div class="col-sm-9">
+							<input id="it_user_dpt_name" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_PASSWORD:</label>
+						<div class="col-sm-9">
+							<input id="it_user_password" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMAIL:</label>
+						<div class="col-sm-9">
+							<input id="it_user_email" type="text" class="form-control" maxlength="50">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="it_user_btncancel_1" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="it_user_btnconfirm_1" type="button" class="btn btn-success" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Edit user modal -->
+<div id="it_user_data_table-update-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">EDIT USER</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="it_user_emp_no_1" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_NAME:</label>
+						<div class="col-sm-9">
+							<input id="it_user_emp_name_1" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DPT_NAME:</label>
+						<div class="col-sm-9">
+							<input id="it_user_dpt_name_1" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_PASSWORD:</label>
+						<div class="col-sm-9">
+							<input id="it_user_password_1" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMAIL:</label>
+						<div class="col-sm-9">
+							<input id="it_user_email_1" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FLOOR:</label>
+						<div class="col-sm-9">
+							<input id="it_user_floor" type="text" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="it_user_btncancel_2" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="it_user_btnconfirm_2" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Delete user modal -->
+<div id="it_user_data_table-delete-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM DELETE</h5>
+			</div>
+
+			<div class="modal-body">
+				Are you sure you want to delete this user?
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+				<button id="it_user_btnconfirm_3" type="button" class="btn btn-danger" data-dismiss="modal">Yes</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Copy permission modal -->
+<div id="it_user_copy_permission_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">COPY PERMISSION</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SOURCE USER:</label>
+						<div class="col-sm-9">
+							<input id="it_user_source_user" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TARGET USER:</label>
+						<div class="col-sm-9">
+							<textarea id="it_user_target_user" rows="5" cols="5" class="form-control" placeholder="Multiple users separate with ; ( Example: V0000000;V0000001;V0000002 )"></textarea>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PERMISSION TABLE:</label>	
+						&nbsp;&nbsp;
+						<label class="radio-inline">
+							<input type="radio" name="radio-unstyled-inline-left" id="it_user_rd_c_mes_privilege" checked="checked">
+							MES1.C_MES_PRIVILEGE
+						</label>
+						<label class="radio-inline">
+							<input type="radio" name="radio-unstyled-inline-left" id="it_user_rd_c_ap_config">
+							MES1.C_AP_CONFIG
+						</label>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="it_user_btnconfirm_4" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Edit permission modal -->
+<div id="it_user_edit_permission_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog modal-full">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<h5 class="modal-title">EDIT PERMISSION</h5>
+				<!-- <form class="form-horizontal">
+					<div class="form-group" style="margin-top: 20px;">
+						<label class="text-semibold control-label col-sm-1">PERMISSION TABLE:</label>
+						&nbsp;&nbsp;
+						<label class="radio-inline">
+							<input type="radio" name="radio-unstyled-inline-left" id="it_user_rd_c_mes_privilege_permission" checked="checked">
+							MES1.C_MES_PRIVILEGE
+						</label>
+						<label class="radio-inline">
+							<input type="radio" name="radio-unstyled-inline-left" id="it_user_rd_c_ap_config_permission">
+							MES1.C_AP_CONFIG
+						</label>
+					</div>
+				</form> -->
+			</div>
+			<div class="modal-body" id="it_user_div_permission_data_table">
+				<table id="it_user_permission_data_table" class="table table-bordered">					
+				</table>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CLOSE</button>
+				<button id="it_user_btnconfirm_5" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!--Reason reject modal-->
+<div id="it_user_reject_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Input reason reject account</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form_group">
+						<label class="text-bold">Reason reject:</label>
+						<textarea class="form-control text-bold" id="it_user_text_reason" cols="5" rows="4" wrap="hard" maxlength="300"></textarea>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="it_user_btn_confirm_reject" type="button" class="btn btn-danger" data-dismiss="modal">
+					OK
+				</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">
+					Cancel
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Reason reject modal-->
+
+<script type="text/javascript" src="gz_bts/allparts/it_config/it_user.js"></script>
+
+

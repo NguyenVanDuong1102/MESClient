@@ -1,0 +1,101 @@
+<div class="panel panel-flat" id = "div_oem_sfc">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th style="font-size: 20px" >
+				<i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span id="oem_sfc_function_name">Function name</span>  
+                <a  style="float: right; margin-right: 6%;" href="gz_bts/sfc/smt_process/download/oem_sfc.xlsx"  data-original-title="Download excel sample file " data-placement="top" data-popup="tooltip-custom">
+                    <i class=" icon-file-download2" id="oem_sfc_icon_download" ></i>						
+                </a>          
+
+                <a  style="float: right; margin-right: 1%;"  href="#" data-toggle="modal" data-target="#oem_sfc_import_excel_modal"  data-original-title="Import from Excel file" data-placement="bottom" data-popup="tooltip-custom">
+                    <i class="icon-file-excel" id="icon_show" ></i>						
+                </a>   
+                <a href="gz_bts/sfc/sop/smt_oem_sfc.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px; " title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>  
+                <script>
+                    $('[data-popup=tooltip-custom]').tooltip({
+                        template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                    });
+                </script>              
+			</th>	
+               		           	
+		</tr>
+	</table>
+    <form class="form-horizontal" action="#">
+        <div class="panel panel-flat">            
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Workorderno:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="oem_sfc_input_wo" class="form-control text-uppercase" maxlength="12">
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Move To:</label>
+                        <div class="col-lg-9" id="oem_sfc_class_select">
+                            <select data-placeholder="Select your state" class="bootstrap-select" id="oem_sfc_select_station" data-width="100%">                                                      
+                            </select>
+                        </div>
+                    </div>                  
+                </div>
+ 
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Serial No:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="oem_sfc_input_sn" class="form-control text-uppercase" maxlength="30">                                               
+                        </div>
+                            <div class="radio-inline" style="margin-left: 27%; padding-top: 20px;" >
+                                <label>
+                                    <input id="oem_sfc_radio_hws" name="oem_sfc_group" type="radio" checked="checked">
+                                    HWS
+                                </label>
+                            </div>
+                            <div class="radio-inline" style=" padding-top: 20px;">
+                                <label>
+                                    <input id="oem_sfc_radio_waibao" name="oem_sfc_group" type="radio">
+                                    Waibao
+                                </label>
+                            </div>
+                        
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Message:</label>
+                        <div class="col-lg-9">
+                            <textarea id="oem_sfc_textarea_message" rows="3" cols="5" class="form-control" placeholder="Message" disabled></textarea>
+                        </div>
+                    </div>
+                </div>                         
+            </div>
+        </div>
+    </form>
+    <div id="oem_sfc_div_table">
+		<table id="oem_sfc_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>
+	</div>
+</div>
+
+<div id="oem_sfc_import_excel_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-body">
+			<form class="form-horizontal" id="oem_sfc_form_load">
+				<div class="input-group">
+					<input id="oem_sfc_table_input_excel" class="file-input bg-primary" type="file" data-main-class="input-group-s" data-show-caption="true" data-show-upload="false">						
+					<span class="input-group-btn">
+						<button class="btn bg-danger" type="button" id="oem_sfc_table_btn_import_excel">Import</button>
+					</span>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts/sfc/smt_process/smt_oem_sfc.js"></script>
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<!-- /theme JS files -->

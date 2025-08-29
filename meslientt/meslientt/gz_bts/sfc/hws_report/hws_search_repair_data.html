@@ -1,0 +1,42 @@
+<div class="panel panel-flat">
+	<table class="table table-bordered table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3"
+					style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="hws_search_repair_data_function-name">Function name</span>
+					<!-- <a href="gz_bts/sfc/sop/hws_search_repair_data.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+						<i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+					</a> -->
+				</th>
+		</tr>
+		<tr class="active">
+			<td style="width: 40%">
+				<div class="input-group" >
+					<div class="has-feedback has-feedback-left">
+						<input type="text" id="hws_search_repair_data_txt_sn" class="form-control input-xlg" placeholder="SN"
+							maxlength="20">
+						<div class="form-control-feedback">
+							<i class="icon-search4 text-muted text-size-base"></i>
+						</div>
+					</div>
+
+					<div class="input-group-btn">
+						<button type="submit" id="hws_search_repair_data_btn_search"
+							class="btn btn-primary btn-xlg">Search</button>
+					</div>					
+				</div>
+			</td>
+			<td></td>
+		</tr>
+	</table>
+
+	<div id="hws_search_repair_data_div_table">
+		<table id="hws_search_repair_data_show_data"
+			class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover"> </table>
+		<!-- Content auto load from API response -->
+
+		<!-- /Content auto load from API response -->
+	</div>
+
+</div>
+
+<script type="text/javascript" src="gz_bts/sfc/hws_report/hws_search_repair_data.js"></script>

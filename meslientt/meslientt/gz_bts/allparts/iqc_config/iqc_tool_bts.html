@@ -1,0 +1,52 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;IQC Tool BTS</th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+                        <button type="button" id="iqc_tool_bts_btn_fix_mfr_name" class="btn btn-primary">
+                            <i class="icon-home7" style="padding-right: 4px;"></i>
+                            Fix MFR name
+                        </button>
+
+                        <button type="button" id="iqc_tool_bts_btn_fix_rosh_qualification" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-shield-check" style="padding-right: 4px;"></i>
+                            Fix Rohs Qualification
+                        </button>
+
+                        <button type="button" id="iqc_tool_bts_btn_fix_c6" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-spinner4" style="padding-right: 4px;"></i>
+                            Fix C6
+                        </button>
+
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">CUST_KP_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_tool_bts_cust_kp_no" type="text" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_tool_bts_doc_no" type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="iqc_tool_bts_div_data_table" class="panel-body">
+            <table id="iqc_tool_bts_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped">
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_tool_bts.js"></script>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!--test lock-->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cloud MES 3.0</title>
+
+	<link href="assets/images/favicon.ico" rel="shortcut icon">
+	<!-- Global stylesheets -->
+	<!--link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css"-->
+	<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+
+	<!-- My CSS files -->
+	<link href="assets/css/index.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/chatbot.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/sweetalert.css" rel="stylesheet" type="text/css">
+	<!-- /My CSS files -->
+
+	<!-- Core JS files -->
+	<script type="text/javascript" src="assets/js/plugins/loaders/pace.min.js"></script>
+	<!--script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script-->
+	<script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script>
+	<script type="text/javascript" src="assets/js/core/libraries/bootstrap.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/loaders/blockui.min.js"></script>
+	<!-- /core JS files -->
+
+	<!-- Theme JS files -->
+	<script type="text/javascript" src="assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/forms/styling/uniform.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_multiselect.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/pickers/daterangepicker.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/forms/validation/validate.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/tables/datatables/datatables.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/buttons.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/jszip/jszip.min.js"></script>
+	<script type="text/javascript" src="assets/js/pages/datatables_extension_buttons_init.js"></script>
+	<script type="text/javascript" src="scripts/jquery.jsPlumb-1.4.0-all.js"></script>
+	<script type="text/javascript" src="scripts/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="scripts/jquery.contextMenu.js"></script>
+	<!-- /theme JS files -->
+
+	<!-- My JS files -->
+	<script type="text/javascript" src="scripts/pages/devtools_detector.js"></script>
+	<script type="text/javascript" src="scripts/pages/core.js"></script>
+	<script type="text/javascript" src="scripts/pages/index.js"></script>
+	<script type="text/javascript" src="assets/js/core/app.js"></script> <!-- Add to fix show hide menu left -->
+	<!--script type="text/javascript" src="scripts/pages/menu.js"></script-->
+	<!-- /My JS files -->
+
+</head>
+
+<body class="navbar-top sidebar-xs">
+
+	<!-- Main navbar -->
+	<div class="navbar navbar-inverse navbar-fixed-top">
+		<div class="navbar-header">
+			<a id="logo" class="navbar-brand" href="./"><i class="icon-cloud-check2"></i> <span>Cloud MES 3.0</span><!--img src="assets/images/logo.svg" alt=""--></a>
+
+			<ul class="nav navbar-nav visible-xs-block">
+				<li><a data-toggle="collapse" data-target="#navbar-mobile"><i class="icon-tree5"></i></a></li>
+				<li><a class="sidebar-mobile-main-toggle"><i class="icon-paragraph-justify3"></i></a></li>
+			</ul>
+		</div>
+
+		<div class="navbar-collapse collapse" id="navbar-mobile">
+			<ul class="nav navbar-nav">
+				<li><a class="sidebar-control sidebar-main-toggle hidden-xs"><i class="icon-paragraph-justify3"></i></a>
+				</li>
+			</ul>
+
+			<p class="navbar-text" style="position:relative"><a id="btn_favorites"><span class="label bg-success"><i
+							id="icon-favorites" class="icon-star-full2" style="font-size:12px"></i>
+						&nbsp;Favorites</span></a><span id="favorites-qty" class="badge bg-warning-400"
+					style="position:absolute;top:0;right:-20px;">19</span></p>
+
+			<ul class="nav navbar-nav navbar-right">
+				<li class="dropdown language-switch">
+					<a class="dropdown-toggle" data-toggle="dropdown">
+						<img id="language-flag" src="assets/images/flags/vn.png" class="position-left" alt="">
+						<span id="language-text">Vietnamese</span>
+						<span class="caret"></span>
+					</a>
+				
+					<ul class="dropdown-menu" id="choose_language">
+						<li><a class="language-option" data-key="vi"><img src="assets/images/flags/vn.png" alt=""> Vietnamese</a></li>
+						<li><a class="language-option" data-key="en"><img src="assets/images/flags/gb.png" alt=""> English</a></li>
+						<li><a class="language-option" data-key="ch"><img src="assets/images/flags/cn.png" alt=""> Chinese</a></li>
+					</ul>
+				</li>
+
+				<li class="dropdown dropdown-user" id="dropdown-user">
+					<a class="dropdown-toggle" data-toggle="dropdown" id="dropdown-hi">
+						<!--img src="assets/images/logo-fii.png" alt=""-->
+						<i class="icon-user-check"></i>
+						<span id="txtHi">Hi KAKA</span>
+						<i class="caret"></i>
+					</a>
+
+					<ul class="dropdown-menu dropdown-menu-right">
+						<li><a><i class="icon-vcard"></i> <span id="txtEmp_no">V0980352</span></a></li>
+						<li><a><i class="icon-user-plus"></i> <span id="txtEmp_name">Than Van Quyen</span></a></li>
+						<!--li><a><i class="icon-phone"></i> <span id="txtExt">535-31377</span></a></li-->
+						<li><a><i class="icon-envelop5"></i> <span id="txtEmail">jackie.than@fii-foxconn.com</span></a>
+						</li>
+						<li class="divider"></li>
+						<li id="btnAccountSettings"><a><i class="icon-cog2"></i> Account settings</a></li>
+						<li id="btnAccountManagement"><a><i class="icon-reading"></i> Account management</a></li>
+						<li id="btnChangePass"><a><i class="icon-key"></i> Change password</a></li>
+						<li id="btnLogout"><a><i class="icon-switch"></i> Logout</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<!-- /main navbar -->
+
+
+	<!-- Page container -->
+	<div class="page-container">
+
+		<!-- Page content -->
+		<div class="page-content">
+
+			<!-- Main sidebar -->
+			<div class="sidebar sidebar-main sidebar-fixed">
+				<div class="sidebar-content">
+
+					<!-- User menu -->
+					<div class="sidebar-user">
+						<div class="category-content">
+							<div class="media">
+								<a class="media-left"><img src="assets/images/placeholder.jpg" class="img-circle img-sm" alt=""></a>
+								<div class="media-body">
+									<span id="txtSystemName" class="media-heading text-semibold">Welcome</span>
+									<div class="text-size-mini text-muted">
+										<i class="icon-pin text-size-small"></i> &nbsp;Fii CNSBG
+									</div>
+								</div>
+
+								<div class="media-right media-middle">
+									<ul class="icons-list">
+										<li>
+											<a><i class="icon-cog3"></i></a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- /user menu -->
+
+					<!-- Main navigation -->
+					<div class="sidebar-category sidebar-category-visible">
+						<div class="category-content no-padding">
+							<ul id="menu_left" class="navigation navigation-main navigation-accordion">
+
+								<!-- Main -->
+								<li class="navigation-header"><span>Menu</span> <i class="icon-menu"
+										title="List menu"></i></li>
+								<li id="menu-left-home" class="active"><a href="#home-page" data-toggle="tab"><i
+											class="icon-home4"></i> <span>Home</span></a></li>
+								<!--li>
+									<a href="#"><i class="icon-stack2"></i> <span>Page layouts</span></a>
+									<ul>
+										<li><a href="layout_navbar_fixed.html">Fixed navbar</a></li>
+										<li><a href="layout_navbar_sidebar_fixed.html">Fixed navbar &amp; sidebar</a></li>
+										<li><a href="layout_sidebar_fixed_native.html">Fixed sidebar native scroll</a></li>
+										<li><a href="layout_navbar_hideable.html">Hideable navbar</a></li>
+										<li><a href="layout_navbar_hideable_sidebar.html">Hideable &amp; fixed sidebar</a></li>
+										<li><a href="layout_footer_fixed.html">Fixed footer</a></li>
+										<li><a href="boxed_default.html">Boxed with default sidebar</a></li>
+										<li><a href="boxed_mini.html">Boxed with mini sidebar</a></li>
+										<li><a href="boxed_full.html">Boxed full width</a></li>
+									</ul>
+								</li-->
+								<!-- /main -->
+
+							</ul>
+						</div>
+					</div>
+					<!-- /main navigation -->
+
+				</div>
+			</div>
+			<!-- /main sidebar -->
+
+			<!-- Main content -->
+			<div class="content-wrapper">
+
+				<!-- Page header -->
+				<div class="row">
+					<div class="col-md-12">
+						<!--ul id="home-breadcrumb" class="breadcrumb">
+							<li><a href="./"><i class="icon-home2 position-left"></i> Home</a></li>
+							<li class="active">Dashboard</li>
+						</ul-->
+						<div id="list-tab" class="panel panel-flat">
+							<div class="panel-body">
+								<div class="tabbable">
+									<ul id="menu-breadcrumb" class="nav nav-tabs nav-tabs-solid">
+										<li id="menu-home" class="tab-menu active"><a href="#home-page"
+												data-toggle="tab"><i class="icon-home4"></i> &nbsp;Home</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- /page header -->
+
+
+				<!-- Content area -->
+				<div class="content">
+
+					<!-- Main content -->
+					<div id="main-content" class="tab-content">
+
+					</div>
+					<!-- /Main content -->
+
+					<!-- Footer -->
+					<div class="footer text-muted">
+						Tel: 535-30143 or 535-30615. Email: cpe-vnit-bts@mail.foxconn.com</br>
+						建議使用以下版本瀏覽器，以獲得最佳瀏覽體驗: Edge (Windows) - Để hệ thống hoạt động tốt nhất, vui lòng sử dụng trình duyệt dưới đây: Edge (Windows)
+					</div>
+					<!-- /footer -->
+
+				</div>
+				<!-- /content area -->
+
+			</div>
+			<!-- /main content -->
+
+		</div>
+		<!-- /page content -->
+
+	</div>
+	<!-- /page container -->
+
+	<div id="div_chat_bot" class="show-chatbot">
+		<button class="chatbot-toggler">
+			<span class="icon-comment"></span>
+			<span class="icon-x"></span>
+		</button>
+		<div class="chatbot">
+			<header>
+				<img src="assets/images/fii_icon.png" class="img-sm" alt="logo">
+				<div id="chatbot_title" class="text-sm font-bold text-white">MES 小助手</div>
+			</header>
+			<ul class="chatbox">
+				<li class="chat incoming">
+					<span class="icon-android">
+					</span>
+					<p id="chatbot_start">Xin chào!<br>Vui lòng nhập mã lỗi để kiểm tra giải pháp!</p>   
+				</li>
+			</ul>
+			<div class="chat-input">
+				<textarea id="chatbot_input_message" placeholder="Enter a message..." required></textarea>
+				<span id="send-btn" class="fa fa-send"></span>
+			</div>
+		</div>
+	</div>
+</body>
+<script type="text/javascript" src="scripts/pages/chatbot.js"></script>
+</html>
+<script>
+	$(function () {
+		$('#function-name').html(function_name);
+	});
+</script>

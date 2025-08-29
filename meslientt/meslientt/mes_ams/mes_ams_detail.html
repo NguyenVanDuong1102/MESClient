@@ -1,0 +1,604 @@
+<div class="panel panel-flat">
+    <table class="table table-lg">
+        <tr class="border-double active">
+        </tr>
+    </table>
+    <form class="form-horizontal" action="#">
+        <div class="panel-body">
+            <div class="row">
+                <div class="cmslh_detailC">
+                    <div class="left">
+                        <div class="header"><span>Project Progress Management Detailed Form</span>
+                        </div>
+                        <div class="request-no"> <span>Document NO: </span><span id="mes_ams_doc_no"></span> </div>
+                        <div class="tab">
+                            <table class="table">
+                                <tr>
+                                    <td colspan="6" class="title">
+                                        <div class="title_b"><span>Project information</span> <!---->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">Employee No</td>
+                                    <td class="width" id="mes_ams_emp_no"></td>
+                                    <td class="center">Name</td>
+                                    <td colspan="2" id="mes_ams_emp_name"> </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">Email</td>
+                                    <td colspan="5" id="mes_ams_email"> </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">Request Type</td>
+                                    <td colspan="5">
+                                        <select data-placeholder="-----Select TYPE-----" class="select-search"
+                                            id="mes_ams_type" style="width: 100%; box-sizing: border-box;" disabled>
+                                            <option value="APP">APP</option>
+                                            <option value="WEB">WEB</option>
+                                            <option value="PDA">PDA</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">Site</td>
+                                    <td class="width">VNGZ</td>
+                                    <td class="center">BU</td>
+                                    <td colspan="2" id="mes_ams_bu"></td>
+                                </tr>
+                                <tr>
+                                    <td class="center">Factory</td>
+                                    <td class="width">
+                                        <select data-placeholder="-----Select FACTORY-----" class="select-search"
+                                            id="mes_ams_factory" style="width: 100%; box-sizing: border-box;" disabled>
+                                            <option value="F02">F02</option>
+                                            <option value="F07">F07</option>
+                                            <option value="HU">HU</option>
+                                        </select>
+                                    </td>
+                                    <td class="center">System</td>
+                                    <td colspan="2">
+                                        <select data-placeholder="-----Select SYSTEM-----" class="select-search"
+                                            id="mes_ams_system" style="width: 100%; box-sizing: border-box;" disabled>
+                                            <option value="SFC">SFC</option>
+                                            <option value="ALLPARTS">ALLPARTS</option>
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="center">Project Name</td>
+                                    <td colspan="5" class="description">
+                                         <input type="text" id="mes_ams_project_name"
+                                            style="width: 100%; box-sizing: border-box; border: none; outline: none;"
+                                            readonly>
+
+                                        <a href="#" id="mes_ams_doc_no_gcrc" target="_blank" style="display:none;"></a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="center">Description</td>
+                                    <td colspan="5" class="description paddingl">
+                                        <textarea id="mes_ams_description" rows="2" style=" width: 97.4%!important;
+                                        padding: 8px;
+                                        border: 1px solid #cccccc00;
+                                        background-color: #fff" readonly></textarea>
+                                        <!-- <input type="text" id="mes_ams_description"style="width: 100%;  box-sizing: border-box; border: none; outline: none; "readonly> -->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">URL SVN</td>
+                                    <td colspan="5" class="description">
+                                        <input type="text" id="mes_ams_url_svn"
+                                            style="width: 100%;  box-sizing: border-box; border: none; outline: none; "
+                                            readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">Path Server</td>
+                                    <td colspan="5" class="description">
+                                        <input type="text" id="mes_ams_path_server"
+                                            style="width: 100%;  box-sizing: border-box; border: none; outline: none; "
+                                            readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="center">IP Server</td>
+                                    <td colspan="5" class="description">
+                                        <input type="text" id="mes_ams_ip"
+                                            style="width: 100%;  box-sizing: border-box; border: none; outline: none; "
+                                            readonly>
+                                    </td>
+                                </tr>
+                                <tr id="tr_mes_ams_note">
+                                    <td class="center">Note</td>
+                                    <td colspan="5" class="paddingl"><textarea id="mes_ams_note" rows="2" style=" width: 97.4%!important;
+                                        padding: 8px;
+                                        border: 1px solid #ccc;
+                                        background-color: #fff"></textarea>
+                                    </td>
+                                </tr>
+                                <tr id="tr_mes_ams_signer">
+                                    <td class="center">Coder</td>
+                                    <td class="width"> <select data-placeholder="-----Select FACTORY-----"
+                                            id="mes_ams_coder" style="width: 100%; box-sizing: border-box;" >
+                                         
+                                        </select>
+                                    </td>
+                                    <td class="center">Tester</td>
+                                    <td colspan="2">
+                                        <select data-placeholder="-----Select FACTORY-----" class="select-search"
+                                            id="mes_ams_tester" style="width: 100%; box-sizing: border-box;">
+                                            
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="col-sm-4"></div>
+                            <div class="col-sm-4">
+                                <div class="input-group-btn">
+                                    <button type="button" id="mes_ams_btn_approve" class="btn btn-primary"
+                                        style="background-color: #67c23a;">Approve</button>
+                                </div>
+                                <div class="input-group-btn">
+                                    <button type="button" id="mes_ams_btn_resubmit" class="btn btn-primary"
+                                        style="background-color: rgb(255, 204, 102);color: black; ">Resubmit</button>
+                                </div>
+                                <div class="input-group-btn">
+                                    <button type="button" id="mes_ams_btn_cancel" class="btn btn-primary"
+                                        style="background-color: rgb(255, 0, 0); ">Cancel</button>
+                                </div>
+                                <div class="input-group-btn">
+                                    <button type="button" id="mes_ams_btn_add" class="btn btn-primary "
+                                        style="background-color: #2D8CF0;">Add</button>
+                                </div>
+                                <div class="input-group-btn">
+                                    <button type="button" id="mes_ams_btn_reject" class="btn btn-primary "
+                                        style="background-color: #f56c6c;">Reject</button>
+                                </div>
+
+                            </div>
+                        </div> <!----> <!---->
+                        <div class="tab"></div>
+                    </div>
+                    <div class="right" id="mes_ams_signer">
+                        <ul class="el-timeline">
+                            <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(64, 158, 255);"><i
+                                        class="el-timeline-item__icon icon-paperplane"></i></div><!---->
+                                <div class="el-timeline-item__wrapper"><!---->
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow"><!---->
+                                            <div class="el-card__body">
+                                                <div class="bold">IT PM</div>
+                                                <div class="bold2"><span id="mes_ams_pm_name"></span>
+                                                    <i class="" id="mes_ams_pm_status"></i>
+                                                    <div class="bold3" id="mes_ams_pm_note"></div>
+                                                    <div class="bold4" id="mes_ams_pm_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(102, 51, 204);"><i
+                                        class="el-timeline-item__icon  icon-users"></i></div><!---->
+                                <div class="el-timeline-item__wrapper"><!---->
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow"><!---->
+                                            <div class="el-card__body">
+                                                <div class="bold">IT Coder Approval</div>
+                                                <div class="bold2"><span id="mes_ams_coder_name"></span>
+                                                    <i class="" id="mes_ams_coder_status"></i>
+                                                    <div class="bold3" id="mes_ams_coder_note"></div>
+                                                    <div class="bold4" id="mes_ams_coder_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(102, 204, 153);"><i
+                                        class="el-timeline-item__icon icon-user"></i></div><!---->
+                                <div class="el-timeline-item__wrapper"><!---->
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow"><!---->
+                                            <div class="el-card__body">
+                                                <div class="bold">IT Tester Approval</div>
+                                                <div class="bold2"><span id="mes_ams_tester_name"></span>
+                                                    <i class="el-icon-warning  icon-spam"
+                                                        id="mes_ams_tester_status"></i>
+                                                    <div class="bold3" id="mes_ams_tester_note"></div>
+                                                    <div class="bold4" id="mes_ams_tester_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li><!---->
+                            <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(255, 0, 255);"><i
+                                        class="el-timeline-item__icon icon-user"></i></div><!---->
+                                <div class="el-timeline-item__wrapper"><!---->
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow"><!---->
+                                            <div class="el-card__body">
+                                                <div class="bold">IT Security Approval</div>
+                                                <div class="bold2"><span id="mes_ams_security_name"></span>
+                                                    <i class="" id="mes_ams_security_status"></i>
+                                                    <div class="bold3" id="mes_ams_security_note"></div>
+                                                    <div class="bold4" id="mes_ams_security_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(255, 135, 57);"><i
+                                        class="el-timeline-item__icon icon-user"></i></div><!---->
+                                <div class="el-timeline-item__wrapper"><!---->
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow"><!---->
+                                            <div class="el-card__body">
+                                                <div class="bold"> IT Manager Approve</div>
+                                                <div class="bold2"><span id="mes_ams_manager_name"></span>
+                                                    <i class="" id="mes_ams_manager_status"></i>
+                                                    <div class="bold3" id="mes_ams_manager_note"></div>
+                                                    <div class="bold4" id="mes_ams_manager_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(255, 204, 102);"><i
+                                        class="el-timeline-item__icon icon-user"></i></div><!---->
+                                <div class="el-timeline-item__wrapper"><!---->
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow"><!---->
+                                            <div class="el-card__body">
+                                                <div class="bold">IT Monitoring Approval</div>
+                                                <div class="bold2"><span id="mes_ams_monitoring_name"></span>
+                                                    <i class="" id="mes_ams_monitoring_status"></i>
+                                                    <div class="bold3" id="mes_ams_monitoring_note"></div>
+                                                    <div class="bold4" id="mes_ams_monitoring_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li><!----><!---->
+                            <!-- <li class="el-timeline-item">
+                                <div class="el-timeline-item__tail"></div>
+                                <div class="el-timeline-item__node el-timeline-item__node--large el-timeline-item__node--"
+                                    style="background-color: rgb(11, 189, 135);"><i
+                                        class="el-timeline-item__icon icon-paperplane"></i></div>
+                                <div class="el-timeline-item__wrapper">
+                                    <div class="el-timeline-item__content">
+                                        <div class="el-card is-always-shadow">
+                                            <div class="el-card__body">
+                                                <div class="bold">IT PM Acceptance</div>
+                                                <div class="bold2" id="mes_ams_pmaccep_name">申文權 未簽核
+                                                    <i class="el-icon-warning  icon-spam" id="mes_ams_pmaccep_status"></i>
+                                                    <div class="bold3"id="mes_ams_pmaccep_note"></div>
+                                                    <div class="bold4"id="mes_ams_pmaccep_time_sign"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-timeline-item__timestamp is-bottom">
+
+                                    </div>
+                                </div>
+                            </li>  -->
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+</div>
+</form>
+</div>
+
+<link href="../assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="../assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="../assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="../assets/css/colors.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="mes_ams_detail.js"></script>
+<style>
+    .el-timeline {
+        margin: 0;
+        font-size: 14px;
+        list-style: none
+    }
+
+    .el-timeline .el-timeline-item:last-child .el-timeline-item__tail {
+        display: none
+    }
+
+    .el-timeline-item {
+        position: relative;
+        padding-bottom: 20px
+    }
+
+    .el-timeline-item__wrapper {
+        position: relative;
+        padding-left: 28px;
+        top: -3px
+    }
+
+    .el-timeline-item__tail {
+        position: absolute;
+        left: 4px;
+        height: 100%;
+        border-left: 2px solid #e4e7ed
+    }
+
+    .el-timeline-item__icon {
+        color: #fff;
+        font-size: 13px
+    }
+
+    .el-timeline-item__node {
+        position: absolute;
+        background-color: #e4e7ed;
+        border-radius: 50%;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center
+    }
+
+    .cmslh_detailC {
+        width: 100%;
+        height: 100%;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        margin-left: 30%;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: left;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        overflow-y: scroll
+    }
+
+    .cmslh_detailC .left {
+        padding: 40px 30px 20px;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box
+    }
+
+    .cmslh_detailC .left .header {
+        width: 100%;
+        height: 40px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        font-size: 17px
+    }
+
+    .cmslh_detailC .left .request-no {
+        padding: 0 5px 5px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: end;
+        -ms-flex-pack: end;
+        justify-content: flex-end
+    }
+
+    .cmslh_detailC .left .tab table {
+        width: 800px;
+        font-size: 14px;
+        border-collapse: collapse;
+        margin-bottom: 30px
+    }
+
+    .cmslh_detailC .left .tab table div tr,
+    .cmslh_detailC .left .tab table tr {
+        width: 100%
+    }
+
+    .cmslh_detailC .left .tab table div tr td,
+    .cmslh_detailC .left .tab table tr td {
+        height: 35px;
+        border: 1px solid #bdbdbd;
+        padding: 0 10px
+    }
+
+    .cmslh_detailC .left .tab table div tr .center,
+    .cmslh_detailC .left .tab table tr .center {
+        width: 150px;
+        text-align: center;
+        background-color: #ecf6ff
+    }
+
+    .cmslh_detailC .left .tab table div tr .center2,
+    .cmslh_detailC .left .tab table tr .center2 {
+        width: 70px;
+        text-align: center;
+        background-color: #ecf6ff
+    }
+
+    .cmslh_detailC .left .tab table div tr .title,
+    .cmslh_detailC .left .tab table tr .title {
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0, #bdbdbd), to(#eee));
+        background: linear-gradient(180deg, #bdbdbd 0, #eee);
+        color: #005fb0;
+        font-weight: 700
+    }
+
+    .cmslh_detailC .left .tab table div tr .title .title_b,
+    .cmslh_detailC .left .tab table tr .title .title_b {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center
+    }
+
+    .cmslh_detailC .left .tab table div tr .width,
+    .cmslh_detailC .left .tab table tr .width {
+        width: 150px
+    }
+
+    .cmslh_detailC .left .tab table div tr .a_margin,
+    .cmslh_detailC .left .tab table tr .a_margin {
+        margin: 4px 0
+    }
+
+    .cmslh_detailC .left .tab table div tr .right,
+    .cmslh_detailC .left .tab table tr .right {
+        padding-top: 5px;
+        float: right
+    }
+
+    .cmslh_detailC .right {
+        padding-top: 100px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box
+    }
+
+    .cmslh_detailC .right .bold {
+        font-weight: 700;
+        font-size: 14px;
+        padding: 5px 0
+    }
+
+    .cmslh_detailC .right .el-icon-error {
+        padding: 0 5px;
+        color: #f56c6c
+    }
+
+    .cmslh_detailC .right .el-icon-success {
+        padding: 0 5px;
+        color: #67c23a
+    }
+
+    .cmslh_detailC .right .el-icon-warning {
+        padding: 0 5px;
+        color: #f39433
+    }
+
+    .cmslh_detailC .right .aa {
+        font-size: 14px;
+        font-style: normal
+    }
+
+    .cmslh_detailC .right .bold2 {
+        font-weight: 700;
+        margin: 10px 0;
+        padding: 3px 8px;
+        color: #606266;
+        background-color: #ecf8ff
+    }
+
+    .cmslh_detailC .right .bold3 {
+        font-size: 12px;
+        width: 180px;
+        word-wrap: break-word;
+        color: #909399;
+        padding: 2px 0
+    }
+
+    .cmslh_detailC .right .bold4 {
+        font-size: 12px;
+        width: 180px;
+        word-wrap: break-word;
+        color: #1ab394;
+        padding: 2px 0
+    }
+
+    .cmslh_detailC::-webkit-scrollbar {
+        width: 0;
+        background-color: #545c64
+    }
+
+    .cmslh_detailC::-webkit-scrollbar-thumb {
+        background: #1587de
+    }
+
+    .cmslh_detailC .el-timeline-item__node--large {
+        width: 30px;
+        height: 30px;
+        left: -10px
+    }
+
+    .cmslh_detailC .el-card.is-always-shadow {
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        border: none
+    }
+
+    .cmslh_detailC .el-card__body {
+        padding: 0
+    }
+
+    .cmslh_detailC .el-timeline-item__timestamp.is-top {
+        padding-top: 10px
+    }
+
+    .cmslh_detailC .el-timeline-item {
+        width: 250px
+    }
+</style>

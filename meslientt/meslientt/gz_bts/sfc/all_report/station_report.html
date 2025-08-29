@@ -1,0 +1,195 @@
+<div class="panel panel-flat">
+	<table class="table table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px">
+				<div style="display: flex; align-items: center;">
+					<i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+					<span id="station_report-function-name" style="white-space: nowrap;">Function name</span>
+					<marquee style="WIDTH: 500px; margin-left: 100px;" scrolldelay="100" >
+						<img src="assets\images\gg.gif" width="30px" height="20px" />&nbsp;
+						<font color="#ff0000" style="font-size: 15px;">Welcome to Cloud MES SFC 3.0</font>
+					</marquee>
+					
+				</div>
+				
+			</th>
+		</tr>
+		<tr class="border-double active">	
+			<td class="col-sm-2">			
+				<div class="col-sm-9">
+					<a href="#" data-toggle="modal" data-target="#station_report_find_new_modal" data-original-title="Find new IP" data-placement="bottom" data-popup="tooltip-custom"><i class="icon-add"></i></a>				
+				</div>
+				<script>
+					$('[data-popup=tooltip-custom]').tooltip({
+						template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+					});
+				</script>
+			</td>	
+			<td class="col-sm-3">			
+				<div class="col-sm-9">
+					<a href="#" onclick="addModal()" data-original-title="add new station in new SMO" data-placement="bottom" data-popup="tooltip-custom"><i class="icon-android"></i></a>				
+				</div>
+			</td>			
+			<td class="col-sm-5">
+				<div class="has-feedback has-feedback-left">
+					<input type="text" id="station_report_input_data" class="form-control input-xlg" placeholder="type ip" maxlength="20">
+					<div class="form-control-feedback">
+						<i class="icon-search4 text-muted text-size-base"></i>
+					</div>
+				</div>
+			</td>			
+			<td  class="col-sm-2">
+				<div class="input-group-btn" >
+					<button type="submit" id="station_report_btnSearch" class="btn btn-primary btn-xlg">Search</button>
+				</div>
+			</td>
+		</tr>
+	</table>
+	<div id="station_report_div_table">
+		<table id="station_report_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+			<!-- Content auto load from API response -->
+			
+			<!-- /Content auto load from API response -->
+		</table>
+	</div>
+</div>
+
+<!-- Find new modal -->
+<div id="station_report_find_new_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">List IP have not configured on SFC system</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<div class="form-group" style="margin-top: 5%;">
+							<div class="col-sm-6 text-primary" style="font-size: medium;">
+								Floor:
+							</div>
+							<div  class="col-sm-6 text-danger">
+								<select id="station_report_cbb_floor" class="form-control">		
+									<option value="10.220.118.">BTS 1F 118.</option>
+									<option value="10.220.119.">BTS 1F 119.</option>
+									<option value="10.220.122.">BTS 2F 122.</option>
+									<option value="10.220.123.">BTS 2F 123.</option>							
+								</select>
+							</div>	
+						</div>
+						<div id="station_report_div_table_notconfigIP">						
+							<table id="station_report_show_data__notconfigIP" class="table datatable-basic table-bordered table-striped table-hover">
+				
+							</table>
+						</div>
+
+					</div>
+												
+				</form>
+			</div>
+
+			
+		</div>
+	</div>
+</div>
+<!-- /Find new modal -->
+
+<!-- add modal -->
+<div id="station_report_add_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Add new station for SMO_SCADA</h5>
+			</div>
+
+			<div class="modal-body">
+				<div class="form-horizontal">					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APP_ID:</label>
+						<div class="col-sm-9">
+							<select id="station_report_cbb_app_id" class="select-single-tags" >
+								<!-- get dyamic appID -->
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Line Name:</label>
+						<div class="col-sm-9">
+							<select id="station_report_cbb_line_name" class="select-single-tags" >								
+							</select>							
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Station Name:</label>
+						<div class="col-sm-9">
+							<select id="station_report_cbb_station_name" class="select-single-tags" >
+								
+							</select>							
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">IP:</label>
+						<div class="col-sm-9">
+							<select id="station_report_cbb_ip" class="select-single-tags" >
+								
+							</select>							
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PORT:</label>
+						<div class="col-sm-9">
+							<input id="station_report_tb_port" type="text" class="form-control" placeholder="55962" value="55962">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION_TYPE:</label>
+						<div  class="col-sm-9 text-danger">
+							<select id="station_report_cbb_station_type" class="select-single-tags" >
+								
+							</select>							
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FLAG:</label>
+						<div  class="col-sm-9 text-danger">
+							<select id="station_report_cbb_flag" class="form-control" disabled>		
+								<option value="Y">Y</option>
+								<option value="N">N</option>						
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">URL_API:</label>
+						<div class="col-sm-9">
+							<input id="station_report_tb_url_api" type="text" class="form-control" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTION:</label>
+						<div  class="col-sm-9 text-danger">
+							<select id="station_report_cbb_action" class="form-control" disabled>		
+								<option value="ADD">ADD</option>
+								<option value="REMOVE">REMOVE</option>		
+								<option value="CHANGE">CHANGE</option>					
+							</select>
+						</div>
+					</div>	
+				</div>
+				<div class="modal-footer">
+					<button id="station_report_btnCancelSearch" type="button" class="btn btn-link"
+						data-dismiss="modal">Cancel</button>
+					<button id="station_report_btnSubmit" type="button" class="btn btn-primary"
+						data-dismiss="modal">submit</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>	
+<!-- /Find new modal -->
+
+
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="gz_bts/sfc/all_report/station_report.js"></script>

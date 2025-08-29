@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cloud MES 3.0</title>
+
+	<link href="assets/images/favicon.ico" rel="shortcut icon">
+
+	<!-- Global stylesheets -->
+	<!--link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css"-->
+	<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+	
+	<!-- My CSS files -->
+	<link href="assets/css/login.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/sweetalert.css" rel="stylesheet" type="text/css">
+	<!-- /My CSS files -->
+
+	<!-- Core JS files -->
+	<script type="text/javascript" src="assets/js/plugins/loaders/pace.min.js"></script>
+	<script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script>
+	<script type="text/javascript" src="assets/js/core/libraries/bootstrap.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/loaders/blockui.min.js"></script>
+	<!-- /core JS files -->
+
+	<!-- Theme JS files -->
+	<script type="text/javascript" src="assets/js/plugins/forms/styling/uniform.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script type="text/javascript" src="assets/js/core/libraries/jquery_ui/core.min.js"></script>
+	<script type="text/javascript" src="assets/js/plugins/forms/selects/selectboxit.min.js"></script>
+	<script type="text/javascript" src="assets/js/core/app.js"></script>
+	<script type="text/javascript" src="assets/js/pages/form_selectbox.js"></script>
+	<!-- /theme JS files -->
+	
+	<!-- My JS files -->
+	<script type="text/javascript" src="scripts/pages/devtools_detector.js"></script>
+	<script type="text/javascript" src="scripts/pages/core.js"></script>
+	<script type="text/javascript" src="scripts/pages/login.js"></script>
+	
+	<!-- My JS files -->
+	
+	<script>
+		var userAgent = window.navigator.userAgent;
+		// Kiểm tra nếu trình duyệt là Internet Explorer
+		if (userAgent.indexOf('MSIE ') > -1 || userAgent.indexOf('Trident/') > -1) {
+			// Lấy tên máy tính trong Internet Explorer
+			alert('This website not support in IE browser, please redirect to Microsoft Edge/Chrome');
+			// Chuyển hướng đến Microsoft Edge
+			window.location.href = "microsoft-edge:" + window.location.href;
+		}
+	</script>
+
+</head>
+
+<body class="login-container bg-slate-800">
+
+	<!-- Page container -->
+	<div class="page-container">
+
+		<!-- Page content -->
+		<div class="page-content">
+
+			<!-- Main content -->
+			<div class="content-wrapper">
+
+				<!-- Content area -->
+				<div class="content">
+
+					<!-- Advanced login -->
+					<form action="login.html">
+						<div class="panel panel-body login-form">
+							<div class="text-center">
+								<div class="icon-object border-warning-400 text-warning-400"><i class="icon-users"></i></div>
+								<h5 class="content-group-lg">Login to your account <small class="display-block">Enter your credentials</small></h5>
+							</div>
+
+							<div class="form-group has-feedback has-feedback-left">
+								<input id="txtUsername" type="text" class="form-control" placeholder="Username">
+								<div class="form-control-feedback">
+									<i class="icon-user text-muted"></i>
+								</div>
+							</div>
+
+							<div class="form-group has-feedback has-feedback-left">
+								<input id="txtPassword" type="password" class="form-control" placeholder="Password">
+								<div class="form-control-feedback">
+									<i class="icon-lock2 text-muted"></i>
+								</div>
+							</div>
+							
+							<div class="form-group has-feedback has-feedback-left">
+								<div class="input-group">
+									<div class="input-group-addon">
+										<i class="icon-database-check"></i>
+									</div>
+
+									<select id="cbbDB" class="selectbox">
+										<option value="">Choose System</option>
+										<option value="LGG">LGG</option>
+										<option value="APTEST">Allparts Test</option>
+										<option value="SFCHTTEST">SFC HT Test</option>
+										<option value="APHTTEST">Allparts HT Test</option>
+										<option value="SFCF02">SFC F02</option>
+										<option value="APF02">Allparts F02</option>
+										<option value="SFCHU">SFC Hungary</option>
+										<option value="APHU">Allparts Hungary</option>
+										<option value="SFCHT">SFC HT</option>
+										<option value="APHT">Allparts HT</option>
+										<option value="SFCP03">SFC P03</option>
+										<option value="SFCP06">SFC P06</option>
+										<option value="APP06">Allparts P06</option>
+										<option value="SFCP05">SFC P05</option>
+										<option value="SFCP05J">SFC P05 Juniper</option>
+										<option value="APP05">Allparts P05</option>
+									</select>
+								</div>
+							</div>
+							
+							<div class="form-group has-feedback has-feedback-left" style="display:flex;flex-direction:column;margin-bottom:15px;">
+								<div style="display:flex;align-items:center;gap:10px;">
+									<div class="input-group" style="flex:6;display:flex;align-items:center;">
+										<input id="captchaInput" type="text" class="form-control" placeholder="Enter CAPTCHA" maxlength="4">
+										<div class="form-control-feedback">
+											<i class="icon-qrcode text-muted"></i>
+										</div>
+									</div>
+									<div style="flex:4;display:flex;align-items: center;">
+										<canvas id="captchaCanvas" style="width:100%;height:36px;"></canvas>
+									</div>
+								</div>
+								<p id="resultMessage" style="text-align: left;"></p>
+							</div>
+
+							<div class="form-group login-options">
+								<div class="row">
+									<div class="col-sm-6">
+										<!-- <label class="checkbox-inline">
+											<input id="chkRememberme" type="checkbox" class="styled1">
+											Remember
+										</label> -->
+									</div>
+
+									<div class="col-sm-6 text-right">
+										<a id="btn_forgot_password">Forgot password?</a>
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<button id="btnLogin" type="button" class="btn bg-blue btn-block">Login <i class="icon-circle-right2 position-right"></i></button>
+							</div>							
+
+							<div class="content-divider text-muted form-group"><span>Don't have an account?</span></div>
+							<a class="btn bg-slate btn-block content-group" id="btn_register">Register</a>
+							<button class="btn bg-success btn-block content-group" id="btn_download">Download MES Program</button>
+							<span class="help-block text-center no-margin">Copyright © 2024 <a>Fii CNSBG VNIT</a> All rights reserved</br>Tel: 535-30615</br>Email: cpe-vnit-bts@mail.foxconn.com</span>
+						</div>
+					</form>
+					<!-- /advanced login -->
+
+				</div>
+				<!-- /content area -->
+
+			</div>
+			<!-- /main content -->
+
+		</div>
+		<!-- /page content -->
+
+	</div>
+	<!-- /page container -->
+
+</body>
+</html>

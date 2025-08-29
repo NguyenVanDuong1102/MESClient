@@ -1,0 +1,54 @@
+{
+    "encoding_rules": {
+        "main": {
+            "import_excel": {
+                "title": "导入 Excel",
+                "value": "单击此按钮从 Excel 文件导入数据"
+            },
+            "add": {
+                "title": "添加",
+                "value": "单击此按钮打开添加窗口"
+            },
+            "search": {
+                "title": "搜索",
+                "value": "在空白框中输入路线ID。点击搜索按钮或按回车键按路线ID进行搜索。"
+            }
+        },
+
+        "insert": {
+            "category": {
+                "title": "类别",
+                "value": "填写类别，不超过30个字符"
+            },
+            "key_string": {
+                "title": "字符串",
+                "value": "填写字符串，不超过50个字符。例如：AY******"
+            },
+            "length": {
+                "title": "长度",
+                "value": "填写字符串的长度"
+            },
+            "route_id": {
+                "title": "流程编号",
+                "value": "填写流程编号"
+            },
+            "vendor_code": {
+                "title": "供应商代码",
+                "value": "填写供应商代码，不超过10个字符，例如：NSN"
+            },
+            "des": {
+                "title": "描述",
+                "value": "输入描述，不超过100个字符。如非必要，可忽略"
+            },
+            "cancel": {
+                "title": "按钮取消",
+                "value": "点击此按钮取消"
+            },
+            "save": {
+                "title": "按钮保存",
+                "value": "点击此按钮保存刚输入的信息"
+            }
+        }
+    }    
+    
+}

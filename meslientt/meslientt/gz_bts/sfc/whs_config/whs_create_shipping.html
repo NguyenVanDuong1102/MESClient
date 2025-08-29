@@ -1,0 +1,244 @@
+<div class="panel panel-flat whs-create-shipping" id="div_father">
+    <table class="table table-striped table-hover table-lg table-borderless">
+		<tr class="">
+			<th style="font-size: 20px">
+				<i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span
+					id="function_name" class="whs-create-shipping">Function name</span>
+			</th>
+			<th>
+                <a href="gz_bts/sfc/sop/whs_create_shipping.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>
+                <script>
+                    $('[data-popup=tooltip-custom]').tooltip({
+                        template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                    });					
+                </script>				
+			</th>	
+		</tr>       
+	</table>
+    <div style="height: 15px;"></div>
+    <div class="row">
+        <!--TO information-->
+        <div class="col-lg-5">
+            <div class="panel panel-flat">
+                <div class="body">
+                    <div style="height: 5px;"></div>
+                    <legend class="">
+                        <i class="icon-file-text2 position-left"></i>
+                        TONO information
+                        <a class="control-arrow" data-toggle="collapse" data-target="#whs_create_shipping_demo1">
+                            <i class="icon-circle-down2"></i>
+                        </a>
+                    </legend>
+                    <div class="collapse in" id="whs_create_shipping_demo1">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <button class="btn bg-slate-300" type="button">Date from</button>
+                                    </span>
+                                    <input type="text" class="form-control whs-create-shipping" id="input_date_from" maxlength="20" placeholder="YYYY/MM/DD">
+                                </div>
+                                <div style="height: 10px;"></div>
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <button class="btn bg-slate-300" type="button" style="width: 73.77px;">Date to</button>
+                                    </span>
+                                    <input type="text" class="form-control whs-create-shipping" id="input_date_to" maxlength="20" placeholder="YYYY/MM/DD">
+                                </div>
+                            </div>
+                            <div class="col-md-1"></div>
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <button class="btn bg-slate-300" type="button">TO No</button>
+                                    </span>
+                                    <input type="text" class="form-control whs-create-shipping" id="input_to" maxlength="10">
+                                </div>
+                                <div style="height: 10px;"></div>
+                                <button class="btn bg-success whs-create-shipping" type="button" id="btn_get_to">Get TO</button>
+                            </div>
+                        </div>
+                        <div style="height: 20px;"></div>
+                        <div class="whs-create-shipping" style="display: none;" id="div_table_to">
+                            <table class="table table-bordered whs-create-shipping" id="table_to">
+                                <thead>
+                                    <tr class="bg-primary">
+                                        <th>SELECT</th>
+                                        <th>TONO</th>
+                                        <th>CREATETIME</th>
+                                        <th>SHIPADDRESS</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!--/TO information-->
+
+        <div class="col-lg-1">
+            <div class="row" style="height: 250px;"></div>
+            <div class="text-center">
+                <button type="button" class="btn border-primary text-primary-600 btn-flat btn-icon whs-create-shipping" id="btn_arrow_right"><i class=" icon-arrow-right16"></i></button>
+                <div style="height: 10px;"></div>
+                <button type="button" class="btn border-danger text-danger-600 btn-flat btn-icon whs-create-shipping" id="btn_arrow_left"><i class=" icon-arrow-left16"></i></button>
+            </div>
+                 
+        </div>
+
+        <!--Order number information-->
+        <div class="col-lg-6">
+            <div class="panel panel-flat">
+                <div class="body">
+                    <div style="height: 5px;"></div>
+                    <legend class="">
+                        <i class="icon-clipboard3 position-left"></i>
+                        Order number information
+                        <a class="control-arrow" data-toggle="collapse" data-target="#whs_create_shipping_demo2">
+                            <i class="icon-circle-down2"></i>
+                        </a>
+                    </legend>
+                    <div class="collapse in" id="whs_create_shipping_demo2">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <button class="btn bg-slate-300" type="button">Order number</button>
+                                    </span>
+                                    <input type="text" class="form-control whs-create-shipping" id="input_order" maxlength="30">
+                                </div>                                
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn bg-success whs-create-shipping" type="button" id="btn_new_order" style="width: 100px;">New Order No</button>                                                     
+                            </div>
+                            
+                            <div class="col-md-3">
+                                <button class="btn bg-info whs-create-shipping" type="button" id="btn_merge_update" style="width: 110px;">Merge/Update TO</button>                                                    
+                            </div>
+                        </div>
+                        <div style="height: 10px;"></div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button class="btn bg-primary whs-create-shipping" type="button" id="btn_get_order" style="width: 92px;">Get Order</button>
+                                <button class="btn bg-primary whs-create-shipping" type="button" id="btn_show_qr" style="width: 92px;">Show QR Code</button>
+                            </div>                           
+                            <div class="col-md-3">
+                                <button class="btn bg-slate whs-create-shipping" type="button" id="btn_cancel" style="width: 100px;">Cancel</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn bg-danger-800 whs-create-shipping" type="button" id="btn_delete_so" style="width: 110px;">DELETE SO</button> 
+                            </div>
+                        </div>
+                        <div style="height: 77px;"></div>
+                        <div class="whs-create-shipping" style="display: none;" id="div_table_order">
+                            <table class="table table-bordered whs-create-shipping" id="table_order">
+                                <thead>
+                                    <tr class="bg-primary">
+                                        <th>SELECT</th>
+                                        <th>ORDERNO</th>
+                                        <th>TONO</th>
+                                        <th>SHIPDATE</th>
+                                        <th>PALLETQTY</th>
+                                        <th>CARTONQTY</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!--/Order number information-->
+    </div>
+
+    <div class="" style="height: 40px;"></div>
+
+    <div class="panel panel-flat whs-create-shipping" id="div_table_car">                
+        <div class="whs-create-shipping" id="table_car">            
+        </div>
+    </div>
+</div>
+
+
+<div id="control_after_repair_insert_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Add new SN</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Sysserialno: <span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input placeholder="DH999999999" id="control_after_repair_sn" type="text" maxlength="20" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Station: <span
+                            class="text-danger-600">*</span></label>
+
+                        <div class="col-sm-9">
+                                <input placeholder="MA3" id="control_after_repair_station" type="text" maxlength="30" class="form-control">
+                        </div>    
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Reason: <span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input placeholder="Assembley more than 2 times" id="control_after_repair_reason" maxlength="1000" type="text" class="form-control">
+						</div>
+					</div>	
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Message:</label>
+						<div class="col-sm-9">
+                            <textarea id="control_after_repair_textarea_message" rows="3" cols="5" class="form-control" style="font-size: 15px;font-weight: 500;"
+                            placeholder="Message" disabled></textarea>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="control_after_repair_btn_cancel_insert" type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="control_after_repair_btn_save_insert" type="button" class="btn btn-primary">Save</button>
+			</div>
+		</div>
+	</div>
+</div>  
+
+<!-- QR code modal -->
+<div id="whs_create_shipping_modal_qr" class="modal fade" role="dialog">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title whs-create-shipping" id="title_modal">QR code of Orderno: </h5>
+			</div>
+
+			<div class="modal-body">                
+                <div class="whs-create-shipping" id="qr_code"></div>			
+			</div>			
+		</div>
+	</div>
+</div>
+<!-- /QR code modal -->
+
+<!-- <script type="text/javascript" src="assets/js/core/app.js"></script> -->
+<script type="text/javascript" src="assets/js/plugins/qrcode/qrcode.js"></script>
+<script type="text/javascript" src="gz_bts/sfc/whs_config/whs_create_shipping.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/daterangepicker.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/handsontable/handsontable.min.js"></script>

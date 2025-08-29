@@ -1,0 +1,402 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-hover table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;ME StencilWHS</th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+						<button type="button" id="me_stencilwhs_btn_receive_stencil" class="btn btn-primary" data-target="#me_stencilwhs_receive_modal" data-toggle="modal">
+                            <i class="icon-home2" style="padding-right: 4px;"></i>
+                            Receive
+                        </button>
+
+						<button type="button" id="me_stencilwhs_btn_distribute_stencil" class="btn btn-primary" data-target="#me_stencilwhs_distribute_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-move-right" style="padding-right: 4px;"></i>
+                            Distribute
+                        </button>
+
+						<button type="button" id="me_stencilwhs_btn_return_stencil" class="btn btn-primary" data-target="#me_stencilwhs_return_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-move-left" style="padding-right: 4px;"></i>
+                            Return
+                        </button>
+
+						<button type="button" id="me_stencilwhs_btn_start_wash_stencil" class="btn btn-primary" data-target="#me_stencilwhs_start_wash_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-droplet2" style="padding-right: 4px;"></i>
+                            Start wash
+                        </button>
+
+						<button type="button" id="me_stencilwhs_btn_end_wash_stencil" class="btn btn-primary" data-target="#me_stencilwhs_end_wash_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-color-clear" style="padding-right: 4px;"></i>
+                            End wash
+                        </button>
+
+						<button type="button" id="me_stencilwhs_btn_defect_stencil" class="btn btn-primary" data-target="#me_stencilwhs_defect_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-alert" style="padding-right: 4px;"></i>
+                            Defect
+                        </button>
+
+						<button type="button" id="me_stencilwhs_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                            Refresh
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="me_stencilwhs_div_data_table" class="panel-body">
+            <table id="me_stencilwhs_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Receive stencil modal -->
+<div id="me_stencilwhs_receive_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">RECEIVE STENCIL</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">MFR_SN:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_mfr_sn_1" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LOCATION:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_location_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STENCIL_SN:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_stencilsn_1" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="me_stencilwhs_btncancel_1" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_stencilwhs_btnconfirm_1" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Distribute stencil modal -->
+<div id="me_stencilwhs_distribute_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">DISTRIBUTE STENCIL</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STENCIL_SN:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_stencilsn_2" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LINE:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_line_1" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_station_1" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">WO:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_wo_1" class="select-single-tags" >
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">P_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_pno_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">P_VERSION:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_pversion_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">P_DESC:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_pdesc_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LOAN EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_loan_empno_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="me_stencilwhs_btncancel_2" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_stencilwhs_btnconfirm_2" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Return stencil modal -->
+<div id="me_stencilwhs_return_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">RETURN STENCIL</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STENCIL_SN:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_stencilsn_3" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">RETURN EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_return_empno_1" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="me_stencilwhs_btncancel_3" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_stencilwhs_btnconfirm_3" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Start wash stencil modal -->
+<div id="me_stencilwhs_start_wash_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">START WASH STENCIL</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STENCIL_SN:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_stencilsn_4" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SEND EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_send_empno_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTION:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_action_1" class="form-control">
+								<option value="">Choose action</option>
+								<option value="Wash">Wash</option>
+								<option value="Return">Return</option>
+							</select>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="me_stencilwhs_btncancel_4" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_stencilwhs_btnconfirm_4" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- End wash stencil modal -->
+<div id="me_stencilwhs_end_wash_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">END WASH STENCIL</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STENCIL_SN:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_stencilsn_5" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 1:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_1" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 2:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_2" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 3:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_3" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 4:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_4" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 5:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_5" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 6:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_6" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 7:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_7" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TENSION 8:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_tension_8" type="number" class="form-control" min="0" max="99999999" oninput="if(this.value.length > 8) this.value = this.value.slice(0,8);">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_empno_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP_PASSWORD:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_password_1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="me_stencilwhs_btncancel_5" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_stencilwhs_btnconfirm_5" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Defect stencil modal -->
+<div id="me_stencilwhs_defect_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">DEFECT STENCIL</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STENCIL_SN:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_stencilsn_6" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DUTY AREA:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_duty_area" class="form-control">
+								<option value="">Choose duty area</option>
+								<option value="line">LINE</option>
+								<option value="toolroom">TOOL ROOM</option>
+								<option value="pe">PE</option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DUTY LOCATION:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_duty_location" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DUTY EMP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_stencilwhs_duty_empno" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DEFECT TYPE:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_defect_type" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DEFECT CODE:</label>
+						<div class="col-sm-9">
+							<select id="me_stencilwhs_defect_code" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="me_stencilwhs_btncancel_6" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_stencilwhs_btnconfirm_6" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/me_process/me_stencilwhs.js"></script>

@@ -1,0 +1,22 @@
+{
+    "chatbot": {
+        "start": "Xin chào!\nVui lòng nhập mã lỗi để kiểm tra giải pháp",
+        "error1": "Xin lỗi, tôi chỉ trả lời được những câu hỏi liên quan đến mã lỗi của hệ thống MES.",
+        "error2": "Mã lỗi này không tồn tại trên hệ thống, vui lòng kiểm tra lại!",
+        "title": "Trợ lý MES",
+        "input_message": "Nhập tin nhắn..."
+    },
+    "nav": {
+        "category": {
+            "main": "Main",
+            "form": "Forms",
+            "appearance": "Appearance",
+            "layout": "Layout",
+            "options": "Layout options",
+            "datavis": "Data visualization",
+            "extensions": "Extensions",
+            "tables": "Tables",
+            "pages": "Page kits"
+        }
+    }
+}

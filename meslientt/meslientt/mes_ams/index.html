@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud MES 3.0</title>
+    <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../assets/images/favicon.ico" type="image/x-icon">
+    <!-- Global stylesheets -->
+    <link href="../assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/core.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/components.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/colors.css" rel="stylesheet" type="text/css">
+    <link href="../assets/css/style.css" rel="stylesheet" type="text/css">
+    <!-- /global stylesheets -->
+    <!-- Core JS files -->
+    <script type="text/javascript" src="../assets/js/plugins/loaders/pace.min.js"></script>
+    <script type="text/javascript" src="../assets/js/core/libraries/jquery.min.js"></script>
+    <script type="text/javascript" src="../assets/js/core/libraries/bootstrap.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/loaders/blockui.min.js"></script>
+    <!-- /core JS files -->
+
+
+    <script type="text/javascript" src="../assets/js/plugins/visualization/d3/d3.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/forms/styling/switchery.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/forms/styling/uniform.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/forms/selects/bootstrap_multiselect.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/ui/moment/moment.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/pickers/daterangepicker.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/notifications/sweet_alert.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/forms/validation/validate.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/uploaders/fileinput.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/tables/datatables/datatables.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/tables/datatables/extensions/buttons.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/forms/selects/select2.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/notifications/sweet_alert.min.js"></script>
+    <script type="text/javascript" src="../assets/js/plugins/tables/datatables/extensions/jszip/jszip.min.js"></script>
+    <script type="text/javascript" src="../assets/js/pages/datatables_extension_buttons_init.js"></script>
+    <script type="text/javascript" src="../scripts/jquery.jsPlumb-1.4.0-all.js"></script>
+    <script type="text/javascript" src="../scripts/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="../scripts/jquery.contextMenu.js"></script>
+
+    <script type="text/javascript" src="index.js"></script>
+    <script type="text/javascript" src="../scripts/pages/core.js"></script>
+    <script type="text/javascript" src="../assets/js/core/app.js"></script>
+</head>
+
+<body class="sidebar-xs">
+    <!-- Main navbar -->
+    <div id="title_full" class="navbar navbar-inverse header-highlight">
+        <div>
+            <a class="navbar-brand" href="../"><!--img src="../assets/images/logo_light2.png" alt=""--><i
+                    class="icon-cloud-check2"></i><span>Cloud Mes 3.0</span></a>
+            <ul class="nav navbar-nav pull-right visible-xs-block">
+                <li><a data-toggle="collapse" data-target="#navbar-mobile"><i class="icon-tree5"></i></a></li>
+                <li><a class="sidebar-mobile-main-toggle"><i class="icon-paragraph-justify3"></i></a></li>
+                <li><a class="sidebar-mobile-secondary-toggle"><i class="icon-more"></i></a></li>
+                <li><a class="sidebar-mobile-opposite-toggle"><i class="icon-menu"></i></a></li>
+            </ul>
+        </div>
+        <div class="navbar-collapse collapse" id="navbar-mobile">
+            <ul class="nav navbar-nav">
+                <li>
+                    <a href="javascript:void(0);" onclick="window.location.href = window.location.href.split('?')[0];"><i class="icon-home4"></i> <span>Home</span></a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+				<li class="dropdown dropdown-user" id="dropdown-user">
+					<a class="dropdown-toggle" data-toggle="dropdown" id="dropdown-hi">
+						<!--img src="assets/images/logo-fii.png" alt=""-->
+						<i class="icon-user-check"></i>
+						<span id="mes_ams_txtHi"></span>
+						<i class="caret"></i>
+					</a>
+
+					<ul class="dropdown-menu dropdown-menu-right">
+						<li><a><i class="icon-vcard"></i> <span id="mes_ams_txtEmp_no"></span></a></li>
+						<li><a><i class="icon-user-plus"></i> <span id="mes_ams_txtEmp_name"></span></a></li>
+						<!--li><a><i class="icon-phone"></i> <span id="txtExt">535-31377</span></a></li-->
+						<li><a><i class="icon-envelop5"></i> <span id="mes_ams_txtEmail"></span></a>
+						</li>
+						<li class="divider"></li>
+						<li id="mes_ams_btnLogout"><a><i class="icon-switch"></i> Logout</a></li>
+					</ul>
+				</li>
+			</ul>
+            <div class="title_smt" id="titleShowError"><span id="titleLineName">PROJECT PROGRESS MANAGEMENT</span></div>
+        </div>
+    </div>
+    <!-- /main navbar -->
+    <!-- Page container -->
+    <div class="page-container">
+        <!-- Page content -->
+        <div class="page-content">
+            <!-- Main sidebar -->
+            <div class="sidebar sidebar-main">
+                <div class="sidebar-content">
+                    <!-- User menu -->
+                    <div class="sidebar-user">
+                        <div class="category-content">
+                            <div class="media">
+                                <a href="#" class="media-left"><img src="../assets/images/placeholder.jpg"
+                                        class="img-circle img-sm" alt=""></a>
+                                <div class="media-body">
+                                    <span class="media-heading text-semibold">SMT B01</span>
+                                    <div class="text-size-mini text-muted">
+                                        <i class="icon-pin text-size-small"></i> &nbsp;Bac Giang
+                                    </div>
+                                </div>
+                                <div class="media-right media-middle">
+                                    <ul class="icons-list">
+                                        <li>
+                                            <a href="#"><i class="icon-cog3"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /user menu -->
+                    <!-- Main navigation -->
+                    <div class="sidebar-category sidebar-category-visible">
+                        <div class="category-content no-padding">
+                            <ul class="navigation navigation-main navigation-accordion">
+                                <!-- Main -->
+                                <li class="navigation-header"><span>Main</span> <i class="icon-menu" title="Menu"></i>
+                                </li>
+                                <li class="active"><a href="javascript:void(0);"
+                                        onclick="window.location.href = window.location.href.split('?')[0];"><i
+                                            class="icon-home4"></i> <span>Home</span></a></li>
+                                <li>
+                                    <a href="./"><i class="icon-stack2"></i> <span>Menu</span></a>
+                                    <ul>
+                                        <li><a href="javascript:void(0);"
+                                                onclick="window.location.href = window.location.href.split('?')[0] ;">Hourly
+                                                Output Report</a></li>
+                                        <li><a href="javascript:void(0);"
+                                                onclick="window.location.href = window.location.href.split('?')[0] + '?msd_detail&'">MSD
+                                                Detail</a>
+                                        </li>
+                                    </ul>
+
+                                </li>
+                                <!-- /main -->
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- /main navigation -->
+                </div>
+            </div>
+            <!-- /main sidebar -->
+            <!-- Main content -->
+            <div class="content-wrapper">
+                <!-- Content area -->
+                <div class="content">
+                    <!-- Dashboard content -->
+                    <div id="main_content">
+
+                    </div>
+                    <!-- /dashboard content -->
+                    <!-- Footer -->
+                    <div class="footer text-muted">
+                        &copy; 2023. Foxconn VNIT-1
+                    </div>
+                    <!-- /footer -->
+                </div>
+                <!-- /content area -->
+            </div>
+            <!-- /main content -->
+        </div>
+        <!-- /page content -->
+    </div>
+    <!-- /page container -->
+</body>
+
+</html>

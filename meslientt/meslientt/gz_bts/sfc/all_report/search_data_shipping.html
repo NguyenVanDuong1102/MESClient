@@ -1,0 +1,267 @@
+<div class="panel panel-flat" id="search_data_shipping_mainForm">
+	<table class="table table-bordered table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px">
+				<div style="display: flex; align-items: center;">
+					<i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+					<span id="search_data_shipping_function-name" style="white-space: nowrap;">Function name</span>
+					<marquee style="WIDTH: 500px; margin-left: 100px;" scrolldelay="100" >
+						<img src="assets\images\gg.gif" width="30px" height="20px" />&nbsp;
+						<font color="#ff0000" style="font-size: 15px;">Welcome to Cloud MES SFC 3.0</font>
+					</marquee>
+				</div>
+                <a href="gz_bts/sfc/sop/search_data_shipping.pdf" target="_blank"
+                    style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left"
+                    data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+                </a>
+
+                <script>
+                    $('[data-popup=tooltip-custom]').tooltip({
+                        template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                    });
+                </script>
+			</th>
+		</tr>
+	</table>
+    
+    <div id="myPanel" class="panel panel-flat">
+        <div class="panel-heading">            
+            <div class="heading-title">
+                <ul class="icons-list">
+                    <li><a href="#" id="collapseBtn"><i class="icon-circle-up2"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="panel-body">
+           <div class="row" style="display: flex;">
+                <div class="form-group col-sm-2" style="padding-left: 10px;">                
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="button">DateFrom</button>
+                        </span>
+                        <div >
+                            <input id="search_data_shipping_txtDateFrom" type="text" class="form-control" >
+                        </div>
+                    </div>		
+                </div>
+                <div class="form-group col-sm-2" style="padding-left: 10px;">                
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="button">DateTo</button>
+                        </span>
+                        <div >
+                            <input id="search_data_shipping_txtDateTo" type="text" class="form-control" >
+                        </div>
+                    </div>		
+                </div>
+                <div class="form-group" style="font-size: 17px;padding-left: 20px;">                
+                    <div class="input-group" style="padding-top: 4px;">
+                        <label style="display: flex; align-items: center;">
+                            <input id="search_data_shipping_cb_Time" type="checkbox" class="styled" style="margin-right: 5px; transform: scale(1.5);">
+                            <span>Time</span>
+                        </label>				
+                    </div>
+                </div>
+                <div class="form-group" style="font-size: 17px;padding-left: 20px;">                
+                    <div class="input-group" style="padding-top: 4px;">
+                        <label style="display: flex; align-items: center;">
+                            <input id="search_data_shipping_cb_2" type="checkbox" class="styled" style="margin-right: 5px; transform: scale(1.5);">
+                            <span>H_Jobfinish in WHS</span>
+                        </label>				
+                    </div>
+                </div>
+                <div class="form-group" style="font-size: 17px;padding-left: 20px;">                
+                    <div class="input-group" style="padding-top: 4px;">
+                        <label style="display: flex; align-items: center;">
+                            <input id="search_data_shipping_cb_3" type="checkbox" class="styled" style="margin-right: 5px; transform: scale(1.5);">
+                            <span>H_Total </span>
+                        </label>				
+                    </div>
+                </div>
+                <div class="form-group" style="font-size: 17px;padding-left: 20px;">                
+                    <div class="input-group" style="padding-top: 4px;">
+                        <label style="display: flex; align-items: center;">
+                            <input id="search_data_shipping_cb_4" type="checkbox" class="styled" style="margin-right: 5px; transform: scale(1.5);">
+                            <span>H_CheckinWH </span>
+                        </label>				
+                    </div>
+                </div>
+                <div class="form-group" style="font-size: 17px;padding-left: 20px;">                
+                    <div class="input-group" style="padding-top: 4px;">
+                        <label style="display: flex; align-items: center;">
+                            <input id="search_data_shipping_cb_5" type="checkbox" class="styled" style="margin-right: 5px; transform: scale(1.5);">
+                            <span>H_Detail</span>
+                        </label>				
+                    </div>
+                </div>
+           </div>
+           <div class="row" style="display: flex;">
+                <div class="form-group col-sm-2" style="padding-left: 10px;">                
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary text-center" type="button">Field</button>
+                        </span>
+                        <select class="form-control" id="search_data_shipping_cbbField">
+                            <option value="ALL" selected>ALL</option>
+                            <option value="LOCATION" >LOCATION</option>
+                            <option value="SKUNO" >SKUNO</option>
+                            <option value="SYSSERIALNO" >SYSSERIALNO</option>
+                            <option value="WORKORDERNO" >WORKORDERNO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <input id="search_data_shipping_txtField" type="text" class="form-control" maxlength="20">
+                </div>
+                
+           </div>
+           <div class="row" style="display: flex;">
+                <div class="form-group col-sm-2" style="padding-left: 10px;">                
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary text-center" type="button">Station</button>
+                        </span>
+                        <select class="form-control" id="search_data_shipping_cbbStation">
+                            <option value="ALL" selected="true">ALL</option>
+                            <option value="CBS" >CBS</option>
+                            <option value="HOLD" >HOLD</option>
+                            <option value="JOBFINISH" >JOBFINISH</option>
+                            <option value="SHIPPING" >SHIPPING</option>
+                        </select>
+                    </div>		
+                </div>           
+                <div class="col-sm-2">
+                    <button id="search_data_shipping_btnSearch" class="btn btn-primary d-block">Query</button>
+                </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-flat hidden" id="search_data_shipping_panel_1">
+	<div class="panel-heading">
+		<h6 class="panel-title">H_Jobfinish in WHS</h6>
+		<div class="heading-elements">
+			<ul class="icons-list">
+				<li><a data-action="collapse"></a></li>
+				 <li><a data-action="close"></a></li> 
+			</ul>
+		</div>
+	</div>
+	
+	<div class="panel-body">
+		<div id="search_data_shipping_div_table_1">
+			<table id="search_data_shipping_show_data_1" class="table datatable-basic table-bordered table-striped table-hover">
+
+			</table>			
+		</div>
+	</div>
+</div>
+
+<div class="panel panel-flat hidden" id="search_data_shipping_panel_2">
+	<div class="panel-heading">
+		<h6 class="panel-title">H_Total</h6>
+		<div class="heading-elements">
+			<ul class="icons-list">
+				<li><a data-action="collapse"></a></li>
+				 <li><a data-action="close"></a></li> 
+			</ul>
+		</div>
+	</div>
+	
+	<div class="panel-body">
+		<div id="search_data_shipping_div_table_2">
+			<table id="search_data_shipping_show_data_2" class="table datatable-basic table-bordered table-striped table-hover">
+                
+			</table>			
+		</div>
+	</div>
+</div>
+
+<div class="panel panel-flat hidden" id="search_data_shipping_panel_3">
+	<div class="panel-heading">
+		<h6 class="panel-title">H_CheckinWH</h6>
+		<div class="heading-elements">
+			<ul class="icons-list">
+				<li><a data-action="collapse"></a></li>
+				 <li><a data-action="close"></a></li> 
+			</ul>
+		</div>
+	</div>
+	
+	<div class="panel-body">
+		<div id="search_data_shipping_div_table_3">
+			<table id="search_data_shipping_show_data_3" class="table datatable-basic table-bordered table-striped table-hover">
+
+			</table>			
+		</div>
+	</div>
+</div>
+
+<div class="panel panel-flat hidden" id="search_data_shipping_panel_4">
+	<div class="panel-heading">
+		<h6 class="panel-title">H_Detail</h6>
+		<div class="heading-elements">
+			<ul class="icons-list">
+				<li><a data-action="collapse"></a></li>
+				 <li><a data-action="close"></a></li> 
+			</ul>
+		</div>
+	</div>
+	
+	<div class="panel-body">
+		<div id="search_data_shipping_div_table_4">
+			<table id="search_data_shipping_show_data_4" class="table  datatable-basic table-bordered table-striped table-hover">
+
+			</table>			
+		</div>
+	</div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        // Bắt sự kiện click trên nút collapse
+        $("#collapseBtn").click(function(){
+            // Đảo ngược trạng thái collapse bằng cách thêm hoặc xóa lớp 'collapsed'
+            $("#myPanel").toggleClass("collapsed");
+            // Cập nhật biểu tượng icon
+            var $icon = $(this).find('i');
+            if ($("#myPanel").hasClass("collapsed")) {
+                $icon.removeClass('icon-circle-up2').addClass('icon-circle-down2');
+            } else {
+                $icon.removeClass('icon-circle-down2').addClass('icon-circle-up2');
+            }
+        });
+    });
+    // Hàm để định dạng thời gian thành 'YYYY/MM/DD HH24:MI:SS'
+    function search_data_shipping_getCurrentDateTime() {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = (now.getMonth() + 1).toString().padStart(2, '0');
+        var day = now.getDate().toString().padStart(2, '0');
+        var dateTime = year + '-' + month + '-' + day;
+        return dateTime;
+    }
+
+    // Lấy thẻ input "DateFrom" và "DateTo"
+    var dateFromInput = document.getElementById("search_data_shipping_txtDateFrom");
+    var dateToInput = document.getElementById("search_data_shipping_txtDateTo");
+
+    // Thiết lập giá trị mặc định cho các trường "DateFrom" và "DateTo" khi trang được tải
+    dateFromInput.value = search_data_shipping_getCurrentDateTime();
+    dateToInput.value = search_data_shipping_getCurrentDateTime();
+</script>
+<style>
+    .panel-body {
+        display: block; /* Hiển thị nội dung của panel mặc định */
+    }
+    .collapsed .panel-body {
+        display: none; /* Ẩn nội dung của panel khi nó được thu gọn */
+    }
+</style>
+
+
+<!--script type="text/javascript" src="scripts/pages/form_search.js"></script-->
+<script type="text/javascript" src="gz_bts/sfc/all_report/search_data_shipping.js"></script>
+

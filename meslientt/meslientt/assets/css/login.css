@@ -1,0 +1,9 @@
+body {
+  background: url(../images/bg.jpg)!important;
+  background-repeat: no-repeat!important;
+  background-position: 100%!important;
+  color: #333333!important;
+}
+.page-container {
+  background-color: rgba(18, 00, 36, 0.63) !important;
+}

@@ -1,0 +1,123 @@
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+
+<!-- Core JS files -->
+
+<!--script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script-->
+<script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script>
+<!-- /core JS files -->
+<style>
+    .control-label {
+        margin-top: 10px;
+    }
+</style>
+<div class="panel panel-flat">
+    <table class="table table-lg">
+        <tr class="border-double active">
+            <th colspan="6" style="font-size: 20px">
+                <i class="icon-paragraph-justify3" style="font-size: 19px;">
+                </i>&nbsp;&nbsp;&nbsp;
+                <span id="qa_hold_function_name">Function name</span>
+                <a href="gz_bts/sfc/sop/qa_hold.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a> 
+            </th>
+        </tr>
+    </table>
+
+        <div class="panel panel-flat">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label id="qa_hold_lblWOorSSN" class="col-lg-3 control-label">WO:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="qa_hold_input_wo_or_sn" class="form-control text-uppercase" readonly="true">
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Station:</label>
+                        <div class="col-lg-9 form-group">
+                            <div class="form-group has-feedback" id="qa_hold_group_station">										
+                                <select class="select-border-color border-warning" id="qa_hold_select_station" multiple="multiple" data-placeholder=" Select station">                                               
+                                    <!-- <optgroup label="Central Time Zone">
+                                        <option value="AL">Alabama</option>
+                                        <option value="IA">Iowa</option>
+                                        <option value="KS">Kansas</option>
+                                        <option value="KY">Kentucky</option>
+                                    </optgroup> -->
+                                </select>
+                                <div class="form-control-feedback">
+                                    <i class="icon-select2 text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Reason:</label>
+                        <div class="col-lg-9">
+                            <textarea id="qa_hold_textarea_reason" rows="3" cols="5" class="form-control"
+                                placeholder="Reason"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Message:</label>
+                        <div class="col-lg-9">
+                            <textarea id="qa_hold_textarea_message" rows="3" cols="5" class="form-control" style="font-size: 15px;font-weight: 500;"
+                                placeholder="Message" disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group control" style="margin-left: 14%;">
+                        <div class="radio-inline">
+                            <label>
+                                <input id="qa_hold_rdByWO" name="qa_hold_group" type="radio" checked="checked">
+                                By WO
+                            </label>
+                        </div>
+                        <div class="radio-inline" style="margin-left:10px">
+                            <label>
+                                <input id="qa_hold_rdBySSN" name="qa_hold_group" type="radio">
+                                By SSN
+                            </label>
+                        </div>
+
+                        <div class="radio-inline hold_option" style="margin-left:50px">
+                            <label>
+                                <input id="qa_hold_rdRightPoint" name="qa_hold_option" type="radio" checked="checked">
+                                RightPoint
+                            </label>
+                        </div>
+                        <div class="radio-inline" style="margin-left:10px">
+                            <label>
+                                <input id="qa_hold_rdHoldWip" name="qa_hold_option" type="radio">
+                                Hold Wip
+                            </label>
+                        </div>
+                    </div>
+                    <div style="float:right; ">
+                        <label style="font-size: 16px; margin-right: 50px;" id="qa_hold_lblCtrNo"> </label>
+                        <button style="margin-right: 10px; width: 86px;" type="button" id="qa_hold_btn_new"
+                            class="btn btn-success">New
+                            <i class="fa fa-plus-square position-left"></i>
+                        </button>
+
+                        <button type="button" id="qa_hold_btn_submit" class="btn btn-primary" disabled>Submit
+                            <i class="fa fa-save position-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div id="qa_hold_div_table">
+        <table id="qa_hold_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+        </table>
+    </div>
+</div>
+<script type="text/javascript" src="gz_bts/sfc/qa_process/qa_hold.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>

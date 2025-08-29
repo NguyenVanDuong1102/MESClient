@@ -1,0 +1,43 @@
+<div class="panel panel-flat">
+   
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th style="font-size: 20px">
+				<i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span id="download_from_sftp_function_name">Function name</span>
+			</th>				
+		</tr>
+	</table>
+    <table class="table table-lg">
+        <tr id="download_from_sftp_back" class="border-double active" >			
+            <td >
+				<div class="input-group content-group">
+					<div class="has-feedback has-feedback-left">
+						<input type="text" id="download_from_sftp_input_sn_history" class="form-control input-xlg"
+							placeholder="Search by SN" maxlength="20">
+						<div class="form-control-feedback">
+							<i class="icon-search4 text-muted text-size-base"></i>
+						</div>
+					</div>
+
+					<div class="input-group-btn">
+						<button type="submit" id="download_from_sftp_btn_search_history"
+							class="btn btn-primary btn-xlg">Search</button>
+					</div>
+				</div>
+			</td>
+        </tr>
+    </table>
+    <div id="download_from_sftp-div_table">
+        <table id="download_from_sftp-show-data"
+            class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+
+            <!-- Content auto load from API response -->
+            <!-- /Content auto load from API response -->
+        </table>
+    </div>
+</div>
+
+
+<script type="text/javascript" src="gz_bts/sfc/all_process/download_from_sftp.js"></script>
+
+

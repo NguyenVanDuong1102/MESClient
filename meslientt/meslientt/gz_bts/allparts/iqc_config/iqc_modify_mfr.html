@@ -1,0 +1,82 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="iqc_modify_mfr_function_name">IQC Modify MFR</span></th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+                        <button type="button" id="iqc_modify_mfr_btn_save" class="btn btn-primary">
+                            <i class="icon-checkbox-checked2" style="padding-right: 4px;"></i>
+                            Save
+                        </button>
+
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-2 text-bold">DOC_NO:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_doc_no" type="text" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-2 text-bold">CUST_KP_NO:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_cust_kp_no" readonly type="text" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-2 text-bold">OLD MFR_KP_NO:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_old_mfr_kp_no" readonly type="text" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-2 text-bold">MFR_KP_NO:</label>
+                                    <div class="col-lg-4">
+                                        <select id="iqc_modify_mfr_mfr_kp_no" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-2 text-bold">OLD MFR_CODE:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_old_mfr_code" readonly class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-2 text-bold">MFR_CODE:</label>
+                                    <div class="col-lg-4">
+                                        <select id="iqc_modify_mfr_mfr_code" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-2 text-bold">OLD MFR_NAME:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_old_mfr_name" readonly type="text" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-2 text-bold">MFR_NAME:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_mfr_name" readonly type="text" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" id="iqc_modify_mfr_vendor_code_div">
+                                    <label class="control-label col-lg-2 text-bold">VENDOR_CODE:</label>
+                                    <div class="col-lg-4">
+                                        <input id="iqc_modify_mfr_vendor_code" type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_modify_mfr.js"></script>

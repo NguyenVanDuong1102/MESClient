@@ -1,0 +1,179 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="tabler table-lg">
+            <tbody>
+                <tr class="active">
+                    <th colspan="6" style="font-size: 20px;"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;SMT Config Target</th>
+                </tr>                                
+                <tr class="active">
+                    <td class="col-md-8">
+                        <button type="button" id="kit_lcr_config_btn_add_config" class="btn btn-primary" data-target="#smt_config_target_add_config_modal" data-toggle="modal">
+                            <i class="icon-add" style="padding-right: 4px;"></i>
+                            Add Config
+                        </button>
+
+                        <button type="button" id="smt_config_target_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                            Refresh
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <hr style="margin: 10px 0; border-top: 1px solid #ddd;">
+        <div id="smt_config_target_div_data_table" class="panel-body">
+            <table id="smt_config_target_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-bordered">
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add config modal -->
+<div id="smt_config_target_add_config_modal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title">ADD NEW CONFIG</h5>
+            </div>
+
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">MODEL NAME:</label>
+                        <div class="col-sm-9">
+                            <!-- <input id="smt_config_target_model_name" type="text" class="form-control" maxlength="100"> -->
+                            <select id="smt_config_target_model_name">                                                          
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">LINE NAME:</label>
+                        <div class="col-sm-9">
+                            <!-- <input id="smt_config_target_line_name" type="t ext" class="form-control" maxlength="20">-->
+                             <select id="smt_config_target_line_name" class="form-control">
+
+                             </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">STATION:</label>
+                        <div class="col-sm-9">
+                            <!-- <input id="smt_config_target_station" type="text" class="form-control" maxlength="7"> -->
+                            <select id="smt_config_target_station" class="form-control">
+                                <option value="B">AOI2</option>
+                                <option value="T">AOI4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">TARGET:</label>
+                        <div class="col-sm-9">
+                            <input id="smt_config_target_target_value" type="number" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">START TIME:</label>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="icon-calendar22"></i></span>
+                                <input class="form-control" type="datetime-local" id="smt_config_target_start_time" > 
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button id="smt_config_target_btncancel_add" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+                <button id="smt_config_target_btnconfirm_add" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+            </div>      
+        </div>
+    </div>
+</div>
+
+<!-- Edit config modal -->
+<div id="smt_config_target_data_table-update-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title">EDIT CONFIG</h5>
+            </div>
+
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">MODEL NAME:</label>
+                        <div class="col-sm-9">
+                            <input id="smt_config_target_model_name_1" type="text" class="form-control" maxlength="100" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">LINE NAME:</label>
+                        <div class="col-sm-9">
+                            <input id="smt_config_target_line_name_1" type="text" class="form-control" maxlength="20" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">STATION:</label>
+                        <div class="col-sm-9">
+                            <input id="smt_config_target_station_1" type="text" class="form-control" maxlength="7"readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">TARGET:</label>
+                        <div class="col-sm-9">
+                            <input id="smt_config_target_target_value_1" type="number" class="form-control" maxlength="7">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-semibold control-label col-sm-3">START TIME:</label>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="icon-calendar22"></i></span>
+                                <input class="form-control" type="datetime-local" id="smt_config_target_start_time_1" > 
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button id="smt_config_target_btncancel_update" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+                <button id="smt_config_target_btnconfirm_update" type="button" class="btn btn-success" style="margin-left: 20px;">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete config modal -->
+<div id="smt_config_target_data_table-delete-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title">CONFIRM DELETE</h5>
+            </div>
+
+            <div class="modal-body">
+                Are you sure you want to delete?
+            </div>
+
+            <div class="modal-footer">
+                <button id="smt_config_target_btncancel_delete" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+                <button id="smt_config_target_btnconfirm_delete" type="button" class="btn btn-danger" data-dismiss="modal" style="margin-left: 20px;">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/smt_config/smt_config_target.js"></script>

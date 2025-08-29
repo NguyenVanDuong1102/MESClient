@@ -1,0 +1,163 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;PE Config BOM</th>
+                </tr>
+                <tr class="border-double active">
+                    <td class="col-md-8">
+                        <button type="button" id="pe_config_bom_btn_add_config" class="btn btn-primary" data-target="#pe_config_bom_add_config_modal" data-toggle="modal">
+                            <i class="icon-add" style="padding-right: 4px;"></i>
+                            Add config
+                        </button>
+
+						<button type="button" id="pe_config_bom_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                            Refresh
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="pe_config_bom_div_data_table" class="panel-body">
+            <table id="pe_config_bom_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add config modal -->
+<div id="pe_config_bom_add_config_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">ADD NEW CONFIG</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_skuno" type="text" class="form-control" maxlength="12">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO VERSION:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_sku_version" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_station" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">CUST_KP_NO:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_cust_kp_no" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STANDARD QTY:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_standard_qty" type="number" class="form-control" maxlength="7">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="pe_config_bom_btnconfirm_add" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Edit config modal -->
+<div id="pe_config_bom_data_table-update-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">EDIT CONFIG</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_skuno_1" type="text" readonly class="form-control" maxlength="12">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO VERSION:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_sku_version_1" type="text" readonly class="form-control" maxlength="10">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_station_1" type="text" readonly class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">CUST_KP_NO:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_cust_kp_no_1" type="text" readonly class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STANDARD QTY:</label>
+						<div class="col-sm-9">
+							<input id="pe_config_bom_standard_qty_1" type="number" class="form-control" maxlength="7">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="pe_config_bom_btnconfirm_update" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Delete config modal -->
+<div id="pe_config_bom_data_table-delete-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM DELETE</h5>
+			</div>
+
+			<div class="modal-body">
+				Are you sure you want to delete?
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="pe_config_bom_btnconfirm_delete" type="button" class="btn btn-primary" data-dismiss="modal" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/pe_config/pe_config_bom.js"></script>
+
+

@@ -1,0 +1,320 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;ME Offline Manage</th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+                        <button type="button" id="me_offline_manage_btn_drop" class="btn btn-danger" data-target="#me_offline_manage_drop_modal" data-toggle="modal">
+                            <i class="icon-trash" style="padding-right: 4px;"></i>
+                            Drop
+                        </button>
+
+                        <button type="button" id="me_offline_manage_btn_export" class="btn btn-success" style="margin-left: 20px;">
+                            <i class="icon-file-excel" style="padding-right: 4px;"></i>
+                            Export
+                        </button>
+
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">PRODUCT:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_product" class="select-single-tags" >
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">VERSION:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_version" class="select-single-tags">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">PROGRAM:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_program" class="select-single-tags" >
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">COMMENT:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_comment" class="select-single-tags" >
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">SMT TYPE:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_smt_type" class="select-single-tags">
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">DOC VER:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_doc_ver" class="select-single-tags">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">SHEET:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_sheet" class="select-single-tags">
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">DESC:</label>
+                                    <div class="col-lg-5">
+                                        <input id="me_offline_manage_desc" type="text" class="form-control" disabled>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">STATION:</label>
+                                    <div class="col-lg-5">
+                                        <select id="me_offline_manage_station" class="form-control" disabled>
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                    <div class="col-lg-5">
+                                        <input id="me_offline_manage_message" type="text" class="form-control" disabled>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="me_offline_manage_div_data_table_setup_sheet" class="panel-body">
+        </div>
+    </div>
+</div>
+
+<div id="me_offline_manage_drop_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM DROP</h5>
+			</div>
+
+			<div class="modal-body">
+                ARE YOU SURE YOU WANT TO DROP THIS SETUP SHEET? (NEED TO RE-IMPORT).
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_offline_manage_btn_confirm_drop" type="button" class="btn btn-primary" data-dismiss="modal" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="me_offline_manage_data_table_setup_sheet-update-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">MODIFY SETUP SHEET</h5>
+			</div>
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PRODUCT:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_product_2" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">VERSION:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_version_2" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DESC:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_desc_2" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PROGRAM:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_program_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">COMMENT:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_comment_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SMT TYPE:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_smt_type_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SHEET:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_sheet_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DOC VER:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_doc_ver_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SUPPORT PIN:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_support_pin_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">REMARKS:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_remark_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SLOT:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_slot_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FEEDER TYPE:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_feeder_type_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">KP NO:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_kp_no_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PROCESS:</label>
+						<div class="col-sm-9">
+                            <select id="me_offline_manage_process_2" class="form-control">
+                                <option value="T">T</option>
+                                <option value="B">B</option>
+                                <option value="D">D</option>
+                            </select>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">AVL:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_avl_2" type="text" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STANDARD QTY:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_standard_qty_2" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LOCATION:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_location_2" type="text" class="form-control" disabled>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_offline_manage_btnconfirm_modify" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="me_offline_manage_data_table_setup_sheet-replace-kp-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">REPLACE KP</h5>
+			</div>
+			<div class="modal-body">
+				<form class="form-horizontal">
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SMT_CODE:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_smt_code_3" type="text" class="form-control" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SLOT:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_slot_3" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">KP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_kp_no_3" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">QTY:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_qty_3" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">P_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_p_no_3" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">P_VER:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_p_ver_3" type="text" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LIST REPLACE_KP_NO:</label>
+						<div class="col-sm-9">
+                            <select id="me_offline_manage_list_replace_kp_no_3" class="form-control">
+                                <option value=""></option>
+                            </select>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">REPLACE_KP_NO:</label>
+						<div class="col-sm-9">
+							<input id="me_offline_manage_replace_kp_no_3" type="text" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="me_offline_manage_btn_add_replace_kp" type="button" class="btn btn-primary" style="margin-left: 20px;">ADD NEW</button>
+				<button id="me_offline_manage_btn_delete_replace_kp" type="button" class="btn btn-danger" style="margin-left: 20px;">DELETE</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/me_process/exceljs.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/me_process/me_offline_manage.js"></script>

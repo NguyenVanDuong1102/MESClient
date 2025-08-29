@@ -1,0 +1,29 @@
+.panel-flat .table-responsive table.text-nowrap tbody tr td{font-size:16px;line-height: 20px}
+.panel-flat .table-responsive table.text-nowrap tr{font-weight:bold}
+.panel-flat .table-responsive table.class-hide{display:none}
+.panel-flat .table-responsive table.text-nowrap tr td,.panel-flat .table-responsive table.text-nowrap tr th{padding:3px 3px;text-align:center;font-size:15px}
+.panel-flat .table-responsive table.text-nowrap tr th {font-weight: bold}
+.panel-flat .table-responsive table.text-nowrap tr td:last-child{text-align:left; padding-left: 5px}
+.panel-flat .table-responsive table.text-nowrap tr td.tq-text-blue{color:blue}
+.panel-flat .table-responsive table.text-nowrap tr td.tq-text-green{color:green;font-weight:900}
+.panel-flat .table-responsive table.text-nowrap tr .tq-text-red{color:red}
+.panel-flat .table-responsive table.text-nowrap tr td b.tq-text-900{font-weight:900}
+.panel-flat .table-responsive table.text-nowrap tr td span.label{font-size:16px;font-weight:bold}
+.panel-flat .table-responsive table.text-nowrap tr td span.label-warning {background-color:#ffe112;border-color:#ffe112;color:red}
+.panel-flat .table-responsive table.text-nowrap tr td .text-warning {color:#d8bf0f !important}
+.panel-flat .table-responsive table.text-nowrap tr td .text-warning span{color:#bf8328 !important}
+div.title_smt {font-size:26px;font-weight:900;text-align:center;line-height:45px;font-family:'Times New Roman', Times, serif}
+.panel-flat .table-responsive table.text-nowrap tr td span.label{width:80px}
+.footer {bottom:5px}
+#navbar-mobile .navbar-nav {margin-left: 0}
+/*Begin Index page*/
+#search{width:250px;border:2px solid #b8b8b8;padding:10px;position:absolute;top:1px;left:-9px;background-color:white}
+#Config-color{width:435px;border:2px solid #b8b8b8;position:absolute;top:1px;left:-9px;background-color:white}
+#Config-color #frmConfig-color{width:211px;float:left;border-right:2px solid #b8b8b8;padding:5px}
+#Config-color #explain{width:210px;float:left}
+#Config-color #explain div{width:221px;line-height:30px;text-align:center;border-bottom: 1px solid #b8b8b8;font-size:15px;font-weight:bold;margin-bottom:10px;font-family:Arial;position:relative}
+#search #frmSearch tr td, #Config-color #frmConfig-color tr td{padding:3px 3px;font:bold 13px arial}
+#search #frmSearch select, #Config-color #frmConfig-color select, #Config-color #frmConfig-color input {width:100px;height:25px;font:bold 13px arial}
+#wait-time{right:-13px}
+.edit-dropqty{background: url(../images/check-25.png) no-repeat center center;width:25px;height:25px;border:none}
+/*End Index page*/

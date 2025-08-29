@@ -1,0 +1,218 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-hover table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;SMT Fixture</th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+						<button type="button" id="smt_fixture_btn_online_fixture" class="btn btn-primary" data-target="#smt_fixture_online_modal" data-toggle="modal">
+                            <i class="icon-circles2" style="padding-right: 4px;"></i>
+                            Online
+                        </button>
+
+						<button type="button" id="smt_fixture_btn_offline_fixture" class="btn btn-primary" data-target="#smt_fixture_offline_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-switch2" style="padding-right: 4px;"></i>
+                            Offline
+                        </button>
+
+						<button type="button" id="smt_fixture_btn_changewo" class="btn btn-primary" data-target="#smt_fixture_changewo_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-pencil7" style="padding-right: 4px;"></i>
+                            Change WO
+                        </button>
+
+						<button type="button" id="smt_fixture_btn_list_alarm" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-notification2" style="padding-right: 4px;"></i>
+                            List alarm
+                        </button>
+
+						<button type="button" id="smt_fixture_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                            Refresh
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="smt_fixture_div_data_table" class="panel-body">
+            <table id="smt_fixture_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Online fixture modal -->
+<div id="smt_fixture_online_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">ONLINE FIXTURE</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FIXTURE SN:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-fixturesn-1" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LINE:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-line-1" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-station-1" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">WO:</label>
+						<div class="col-sm-9">
+							<select id="smt_fixture-wo-1" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP NO:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-emp-1" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="smt_fixture-btncancel-1" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="smt_fixture-btnconfirm-1" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Offline fixture modal -->
+<div id="smt_fixture_offline_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">OFFLINE FIXTURE</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FIXTURE SN:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-fixturesn-2" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP NO:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-emp-2" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PASSWORD:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-password-2" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="smt_fixture-btncancel-2" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="smt_fixture-btnconfirm-2" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Change WO fixture modal -->
+<div id="smt_fixture_changewo_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CHANGE WO FIXTURE</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FIXTURE SN:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-fixturesn-3" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LINE:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-line-3" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">STATION:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-station-3" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">OLD WO:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-oldwo-3" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">NEW WO:</label>
+						<div class="col-sm-9">
+							<select id="smt_fixture-newwo-3" class="form-control">
+								<option value=""></option>
+							</select>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EMP NO:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-emp-3" type="text" class="form-control" maxlength="10">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PASSWORD:</label>
+						<div class="col-sm-9">
+							<input id="smt_fixture-password-3" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="smt_fixture-btncancel-3" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="smt_fixture-btnconfirm-3" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/smt_process/smt_fixture.js"></script>

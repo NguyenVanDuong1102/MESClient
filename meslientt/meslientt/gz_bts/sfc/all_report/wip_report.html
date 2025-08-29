@@ -1,0 +1,105 @@
+<div class="panel panel-flat"  id="wip_report_main_form">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th  style="font-size: 20px">
+				<i class="icon-paragraph-justify3"
+					style="font-size: 19px;">
+				</i>&nbsp;&nbsp;&nbsp;
+				<span id="wip_report_function_name">Function name</span>
+                <a href="gz_bts/sfc/sop/wip_report.pdf" target="_blank" style="float: right;">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>         
+			</th>
+		</tr>	
+        <tr id="wip_report_back" class="border-double active" style="display: none;" >
+			<td colspan="1">
+				<div class="input-group" style="position: relative; text-align: center;">
+					<div style="position: absolute; left: 0; top: 50%; transform: translateY(-50%);font-size: 20px;">
+						<a href="#" id="wip_report_button_back"
+							data-original-title="Back to main function" data-placement="bottom"
+							data-popup="tooltip-custom"><i class="icon-arrow-left7"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+						</a>
+					</div>
+					<div style="margin-left: 30px;">
+						<span style="vertical-align: middle; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold;">Work Order Wip Report</span>
+					</div> 
+				</div>
+			</td>
+        </tr>
+	</table>
+    <form class="form-horizontal" action="#" id="wip_report_form_search">
+        <div class="panel panel-flat">            
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-2 control-label">Workorderno:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="wip_report_input_wo" class="form-control " maxlength="12">
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-2 control-label">Skuno:</label>
+                        <div class="form-group col-lg-9" id="wip_report_class_select">
+                            <select class="select-search" id="wip_report_select_skuno" data-width="100%">                                     
+                            </select>
+                        </div>
+                    </div>                  
+                </div>
+ 
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <div class="col-md-6" style="padding-left: 0px;">
+                            <label class="col-lg-4 control-label">Closed:</label>
+                            <div class="col-lg-8" style="padding-left: 13px; padding-right: 18%">
+                                <select data-placeholder="Select your state" class="bootstrap-select" id="wip_report_select_closed" data-width="100%">    
+                                    <option value="N">N</option>            
+                                    <option value="Y">Y</option>         
+                                    <option value="ALL">ALL</option>                                                        
+                                </select>
+                            </div>       
+                        </div>
+                        <div class="col-md-6">
+                            <label class="col-lg-4 control-label">WO Type:</label>
+                            <div class="col-lg-8" style="padding-left: 13px; padding-right: 18%">
+                                <select data-placeholder="Select your state" class="bootstrap-select" id="wip_report_select_wo_type" data-width="100%">            
+                                    <option value="ALL">ALL</option>            
+                                    <option value="Normal">Normal</option>         
+                                    <option value="RMA">RMA</option>  
+                                    <option value="HWS">HWS</option> 
+                                    <option value="SMT">SMT</option>
+                                    <option value="SI">SI</option>
+                                    <option value="REWORK">REWORK</option>                                                          
+                                </select>
+                            </div>       
+                        </div>            
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <div class="col-lg-2">
+                            <button id="wip_report_btn_submit" class="btn btn-primary"><i class="icon-search4 position-left"></i>Submit</button>
+                        </div>   
+                        <div class="col-sm-10">
+							<button id="wip_report_btn_excel" class="btn btn-success"><i class="icon-file-excel position-left"></i>Export to Excel</button>
+						</div>                    
+                    </div>
+                </div>                         
+            </div>
+        </div>
+    </form>
+	<div id="wip_report_div_table" class="table-responsive" >
+		<!-- <table id="wip_report_show_data" class="table datatable-basic table-bordered table-striped table-hover">		
+		</table>	 -->
+        <!-- <table id="wip_report_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>	 -->
+	</div>
+	<div id="wip_report_div_table_detail" class="table-responsive" >
+
+	</div>
+</div>
+
+<script type="text/javascript" src="assets/js/pages/form_select2.js"></script>
+<script type="text/javascript" src="Assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+<script type="text/javascript" src="gz_bts\sfc\all_report\wip_report.js"></script>
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<!-- /theme JS files -->

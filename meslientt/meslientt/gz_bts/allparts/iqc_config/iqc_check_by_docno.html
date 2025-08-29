@@ -1,0 +1,255 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;IQC Check By DOC_NO</th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <div class="panel-body" style="padding: 0">
+                        <div class="tabbable">
+                            <ul class="nav nav-tabs nav-tabs-solid nav-tabs-component nav-tabs-lg">
+                                <li class="active"><a href="#solid-rounded-tab1" data-toggle="tab"><i class="icon-checkmark-circle2" style="padding-right: 4px;"></i>Check</a></li>
+                                <li><a href="#solid-rounded-tab2" data-toggle="tab"><i class="icon-search4" style="padding-right: 4px;"></i>Search</a></li>
+                                <li id="iqc_check_by_docno_tab3"><a href="#solid-rounded-tab3" data-toggle="tab"><i class="icon-arrow-right6" style="padding-right: 4px;"></i>Skip station</a></li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="solid-rounded-tab1">
+                                    <form class="form-horizontal"  style="margin-top: 40px;">
+                                        <fieldset>
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">TR_SN:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_trsn" type="text" class="form-control" maxlength="30">
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">AQL:</label>
+                                                <div class="col-lg-5">
+                                                    <select id="iqc_check_by_docno_aql" class="form-control">
+                                                        <option value="0.01">0.01</option>
+                                                        <option value="0.015">0.015</option>
+                                                        <option value="0.025">0.025</option>
+                                                        <option value="0.040">0.040</option>
+                                                        <option value="0.065">0.065</option>
+                                                        <option value="0.1">0.1</option>
+                                                        <option value="0.15">0.15</option>
+                                                        <option value="0.25">0.25</option>
+                                                        <option value="0.40">0.40</option>
+                                                        <option value="0.65">0.65</option>
+                                                        <option value="1.0">1.0</option>
+                                                        <option value="1.5">1.5</option>
+                                                        <option value="2.5">2.5</option>
+                                                        <option value="4.0">4.0</option>
+                                                        <option value="6.5">6.5</option>
+                                                        <option value="10.0">10.0</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_doc_no" type="text" class="form-control">
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">DATE_CODE:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_date_code" type="text" class="form-control">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">PN:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_pn" type="text" class="form-control">
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">LOT_CODE:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_lot_code" type="text" class="form-control">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">MPN:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_mpn" type="text" class="form-control">
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">QTY:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_qty" type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+
+                                    <div id="iqc_check_by_docno_div_data_table">
+
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane" id="solid-rounded-tab2">
+                                    <form class="form-horizontal"  style="margin-top: 40px;">
+                                        <div style="margin-bottom: 20px;">
+                                            <button type="button" id="iqc_check_by_docno_btn_search" class="btn btn-success">
+                                                <i class="icon-search4" style="padding-right: 4px;"></i>
+                                                Search
+                                            </button>
+    
+                                            <button type="button" id="iqc_check_by_docno_btn_history_skip_station" class="btn btn-success" style="margin-left: 20px;">
+                                                <i class="icon-history" style="padding-right: 4px;"></i>
+                                                History skip station
+                                            </button>
+                                        </div>
+
+                                        <fieldset>
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_doc_no_search" type="text" class="form-control">
+                                                </div>
+                                            </div>
+        
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">START_DATE:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_start_date" class="form-control" type="date" name="date">
+                                                </div>
+                                            </div>
+        
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">END_DATE:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_end_date" class="form-control" type="date" name="date">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+
+                                    <div id="iqc_check_by_docno_div_dt_search">
+
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane" id="solid-rounded-tab3">
+                                    <form class="form-horizontal" style="margin-top: 40px;">
+                                        <fieldset>
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="iqc_check_by_docno_doc_no_pass" type="text" class="form-control">
+                                                </div>
+
+                                                <button type="button" id="iqc_check_by_docno_btn_pass" class="btn btn-success" style="margin-left: 20px;">
+                                                    <i class="icon-arrow-right6" style="padding-right: 4px;"></i>
+                                                    Pass
+                                                </button>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                                <div class="col-lg-5">
+                                                    <textarea id="iqc_check_by_docno_message" readonly rows="1" cols="5" class="form-control text-bold" placeholder="Message">PLEASE ENTER DOC_NO.</textarea>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Begin: Correct modal -->
+<div id="iqc_check_by_docno_correct_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM CORRECT</h5>
+			</div>
+
+			<div class="modal-body">
+                IS THIS TR_SN CORRECT?
+			</div>
+
+			<div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">NO</button>
+				<button id="iqc_check_by_docno_btn_confirm_correct" type="button" class="btn btn-primary" data-dismiss="modal" style="margin-left: 10px;">YES</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End: Correct modal -->
+
+<!-- Begin: Wrong modal -->
+<div id="iqc_check_by_docno_wrong_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM WRONG</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="iqc_check_by_docno_trsn_2" type="text" class="form-control" maxlength="30" readonly>
+						</div>
+					</div>
+					
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">PN:</label>
+						<div class="col-sm-9">
+							<input id="iqc_check_by_docno_pn_2" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">MPN:</label>
+						<div class="col-sm-9">
+							<input id="iqc_check_by_docno_mpn_2" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">DATE_CODE:</label>
+						<div class="col-sm-9">
+							<input id="iqc_check_by_docno_dc_2" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LOT_CODE:</label>
+						<div class="col-sm-9">
+							<input id="iqc_check_by_docno_lc_2" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">QTY:</label>
+						<div class="col-sm-9">
+							<input id="iqc_check_by_docno_qty_2" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button id="iqc_check_by_docno_btncancel" type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="iqc_check_by_docno_btnconfirm_wrong" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End: Wrong modal -->
+
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_check_by_docno.js"></script>

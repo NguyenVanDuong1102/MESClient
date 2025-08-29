@@ -1,0 +1,90 @@
+<div id="main-content">
+    <div class="col-md">
+        <div class="panel panel-success">
+            <table class="table table-bordered table-striped table-lg">
+                <tbody>
+                    <tr class="border-double active">
+                        <th colspan="6" style="font-size: 20px">
+                            <i class="icon-paragraph-justify3" style="font-size: 19px;"></i>   
+                            <span id="whs_confirm_label_function-name">IQC CONFIRM MSL</span>
+                        </th>
+                    </tr>
+                    <tr class="border-double active">
+                        <tr class="border-double active">
+                            <td colspan="6">
+                                <button type="button" class="btn btn-primary" data-target="#whs_confirm_modal" data-toggle="modal" style="margin-left: 20px;">
+                                    <i class="icon-checkmark4" style="padding-right: 4px;"></i>
+                                    Confirm
+                                </button>
+                
+                                <button type="button" id="whs_confirm_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+                                    <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                                    Refresh
+                                </button>
+                            </td>
+                        </tr>
+                    </tr>
+                </tbody>
+            </table>
+            <div id="whs_confirm_div_data_table" class="panel-body">
+                <table id="whs_confirm_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+                    <thead>
+                        <tr class="bg-primary">
+                            <th>TR_SN</th>
+                            <th>DOC_NO</th>
+                            <th>CUST_PN</th>
+                            <th>MFR_PN</th>
+                            <th>MFR_CODE</th>
+                            <th>DC</th>
+                            <th>LC</th>
+                            <th>QTY</th>
+                            <th>EXT_QTY</th>
+                            <th>WORK_FLAG</th>
+                            <th>START_TIME</th>
+                            <th>END_TIME</th>
+                            <th>EMP_NO</th>
+                            <th>EXT_DATE</th>
+                            <th>CONFIRM</th>
+                            <th>KP_TYPE</th>
+                            <th>KITTING_WO</th>
+                            <th>OVER_TIME</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+        <!-- start stir modal -->
+        <div id="whs_confirm_modal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h5 class="modal-title">CONFIRM EXPIRED DATE CODE</h5>
+                    </div>
+
+                    <div class="modal-body">
+                        <form class="form-horizontal">
+                            <div class="form-group">
+                                <label class="text-semibold control-label col-sm-3">TR_SN:</label>
+                                <div class="col-sm-9">
+                                    <input id="whs_confirm_trsn" type="text" class="form-control">
+                                </div>
+                            </div>					
+                        </form>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+                        <button id="whs_confirm_btn_confirm" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /start stir modal -->
+    </div>
+</div>
+
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/datatables.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/iqc_process/iqc_confirm_msl.js"></script>

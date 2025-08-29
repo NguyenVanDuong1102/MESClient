@@ -1,0 +1,53 @@
+{
+    "encoding_rules": {
+        "main": {
+            "import_excel": {
+                "title": "Nhập dữ liệu excel",
+                "value": "Nhấn nút này để nhập dữ liệu từ file excel"
+            },
+            "add": {
+                "title": "Thêm mới",
+                "value": "Nhấn nút này để mở cửa sổ thêm mới"
+            },
+            "search": {
+                "title": "Tìm kiếm",
+                "value": "Nhập mã lưu trình vào ô trống. Nhấn nút Search hoặc nhấn Enter để tìm kiếm lưu trình theo mã đã nhập"
+            }
+        },
+
+        "insert": {
+            "category": {
+                "title": "Tên phụ kiện",
+                "value": "Điền Category, không quá 30 ký tự"
+            },
+            "key_string": {
+                "title": "Chuỗi",
+                "value": "Điền Key String, không quá 50 ký tự. Ví du: AY******"
+            },
+            "length": {
+                "title": "Độ dài",
+                "value": "Điền độ dài chuỗi Key String"
+            },
+            "route_id": {
+                "title": "Mã lưu trình",
+                "value": "Điền mã lưu trình"
+            },
+            "vendor_code": {
+                "title": "Mã nhà cung ứng",
+                "value": "Điền Vendor Code không quá 10 ký tự, ví dụ: NSN"
+            },
+            "des": {
+                "title": "Mô tả",
+                "value": "Nhập mô tả không quá 100 ký tự. Nếu không cần thiết có thể bỏ qua"
+            },
+            "cancel": {
+                "title": "Nút hủy",
+                "value": "Nhấn nút này để hủy"
+            },
+            "save": {
+                "title": "Nút lưu",
+                "value": "Nhấn nút này để lưu thông tin vừa nhập"
+            }
+        }
+    }
+}

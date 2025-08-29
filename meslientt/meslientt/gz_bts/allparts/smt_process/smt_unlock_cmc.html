@@ -1,0 +1,143 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-primary">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+                    <span id="smt_unlock_cmc_function_name" style="white-space: nowrap;">Function name</span></th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <button type="button" id="smt_unlock_cmc_btn_unlock" class="btn btn-primary" data-target="#smt_unlock_cmc_search_modal" data-toggle="modal">
+                        <i class="icon-unlocked2" style="padding-right: 4px;"></i>
+                        Unlock-normal
+                    </button>
+
+                    <button type="button" id="smt_unlock_cmc_btn_unlock_abnormal" class="btn btn-danger" data-toggle="modal" data-target="#smt_unlock_cmc_abnormal_modal"style="margin-left: 10px;">
+                        <i class="icon-unlocked2" style="padding-right: 4px;"></i>
+                        Unlock-abnormal
+                    </button>
+
+                    <button type="button" id="smt_unlock_cmc_btn_config_no_check" class="btn btn-info" data-toggle="modal" data-target="#smt_unlock_cmc_config_no_check" style="margin-left: 10px;">
+                        <i class="icon-pen-plus" style="padding-right: 4px;"></i>
+                        Config No Check
+                    </button>
+
+                    <button type="button" id="smt_unlock_cmc_btn_refresh" class="btn btn-success" name="smt_unlock_cmc_toggleClass" style="margin-left: 30px;">
+                        <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                        Refresh
+                    </button>
+
+                    <button type="button" id="smt_unlock_cmc_btn_history" class="btn bg-grey" name="smt_unlock_cmc_toggleClass" style="margin-left: 30px;">
+                        <i class="icon-history" style="padding-right: 4px;"></i>
+                        History
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div id="smt_unlock_cmc_div_data_table" class="panel-body">
+            <table id="smt_unlock_cmc_data_table" class="table datatable-basic  table-bordered table-striped">
+            </table>
+        </div>
+    </div>
+</div>
+<!--Reason delete modal-->
+<div id="smt_unlock_cmc_abnormal_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Unlock abnormal</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form_group">
+						<label class="text-bold">Reason unlock abnormal:</label>
+						<textarea class="form-control text-bold" id="smt_unlock_cmc_text_reason" cols="5" rows="4" wrap="hard" maxlength="300" required></textarea>
+						<div id="smt_unlock_cmc_charCount">0/300</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="smt_unlock_cmc_btn_submit_abnormal" type="button" class="btn btn-danger" data-dismiss="modal">
+					OK
+				</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">
+					Cancel
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Reason delete modal-->
+
+<!--Config modal-->
+<div id="smt_unlock_cmc_config_no_check" class="modal fade">
+	<div class="modal-dialog modal-full">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Config SKUNO not Check MFT</h5>
+			</div>
+            <div class="modal-body">
+                <table>
+                    <tr >
+                        <div class="col-sm-4"></div>
+                        <div class="col-sm-3 has-feedback has-feedback-left">
+                            <input type="text" id="cmc_unlock_cmc_input_skuno" class="form-control input-xlg"
+                                placeholder="enter skuno in here!" maxlength="20">
+                            <div class="form-control-feedback">
+                                <i class="icon-linkedin2 text-muted text-size-base"></i>
+                            </div>
+                        </div>
+    
+                        <div class="col-sm-1 input-group-btn">
+                            <button type="submit" id="cmc_unlock_cmc_btn_add"
+                                class="btn btn-primary btn-xlg">Add</button>
+                        </div>
+                    </tr>
+                    <tr>
+                        <div  id="smt_unlock_cmc_div_table_config">
+                            <table id="smt_unlock_cmc_show_config_data" class="table table-bordered">					
+                            </table>
+                        </div>
+                    </tr>
+                </table>
+            </div>
+			
+		</div>
+	</div>
+</div>
+<!--/Config modal-->
+
+<!-- Delete modal -->
+<div id="smt_unlock_cmc-show-data-delete-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title">Confirm delete config no_check_MFT</h5>
+            </div>
+
+            <div class="modal-body">
+                Are you sure you want to delete this skuno?
+            </div>
+
+            <div class="modal-footer">
+                <button id="smt_unlock_cmc-btnConfirmDelete" type="button" class="btn btn-danger"
+                    data-dismiss="modal">Yes</button>
+                <button id="smt_unlock_cmc-btnCancelDelete" type="button" class="btn btn-default"
+                    data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Delete modal -->
+<script type="text/javascript" src="gz_bts/allparts/smt_process/smt_unlock_cmc.js"></script>

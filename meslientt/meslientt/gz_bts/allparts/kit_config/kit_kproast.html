@@ -1,0 +1,302 @@
+<div class="panel panel-flat">
+	<table class="table table-bordered table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="function-name">KIT KP Roast</span></th>
+		</tr>
+		<tr class="border-double active">
+			<td colspan="6">
+				<button type="button" class="btn btn-primary" data-target="#kit_kproast_start_roast_modal" data-toggle="modal">
+					<i class="icon-download" style="padding-right: 4px;"></i>
+					Start roast
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_kproast_end_roast_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-upload" style="padding-right: 4px;"></i>
+					End roast
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_kproast_in_box_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-cube" style="padding-right: 4px;"></i>
+					In box
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_kproast_out_box_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-drawer3" style="padding-right: 4px;"></i>
+					Out box
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_kproast_open_pack_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-book2" style="padding-right: 4px;"></i>
+					Open pack
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_kproast_vacuum_pack_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-folder-open" style="padding-right: 4px;"></i>
+					Vacuum pack
+				</button>
+
+				<button type="button" id="kit_kproast_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+					<i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+					Refresh
+				</button>
+			</td>
+		</tr>
+	</table>
+
+	<div id="kit_kproast_div_data_table" class="panel-body">
+		<table id="kit_kproast_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+		</table>
+	</div>
+</div>
+
+<!-- start roast modal -->
+<div id="kit_kproast_start_roast_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">START ROAST</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_trsn" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">MSD LEVEL:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_msd_level" type="text" class="form-control" readonly>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FLOOR LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_floor_life" type="text" class="form-control" readonly>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_kproast_btn_start_roast" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /start roast modal -->
+
+<!-- end_roast_modal -->
+<div id="kit_kproast_end_roast_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">END ROAST</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_trsn_2" type="text" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_kproast_btn_end_roast" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /end roast modal -->
+
+<!-- inbox modal -->
+<div id="kit_kproast_in_box_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">IN BOX</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_trsn_3" type="text" class="form-control">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">MSD LEVEL:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_msd_level_2" type="text" class="form-control" readonly>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FLOOR LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_floor_life_2" type="text" class="form-control" readonly>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LEFT LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_left_life" type="text" class="form-control" readonly>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_kproast_btn_inbox" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /inbox modal -->
+
+<!-- outbox modal -->
+<div id="kit_kproast_out_box_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">OUT BOX</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_trsn_4" type="text" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_kproast_btn_outbox" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /outbox modal -->
+
+<!-- open pack modal -->
+<div id="kit_kproast_open_pack_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">OPEN PACK</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_trsn_5" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">MSD LEVEL:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_msd_level_3" type="text" class="form-control" readonly>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FLOOR LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_floor_life_3" type="text" class="form-control" readonly>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LEFT LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_left_life_2" type="text" class="form-control" readonly>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_kproast_btn_open_pack" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /open pack modal -->
+
+<!--  vacuum pack modal -->
+<div id="kit_kproast_vacuum_pack_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">VACUUM PACK</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_trsn_6" type="text" class="form-control">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">MSD LEVEL:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_msd_level_4" type="text" class="form-control" readonly>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FLOOR LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_floor_life_4" type="text" class="form-control" readonly>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">LEFT LIFE:</label>
+						<div class="col-sm-9">
+							<input id="kit_kproast_left_life_3" type="text" class="form-control" readonly>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_kproast_btn_vacuum_pack" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /vacuum pack modal -->
+
+<script type="text/javascript" src="gz_bts/allparts/kit_config/kit_kproast.js"></script>

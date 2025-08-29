@@ -1,0 +1,22 @@
+{
+    "chatbot": {
+        "start": "Hello!\nPlease enter the error code to check the solution",
+        "error1": "Sorry, I can only answer questions related to MES system error codes.",
+        "error2": "This error code does not exist in the system, please check again!",
+        "title": "MES Assistant",
+        "input_message": "Enter a message..."
+    },
+    "nav": {
+        "category": {
+            "main": "Main",
+            "form": "Forms",
+            "appearance": "Appearance",
+            "layout": "Layout",
+            "options": "Layout options",
+            "datavis": "Data visualization",
+            "extensions": "Extensions",
+            "tables": "Tables",
+            "pages": "Page kits"
+        }
+    }
+}

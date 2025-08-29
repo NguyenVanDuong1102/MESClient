@@ -1,0 +1,123 @@
+<div class="panel panel-flat" id="tuning_for_hongyu_mainForm">
+    <table class="table table-striped table-hover table-lg">
+        <tr class="border-double active">
+            <th colspan="6" style="font-size: 20px">
+                <div style="display: flex; align-items: center;">
+                    <i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+                    <span id="tuning_for_hongyu-function-name" style="white-space: nowrap;">Function name</span>
+                    <marquee style="WIDTH: 500px; margin-left: 100px;" scrolldelay="100">
+                        <img src="assets/images/gg.gif" width="30px" height="20px" />&nbsp;
+                        <font color="#ff0000" style="font-size: 15px;">Welcome to Cloud MES SFC 3.0</font>
+                    </marquee>
+                </div>
+                <a href="gz_bts/sfc/sop/tuning_for_hongyu.pdf" target="_blank"
+                   style="position: absolute; left: 95%; top: 80px;" title data-original-title="SOP" data-placement="left"
+                   data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+                </a>
+
+                <script>
+                    $('[data-popup=tooltip-custom]').tooltip({
+                        template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                    });
+                </script>
+            </th>
+        </tr>
+    </table>
+    <div class="row" style="padding-top: 20px;">
+        <div class="form-group col-lg-2" style="padding-left: 15px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">SN</button>
+                </span>
+                <div>
+                    <input id="tuning_for_hongyu_txtSN" type="text" class="form-control" placeholder="serial number">
+                </div>
+            </div>      
+        </div>
+        <div class="form-group col-lg-2">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">DateFrom</button>
+                </span>
+                <div>
+                    <input id="tuning_for_hongyu_txtDateFrom" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-lg-2">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">DateTo</button>
+                </span>
+                <div>
+                    <input id="tuning_for_hongyu_txtDateTo" type="text" class="form-control">
+                </div>
+            </div>      
+        </div>
+        <div class="form-group col-lg-1" style="font-size: 17px; padding-left: 20px;">                
+            <div class="input-group" style="padding-top: 4px;">
+                <label style="display: flex; align-items: center;">
+                    <input id="tuning_for_hongyu_cb_HUG" type="checkbox" onclick="showInputField(this)" class="styled" style="margin-right: 10px; transform: scale(1.5);">
+                    <span style="padding-top: 2px;">Hungary</span>
+                </label>                
+            </div>
+        </div>
+        <div id="tuning_for_hongyu_ShipDateDiv" class="form-group col-lg-2" style="visibility: hidden;">
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">ShipDate:</button>
+                </span>
+                <div>
+                    <input id="tuning_for_hongyu_txtShipDate" type="text" class="form-control">
+                </div>
+            </div>    
+        </div>
+        <script>
+            function showInputField(checkbox) {
+            var snInput = document.getElementById("tuning_for_hongyu_ShipDateDiv");
+            var snInputField = document.getElementById("tuning_for_hongyu_txtShipDate");
+            if (checkbox.checked) {
+                snInput.style.visibility = "visible";
+                snInputField.required = true; // Make the input field required
+                snInputField.value = tuning_for_hongyu_getCurrentDateTime();
+            } else {
+                snInput.style.visibility = "hidden";
+                snInputField.required = false; // Make the input field not required
+                snInputField.value = ""; // Clear the input field value
+            }
+        }
+        </script>
+        <div class="form-group col-lg-1">
+            <button id="tuning_for_hongyu_btnSearch" class="btn btn-primary d-block">Search</button>
+        </div>
+    </div>
+    
+    <div id="tuning_for_hongyu_div_table">
+        <table id="tuning_for_hongyu_show_data_wrapper" class="table table-bordered">
+            <!-- Content auto load from API response -->
+        </table>
+    </div>
+</div>
+<script>
+    // Hàm để định dạng thời gian thành 'YYYY/MM/DD HH24:MI:SS'
+    function tuning_for_hongyu_getCurrentDateTime() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = (now.getMonth() + 1).toString().padStart(2, '0');
+        const day = now.getDate().toString().padStart(2, '0');
+        const dateTime = `${year}/${month}/${day} 07:30`;
+        return dateTime;
+    }
+
+    // Lấy thẻ input "DateFrom" và "DateTo"
+    const dateFromInput = document.getElementById("tuning_for_hongyu_txtDateFrom");
+    const dateToInput = document.getElementById("tuning_for_hongyu_txtDateTo");
+    const shipDateInput = document.getElementById("tuning_for_hongyu_txtShipDate");
+
+    // Thiết lập giá trị mặc định cho các trường "DateFrom" và "DateTo" khi trang được tải
+    dateFromInput.value = tuning_for_hongyu_getCurrentDateTime();
+    dateToInput.value = tuning_for_hongyu_getCurrentDateTime();
+    shipDateInput.value = tuning_for_hongyu_getCurrentDateTime();
+</script>
+<script type="text/javascript" src="gz_bts/sfc/all_report/tuning_for_hongyu.js"></script>

@@ -1,0 +1,270 @@
+<div class="panel panel-flat test-daily-report" id="page">
+    <div class="panel">
+        <table class="table table-striped table-hover table-lg table-borderless">
+            <tr class="">
+                <th style="font-size: 20px">
+                    <i class=" icon-pie-chart2" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span id="function_name"
+                        class="test-daily-report">Function name</span>
+                        <a href="gz_bts/sfc/sop/test_daily_report.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                            <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                        </a>
+                        <script>
+                            $('[data-popup=tooltip-custom]').tooltip({
+                                template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                            });					
+                        </script>
+                </th>
+            </tr>
+
+            <tr style="display: none;" class="test-daily-report" id="tr_skuno_title">
+                <td colspan="1">
+                    <div class="input-group" style="position: relative; text-align: center;">
+                        <div style="position: absolute; left: 0; top: 50%; transform: translateY(-50%);">
+                            <a href="#" id="btn_back" class="test-daily-report"
+                                ><i class="icon-arrow-left7" style="font-size: 25px;" data-original-title="Back to main window" data-placement="right"
+                                data-popup="tooltip-custom"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+                            </a>
+                        </div>
+                        <div style="margin-left: 650px;">
+                            <span class="text-semibold text-primary test-daily-report" style="font-size: 14pt;" id="skuno_title">Skuno information</span>
+                        </div> 
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>    
+
+    <div class="test-daily-report" id="div_main_window">
+        <table class="table table-striped table-hover table-borderless">
+            <tr>
+                <td style="width: 600px;">
+                    <div class="form-group col-lg-4">
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="button">Station</button>
+                            </span>
+                            <select class="form-control test-daily-report" id="sl_station">
+                                <option value="BST" selected>BST</option>
+                                <!-- <option value="BST">BST1</option>
+                                <option value="FT">FT</option>
+                                <option value="IP">IP</option>
+                                <option value="LBTS">LBTS</option>
+                                <option value="PERFORMANCE">PERFORMANCE</option>
+                                <option value="TUNING1">TUNING1</option>
+                                <option value="RTWP">RTWP</option>
+                                <option value="IMD1">IMD1</option>
+                                <option value="RAP">RAP</option>
+                                <option value="SWDL">SWDL</option>
+                                <option value="SWDL">BSCAN</option>
+                                <option value="OTA">OTA</option>
+                                <option value="CALIBRATION">CALIBRATION</option>
+                                <option value="GB">GB</option>
+                                <option value="TRX_BST">TRX_BST</option>
+                                <option value="PRE_TUNING">PRE_TUNING</option>
+                                <option value="OTA1">OTA1</option>
+                                <option value="UWA">UWA</option>
+                                <option value="HATS">HATS</option>
+                                <option value="GROUND">GROUND</option>
+                                <option value="AOI2">AOI2</option>
+                                <option value="AOI4">AOI4</option> -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="button">Period</button>
+                            </span>
+                            <select class="form-control test-daily-report" id="sl_period">
+                                <option value="NOW">Today</option>
+                                <option value="1">A day</option>
+                                <option value="7" selected>A week</option>
+                                <option value="30">30 days</option>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <div class="form-group col-lg-4 test-daily-report" id="div_input_date" style="display: none;">
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="button">Date</button>
+                            </span>
+                            <input class="form-control test-daily-report" type="text" id="input_date" placeholder="YYYY-MM-DD" maxlength="10">
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 500px;">
+                    <div class="form-group col-lg-7">
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="button">Skuno</button>
+                            </span>
+                            <select class="form-control test-daily-report" id="sl_skuno">
+                                <option value="ALL" selected>ALL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-5">
+                        <div class="input-group">
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="button">Type</button>
+                            </span>
+                            <select class="form-control test-daily-report" id="sl_type">
+                                <option value="FRESH" selected>FRESH</option>
+                                <option value="REWORK">REWORK</option>
+                            </select>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <button class="btn btn-success test-daily-report" type="button" id="btn_search">Search</button>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    
+        <!--#region total information-->
+        <div class="panel panel-flat test-daily-report" id="div_total">
+            <div class="panel-heading">
+                <h5 class="panel-title col-lg-2">
+                    <span class="text-primary-600">
+                        Statistics pass rates in test stations
+                    </span>
+                </h5>
+                <div class="col-lg-6">
+                    <div class="col-lg-4">
+                        <button class="btn" style="background-color: #66FF00;"></button>
+                        <label class="text-bold">Reached</label>
+                    </div>
+                    <div class="col-lg-4">
+                        <button class="btn" style="background-color: #FFCC00;"></button>
+                        <label class="text-bold">Alarm</label>
+                    </div>
+                    <div class="col-lg-4">
+                        <button class="btn" style="background-color: #FF3333;"></button>
+                        <label class="text-bold">Unreached</label>
+                    </div>
+                </div>
+            </div>
+            <div style="height: 40px;"></div>
+            <div class="table-reponsive test-daily-report" id="div_table_total">
+                <table id="table_total" class="table table-bordered test-daily-report">
+                    <!-- <thead>
+                        <tr class="bg-primary">
+                            <th>CODENAME</th>
+                            <th>SKUNO</th>
+                            <th>STATION</th>
+                            <th>DAY1</th>
+                            <th>DAY2</th>
+                            <th>DAY3</th>
+                            <th>DAY4</th>
+                            <th>DAY5</th>
+                            <th>DAY6</th>
+                            <th>DAY7</th>
+                        </tr>
+                    </thead> -->
+                </table>
+            </div>
+            <!-- #endregion /total information-->
+        </div>
+    </div> 
+    
+    <div class="test-daily-report" id="div_skuno_infor" style="display: none;">
+        <div class="chart-container">
+            <div class="chart has-fixed-height test-daily-report" id="chart"></div>
+        </div>
+        <div style="height: 30px;"></div>
+
+        <div class="panel panel-flat test-daily-report" id="">
+            <div class="panel-heading">
+                <h5 class="panel-title col-lg-2">
+                    <span class="text-primary-600">
+                        Statistics by Workorder number
+                    </span>
+                </h5>                
+            </div>
+            <div style="height: 20px;"></div>
+            <div class="table-reponsive">
+                <table id="table_wo" class="table table-bordered test-daily-report">
+                    <thead>
+                        <tr class="bg-primary">
+                            <th>SKUNO</th>
+                            <th>POSTDATE</th>
+                            <th>STATION</th>
+                            <th>PRODUCTIONLINE</th>
+                            <th>SHIFT</th>
+                            <th>WORKORDERNO</th>
+                            <th>TOTAL</th>
+                            <th>PASS</th>
+                            <th>FAIL</th>
+                            <th>LASTEDITBY</th>
+                            <th>LASTEDITDT</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+        <div style="height: 20px;"></div>
+        <div class="panel panel-flat test-daily-report" id="div_table_sn" style="display: none;">
+            <div class="panel-heading">
+                <h5 class="panel-title col-lg-2">
+                    <span class="text-primary-600">
+                        Statistics by SN
+                    </span>
+                </h5>                
+            </div>
+            <div style="height: 20px;"></div>
+            <div class="table-reponsive">
+                <table id="table_sn" class="table table-bordered test-daily-report">
+                    <thead>
+                        <tr class="bg-primary">                        
+                            <th>WORKORDERNO</th>
+                            <th>SYSSERIALNO</th>
+                            <th>SCANTIME</th>
+                            <th>PRODUCTIONLINE</th>
+                            <th>SHIFT</th>
+                            <th>PRODUCTSTATUS</th>
+                            <th>EVENTPASS</th>
+                            <th>EVENTFAIL</th>                          
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+
+    <style>
+        .label-td{
+            width: 60px;
+            height: 25px;
+            font-size: 12pt;
+            color: yellow;
+            text-align: center;
+            background-color: #FF3333;
+        }
+
+        .lable-unreached {            
+            background-color: #FF3333;            
+        }
+
+        .label-reached{           
+            background-color: #00CC33;  
+            color: white;      
+        }
+
+        .label-alarm{
+            background-color: #FFCC33;
+            color: red;
+        }
+    </style>
+
+
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/daterangepicker.js"></script>
+<script type="text/javascript" src="assets/js/plugins/visualization/echarts/echarts.js"></script>
+<script type="text/javascript" src="gz_bts/sfc/all_report/test_daily_report.js"></script>

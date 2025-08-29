@@ -1,0 +1,109 @@
+<!-- --------------------------------Develop by Simba 2025/06/05---------------------------------- -->
+<div class="panel panel-flat" id = "search_lock_data_form">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px">
+				<i class="icon-paragraph-justify3"
+					style="font-size: 19px;">
+				</i>&nbsp;&nbsp;&nbsp;
+				<span id="search_lock_data_function_name">Function name</span>
+			</th>
+		</tr>
+	</table>
+		<div class="panel panel-flat" style="margin-bottom: 0;">
+			<div class="panel-body">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label>Sysserialno</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_sysserialno" placeholder="DH250200012" maxlength="30">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Skuno</label>
+                            <select class="select-search" id="search_lock_data_select_skuno" data-width="100%">
+                                <option value="ALL" selected>ALL</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label>Workorderno</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_workorderno" placeholder="002690001651" maxlength="12">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Station</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_station" placeholder="MA2" maxlength="30">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Lock time from</label>
+						    <input id="search_lock_data_search_lock_time_from" type="datetime-local" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Status</label>
+                            <select class="bootstrap-select" id="search_lock_data_search_status" data-width="100%">
+                                <option value="0" selected>Locked</option>
+                                <option value="1">Unlocked</option>
+                                <option value="ALL">ALL</option>
+                            </select>
+                        </div>
+                   </div>
+                </div>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label>Reason</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_reason" placeholder="Lock after completing the repair" maxlength="1000">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Lock by</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_lock_by" placeholder="V00000001" maxlength="10">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Unlock by</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_unlockby" placeholder="V00000002" maxlength="10">
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <label>Department</label>
+                            <select class="bootstrap-select" id="search_lock_data_search_department" data-width="100%">
+                                <option value="" selected></option>
+                                <option value="PE">PE</option>
+                                <option value="RE">RE</option>
+                                <option value="QA">QA</option>
+                                <option value="IPQC">IPQC</option>
+                                <option value="SQE">SQE</option>
+                                <option value="PQE">PQE</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label>Lock time to</label>
+                            <input id="search_lock_data_search_lock_time_to" type="datetime-local" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <label>IP Unlock</label>
+                            <input type="text" class="form-control" id="search_lock_data_search_ip_unlock" placeholder="10.220.19.99" >
+                        </div>
+                   </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <div class="text-right">
+                        <button type="button" class="btn btn-primary" id="search_lock_data_btn_search">Search <i
+                                class="icon-search4 position-right"></i></button>
+                    </div>
+                </div>
+			</div>
+		</div>
+
+	<div id="search_lock_data_div_table">
+		<table id="search_lock_data_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>
+	</div>
+</div>
+
+<!-- Insert modal -->
+
+
+
+<script type="text/javascript" src="gz_bts/sfc/all_report/search_lock_data.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_select2.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<script type="text/javascript" src="assets/js/pages/uploader_bootstrap.js"></script>

@@ -1,0 +1,158 @@
+<div class="panel panel-flat">
+	<table class="table table-bordered table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="function-name">KIT Solder Stir</span></th>
+		</tr>
+		<tr class="border-double active">
+			<td colspan="6">
+				<button type="button" class="btn btn-primary" data-target="#kit_solder_stir_start_stir_modal" data-toggle="modal">
+					<i class="icon-download" style="padding-right: 4px;"></i>
+					Start Stir
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_solder_stir_end_stir_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-upload" style="padding-right: 4px;"></i>
+					End Stir
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_solder_stir_confirm_end_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-checkmark4" style="padding-right: 4px;"></i>
+					Confirm End
+				</button>
+
+				<button type="button" class="btn btn-primary" data-target="#kit_solder_stir_confirm_end_si_modal" data-toggle="modal" style="margin-left: 20px;">
+					<i class="icon-checkmark4" style="padding-right: 4px;"></i>
+					Confirm End SI
+				</button>
+
+				<button type="button" id="kit_solder_stir_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+					<i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+					Refresh
+				</button>
+			</td>
+		</tr>
+	</table>
+
+	<div id="kit_solder_stir_div_data_table" class="panel-body">
+		<table id="kit_solder_stir_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+		</table>
+	</div>
+</div>
+
+<!-- start stir modal -->
+<div id="kit_solder_stir_start_stir_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">START stir</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_solder_stir_trsn" type="text" class="form-control">
+						</div>
+					</div>					
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_solder_stir_btn_start_stir" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /start stir modal -->
+
+<!-- end_stir_modal -->
+<div id="kit_solder_stir_end_stir_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">END stir</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_solder_stir_trsn_2" type="text" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_solder_stir_btn_end_stir" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /end stir modal -->
+
+<!-- confirm end modal -->
+<div id="kit_solder_stir_confirm_end_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM END</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_solder_stir_trsn_3" type="text" class="form-control">
+						</div>
+					</div>					
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_confirm_end_stir_btn_confirm_end" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- confirm end modal -->
+
+<!-- confirm end si modal -->
+<div id="kit_solder_stir_confirm_end_si_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM END</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TR_SN:</label>
+						<div class="col-sm-9">
+							<input id="kit_solder_stir_trsn_4" type="text" class="form-control">
+						</div>
+					</div>					
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="kit_confirm_end_stir_btn_confirm_end_si" type="button" class="btn btn-primary" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- confirm end si modal -->
+
+<script type="text/javascript" src="gz_bts/allparts/kit_config/kit_solder_stir.js"></script>

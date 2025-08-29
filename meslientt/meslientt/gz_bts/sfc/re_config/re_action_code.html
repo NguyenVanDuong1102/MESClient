@@ -1,0 +1,184 @@
+<div class="panel panel-flat">
+	<table class="table table-striped table-hover table-lg">
+		<tr class="">
+			<th style="font-size: 20px">
+				<i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span
+					id="function-name" class="re-action-code">Function name</span>
+					<a href="gz_bts/sfc/sop/re_action_code.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+						<i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+					</a>
+			</th>	
+			<th></th>		
+		</tr>		
+		<tr class="active">
+			<td>
+                <div class="form-group">					
+					<a class="" href="#" data-toggle="modal" data-target="#re_action_code_modal_insert" title data-original-title="Add new action code" data-placement="right" data-popup="tooltip-custom">
+						<i class="icon-add"></i>
+					</a>					
+                </div>								              
+			</td>			
+            <td style="width: 40%;">
+                <div class="input-group content-group">
+                    <div class="has-feedback has-feedback-left">
+                        <input type="text" id="input_code_name" class="form-control input-xlg re-action-code" placeholder="Search by Action code name" maxlength="30">
+                        <div class="form-control-feedback">
+                            <i class="icon-search4 text-muted text-size-base"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group-btn">
+                        <button type="button" id="btn_search" class="btn btn-primary btn-xlg re-action-code">Search</button>
+                    </div>
+                </div>
+            </td>            
+		</tr>
+	</table>
+	<div class="panel panel-flat re-action-code" id="div_table">
+		<table id="table" class="table table-bordered re-action-code">
+			<thead>
+				<tr class="bg-primary">
+					<th>CODENAME</th>
+					<th>CODEDESC1</th>
+					<th>CODEDESC2</th>
+					<th>LASTEDITBY</th>
+					<th>LASTEDITDT</th>
+					<th>CODENAME0</th>
+					<th>ACTION</th>                  
+				</tr>
+			</thead>
+		</table>
+	</div>	
+</div>
+
+<!-- Insert modal -->
+<div id="re_action_code_modal_insert" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-success">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Add new action code</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal form-validate-jquery" action="#">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-4">Code Name: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-8">
+							<input id="code_name_i" type="text" class="form-control re-action-code" required
+								placeholder="A11" maxlength="20"/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-4">Code Description (English): <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-8">
+							<input id="code_desc1_i" type="text" class="form-control re-action-code" required
+								placeholder="Write Description in English" maxlength="100"/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-4">Code Description (Chinese):</label>
+						<div class="col-sm-8">
+							<input id="code_desc2_i" type="text" class="form-control re-action-code" placeholder="Write Description in Chinese or Vietnamese" maxlength="100"/>
+						</div>
+					</div>					
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal">
+					Cancel
+				</button>
+				<button id="btn_save_insert" type="button" class="btn btn-success re-action-code" data-dismiss="modal">
+					Save
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Insert modal -->
+
+<!-- Delete modal -->
+<div id="modal_delete" class="modal fade re-action-code" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Confirm delete action code</h5>
+			</div>
+
+			<div class="modal-body">Are you sure you want to delete this action code?</div>
+
+			<div class="modal-footer">
+				<button id="btn_confirm_delete" type="button" class="btn btn-danger re-action-code" data-dismiss="modal">
+					Yes
+				</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">
+					Cancel
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Delete modal -->
+
+<!-- Update modal -->
+<div id="modal_update" class="modal fade re-action-code" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Edit Action Code</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal form-validate-jquery">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-5">Action Code Name:</label>
+						<div class="col-sm-7">
+							<input id="code_name" type="text" class="form-control re-action-code" disabled/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-5">Action Code Desc (English):</label>
+						<div class="col-sm-7">
+							<input id="code_desc1" type="text" class="form-control re-action-code"
+								placeholder="Action Code Description 1" maxlength="100"/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-5">Action Code Desc (Chinese):</label>
+						<div class="col-sm-7">
+							<input id="code_desc2"  type="text" class="form-control re-action-code"
+								placeholder="Mô tả Action Code" maxlength="100"/>
+						</div>
+					</div>
+                </form>
+            </div>					
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal">
+					Cancel
+				</button>
+				<button id="btn_save_update" type="button" class="btn btn-primary re-action-code" data-dismiss="modal">
+					Save
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Update modal -->
+
+<script type="text/javascript" src="gz_bts/sfc/re_config/re_action_code.js"></script>

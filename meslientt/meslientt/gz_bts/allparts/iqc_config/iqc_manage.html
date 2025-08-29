@@ -1,0 +1,143 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;IQC Manage</th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+                        <button id="iqc_manage_btn_rework" type="button" class="btn btn-primary" data-target="#iqc_manage_rework_docno_modal" data-toggle="modal">
+                            <i class="icon-checkbox-checked2" style="padding-right: 4px;"></i>
+                            Rework
+                        </button>
+                        
+                        <button type="button" id="iqc_manage_btn_modify_grn" class="btn btn-primary" data-target="#iqc_manage_modify_docno_modal" data-toggle="modal" style="margin-left: 20px;">
+                            <i class="icon-pencil7" style="padding-right: 4px;"></i>
+                            Modify GRN
+                        </button>
+
+                        <button type="button" id="iqc_manage_btn_refresh" class="btn btn-primary" style="margin-left: 20px;">
+                            <i class="icon-rotate-cw3" style="padding-right: 4px;"></i>
+                            Refresh
+                        </button>
+
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_manage_doc_no" type="text" class="form-control" maxlength="15">
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">MFR_KP_NO:</label>
+                                    <div class="col-lg-5">
+                                        <select id="iqc_manage_mfr_kp_no" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">CUST_KP_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_manage_cust_kp_no" type="text" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">MFR_CODE:</label>
+                                    <div class="col-lg-5">
+                                        <select id="iqc_manage_mfr_code" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="iqc_manage_div_data_table" class="panel-body">
+            <table id="iqc_manage_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped">
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Begin: Rework DOC_NO modal-->
+<div id="iqc_manage_rework_docno_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM</h5>
+			</div>
+
+			<div class="modal-body">
+                Are you sure you want to rework this DOC_NO?
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="iqc_manage_btnconfirm_rework" type="button" class="btn btn-primary" data-dismiss="modal" style="margin-left: 20px;">CONFIRM</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End: Rework DOC_NO modal-->
+
+
+<!-- Begin: Modify DOC_NO modal-->
+<div id="iqc_manage_modify_docno_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">MODIFY GRN</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-1">GRN:</label>
+						<div class="col-sm-8">
+							<input id="iqc_manage_grn" type="text" class="form-control" maxlength="20">
+						</div>
+                        <button id="iqc_manage_btn_search" class="btn bg-primary col-sm-2" type="button" style="margin-left: 37px"><i class="icon-search4" style="padding-right: 4px;"></i> Search</button>
+					</div>
+
+                    <div id="iqc_manage_div_data_table_grn">
+                        <table id="iqc_manage_data_table_grn" class="table datatable-basic datatable-button-init-basic table-bordered table-striped">
+                        </table>
+                    </div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">CANCEL</button>
+				<button id="iqc_manage_btn_remove" type="button" class="btn btn-danger" style="margin-left: 20px;" data-target="#iqc_manage_remove_docno_modal" data-toggle="modal">REMOVE</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="iqc_manage_remove_docno_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">CONFIRM REMOVE</h5>
+			</div>
+
+			<div class="modal-body">
+                Are you sure you want to remove this DOC_NO from the virtual DOC_NO?
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">NO</button>
+				<button id="iqc_manage_btnconfirm_modify" type="button" class="btn btn-primary" data-dismiss="modal" style="margin-left: 20px;">YES</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End: Modify DOC_NO modal-->
+
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_manage.js"></script>

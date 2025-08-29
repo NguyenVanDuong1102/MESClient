@@ -1,0 +1,120 @@
+.panel-heading.leftInfor {
+    font-size:large; 
+    margin-bottom:2px; 
+    font-weight:bold;
+    background: linear-gradient(180deg,#22b3ec,#8e53e6) !important;
+    height: 40px;
+    padding-top: 6px;
+    padding-left: 10px;
+}
+
+.form-group.radMenu {
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 20px;
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+div#outputsite {
+    margin-top: 50px;
+    margin-bottom: 80px;
+}
+
+#inputsite .form-group input, #inputsite .form-group select {
+    margin-bottom: 20px;
+    box-shadow: inset 0px 0px 1px #bcbcbc;
+    border-radius: 5px;            
+}
+
+.lablelInfor {
+    border-bottom: 0.1rem solid #5acec8;
+    padding: 0 !important;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+#inputsite .form-control {
+    font-size: 2rem !important;
+    font-weight: 500 !important;
+    border: 1px solid #5acec8;
+    background-color: #fff ;
+}
+
+#inputsite .form-control:focus {
+    background-color: #f6f7a6;
+}
+
+#inputsite .form-group label {
+    margin-top: 5px;
+    font-size: initial;
+    color: black;
+}      
+
+i.fa {
+    padding-right: 10px;
+}
+
+button {
+    width: 100px;
+}
+
+.col-md-6.no-padding {
+    border: 1px solid #22b3ec; 
+    height: 250px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.control {
+    height: 40px;
+    margin-bottom: 0;
+    margin-left: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.form-group.listSN { 
+    margin-bottom: 0;
+    border-bottom: 1px solid #22b3ec; 
+    border-top: 1px solid #22b3ec; 
+    height: 200px; overflow-y: scroll;
+}
+
+.panel-heading.rightpoint {
+    font-size:12px;
+    padding-top: 10px;
+    padding-bottom: 5px;
+    font-weight:bold;
+    background: linear-gradient(180deg,#afc1c9,#81798d) !important;
+    height: 25px; 
+    padding-top: 5px;
+}
+
+.form-group.reason{
+    margin-bottom: 0px;
+}
+
+.form-group.listControlPoint {
+    margin-bottom: 0;
+    height: 112px; overflow-y: scroll;
+}
+
+.panel-heading.message{
+    background: linear-gradient(180deg,#22b3ec,#8e53e6) !important;
+    max-height: 35px;
+    padding-top:5px; 
+    font-size:13px; font-weight:bold;
+}
+
+button#btnNew:hover {
+    background-color: #0f9713;
+}
+
+button#btnSave:hover {
+    background-color: #047885;
+}
+
+label.control-label.selectQTY {
+    float: right;
+}

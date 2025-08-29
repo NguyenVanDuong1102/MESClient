@@ -1,0 +1,308 @@
+<div class="form-horizontal">
+	<div class="panel panel-flat">
+		<div class="panel-heading">
+			<h2 class="panel-title">Function name</h2>
+		<a class="heading-elements-toggle"><i class="icon-more"></i></a></div>
+
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-md-6">
+					<fieldset>
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Enter your name:</label>
+							<div class="col-lg-9">
+								<input id="txtYourName" type="text" class="form-control" placeholder="Eugene Kopyov">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Basic single date picker: </label>
+							<div class="input-group col-lg-9" style="padding-left: 10px; padding-right: 10px;">
+								<span class="input-group-addon"><i class="icon-calendar22"></i></span>
+								<input id="txtDatePicker" type="text" class="form-control daterange-single" value="09/23/2023">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Enter your password:</label>
+							<div class="col-lg-9">
+								<input id="txtPassword" type="password" class="form-control" placeholder="Your strong password">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Gender:</label>
+							<div class="col-lg-9">
+								<label class="radio-inline">
+									<input id="radioMale1" type="radio" class="styled" name="gender" checked="checked">
+									Male1
+								</label>
+
+								<label class="radio-inline">
+									<input id="radioFemale1" type="radio" class="styled" name="gender">
+									Female1
+								</label>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Radio disabled:</label>
+							<div class="col-lg-9">
+								<label class="radio-inline disabled">
+									<input id="radioMale2" type="radio" class="styled" name="gender" disabled="disabled" checked="checked">
+									Male2
+								</label>
+
+								<label class="radio-inline disabled">
+									<input id="radioFemale2" type="radio" class="styled" name="gender" disabled="disabled">
+									Female2
+								</label>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Tags:</label>
+							<div class="col-lg-9">
+								<select id="selectTags" multiple="multiple" data-placeholder="Enter tags" class="select-icons">
+									<optgroup label="Services">
+										<option value="wordpress2" data-icon="wordpress2">Wordpress</option>
+										<option value="tumblr2" data-icon="tumblr2">Tumblr</option>
+										<option value="stumbleupon" data-icon="stumbleupon">Stumble upon</option>
+										<option value="pinterest2" data-icon="pinterest2">Pinterest</option>
+										<option value="lastfm2" data-icon="lastfm2">Lastfm</option>
+									</optgroup>
+									<optgroup label="File types">
+										<option value="pdf" data-icon="file-pdf">PDF</option>
+										<option value="word" data-icon="file-word">Word</option>
+										<option value="excel" data-icon="file-excel">Excel</option>
+										<option value="openoffice" data-icon="file-openoffice">Open office</option>
+									</optgroup>
+									<optgroup label="Browsers">
+										<option value="chrome" data-icon="chrome" selected="selected">Chrome</option>
+										<option value="firefox" data-icon="firefox" selected="selected">Firefox</option>
+										<option value="safari" data-icon="safari">Safari</option>
+										<option value="opera" data-icon="opera">Opera</option>
+										<option value="IE" data-icon="IE">IE</option>
+									</optgroup>
+								</select>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Tags disabled:</label>
+							<div class="col-lg-9">
+								<select id="selectTagsDisabled" multiple="multiple" disabled="disabled" data-placeholder="Enter tags" class="select-icons">
+									<optgroup label="Services">
+										<option value="wordpress2" data-icon="wordpress2">Wordpress</option>
+										<option value="tumblr2" data-icon="tumblr2">Tumblr</option>
+										<option value="stumbleupon" data-icon="stumbleupon">Stumble upon</option>
+										<option value="pinterest2" data-icon="pinterest2">Pinterest</option>
+										<option value="lastfm2" data-icon="lastfm2">Lastfm</option>
+									</optgroup>
+									<optgroup label="File types">
+										<option value="pdf" data-icon="file-pdf">PDF</option>
+										<option value="word" data-icon="file-word">Word</option>
+										<option value="excel" data-icon="file-excel">Excel</option>
+										<option value="openoffice" data-icon="file-openoffice">Open office</option>
+									</optgroup>
+									<optgroup label="Browsers">
+										<option value="chrome" data-icon="chrome" selected="selected">Chrome</option>
+										<option value="firefox" data-icon="firefox" selected="selected">Firefox</option>
+										<option value="safari" data-icon="safari">Safari</option>
+										<option value="opera" data-icon="opera">Opera</option>
+										<option value="IE" data-icon="IE">IE</option>
+									</optgroup>
+								</select>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Select your state:</label>
+							<div class="col-lg-9">
+								<select id="selectState" data-placeholder="Select your state" class="select">
+									<option></option>
+									<optgroup label="Alaskan/Hawaiian Time Zone">
+										<option value="Alaska">Alaska</option>
+										<option value="Hawaii">Hawaii</option>
+									</optgroup>
+									<optgroup label="Pacific Time Zone">
+										<option value="California">California</option>
+										<option value="Nevada">Nevada</option>
+										<option value="Washington">Washington</option>
+									</optgroup>
+									<optgroup label="Mountain Time Zone">
+										<option value="Arizona">Arizona</option>
+										<option value="Colorado">Colorado</option>
+										<option value="Wyoming">Wyoming</option>
+									</optgroup>
+									<optgroup label="Central Time Zone">
+										<option value="AL">Alabama</option>
+										<option value="AR">Arkansas</option>
+										<option value="KY">Kentucky</option>
+									</optgroup>
+									<optgroup label="Eastern Time Zone">
+										<option value="CT">Connecticut</option>
+										<option value="DE">Delaware</option>
+										<option value="WV">West Virginia</option>
+									</optgroup>
+								</select>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Attach screenshot:</label>
+							<div class="col-lg-9">
+								<input type="file" class="file-styled">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Your message:</label>
+							<div class="col-lg-9">
+								<textarea rows="5" cols="5" class="form-control" placeholder="Enter your message here"></textarea>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+
+				<div class="col-md-6">
+					<fieldset>
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Your name:</label>
+							<div class="col-lg-9">
+								<div class="row">
+									<div class="col-md-6">
+										<input type="text" placeholder="First name" class="form-control">
+									</div>
+
+									<div class="col-md-6">
+										<input type="text" placeholder="Last name" class="form-control">
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Email:</label>
+							<div class="col-lg-9">
+								<input type="text" placeholder="eugene@kopyov.com" class="form-control">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Phone #:</label>
+							<div class="col-lg-9">
+								<input type="text" placeholder="+99-99-9999-9999" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Your avatar:</label>
+							<div class="col-lg-9">
+								<div class="media no-margin-top">
+									<div class="media-left">
+										<a href="#"><img src="assets/images/placeholder.jpg" style="width: 58px; height: 58px;" class="img-rounded" alt=""></a>
+									</div>
+
+									<div class="media-body">
+										<input type="file" class="file-styled">
+										<span class="help-block">Accepted formats: gif, png, jpg. Max file size 2Mb</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Location:</label>
+							<div class="col-lg-9">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="mb-15">
+											<select data-placeholder="Select your country" class="select">
+												<option></option>
+												<option value="1">Canada</option> 
+												<option value="2">USA</option> 
+												<option value="3">Australia</option> 
+												<option value="4">Germany</option> 
+											</select>
+										</div>
+
+										<input type="text" placeholder="ZIP code" class="form-control">
+									</div>
+
+									<div class="col-md-6">
+										<input type="text" placeholder="State/Province" class="form-control mb-15">
+										<input type="text" placeholder="City" class="form-control">
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Address:</label>
+							<div class="col-lg-9">
+								<input type="text" placeholder="Your address of living" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Your avatar:</label>
+							<div class="col-lg-9">
+								<input type="file" class="file-styled">
+								<span class="help-block">Accepted formats: gif, png, jpg. Max file size 2Mb</span>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="col-lg-3 control-label">Message:</label>
+							<div class="col-lg-9">
+								<textarea readonly rows="5" cols="5" class="form-control" placeholder="Message">The SN (123456789) passed!</textarea>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+
+			<div class="text-right">
+				<button type="submit" id="btnSubmit" class="btn btn-primary">Submit<i class="icon-arrow-right14 position-right"></i></button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Global stylesheets -->
+<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+
+<script type="text/javascript" src="scripts/pages/form_submit.js"></script>
+
+<!-- Core JS files -->
+<script type="text/javascript" src="assets/js/plugins/loaders/pace.min.js"></script>
+<script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script>
+<script type="text/javascript" src="assets/js/core/libraries/bootstrap.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/loaders/blockui.min.js"></script>
+<!-- /core JS files -->
+
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/styling/uniform.min.js"></script>
+
+<script type="text/javascript" src="assets/js/core/app.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_layouts.js"></script>
+<!-- /theme JS files -->
+
+<!-- Picker_date JS files -->
+<script type="text/javascript" src="assets/js/plugins/notifications/jgrowl.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/ui/moment/moment.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/daterangepicker.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/anytime.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/pickadate/picker.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/pickadate/picker.date.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/pickadate/picker.time.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/pickadate/legacy.js"></script>
+<script type="text/javascript" src="assets/js/pages/picker_date.js"></script>
+<!-- /Picker_date JS files -->

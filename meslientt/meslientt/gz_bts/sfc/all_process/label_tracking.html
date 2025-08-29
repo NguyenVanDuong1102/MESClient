@@ -1,0 +1,207 @@
+<link href="assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+<div class="panel panel-flat" id = "label_tracking_main_form">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px">
+				<i class="icon-paragraph-justify3"
+					style="font-size: 19px;">
+				</i>&nbsp;&nbsp;&nbsp;
+				<span id="label_tracking_function_name">Function name</span>
+				<a href="gz_bts/sfc/sop/label_tracking.pdf" target="_blank" style="float: right;">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>                  
+			</th>		
+		</tr>
+		<tr class="active"  id = "label_tracking_header_label_online">
+			<td colspan="6">
+					<button type="button" id="label_tracking_btn_label_history" class="btn btn-primary" >Label History
+                        <i class="fa fa-history"></i>
+                    </button>
+
+					<button type="button"  id="label_tracking_btn_label_online" class="btn btn-success" >Label Online
+                        <i class="fa fa-qrcode"></i>
+                    </button>
+			
+                    <button type="button"  id="label_tracking_btn_document" class="btn btn-info" >Document					
+                            <i class="fa fa-file-pdf-o"></i>							
+                    </button> 
+                    <button type="button"  data-toggle="modal" data-target="#label_tracking_upload_document_modal" id="label_tracking_btn_upload" style="background-color: rgb(20 114 135); color: white;" class="btn" >Upload Document					
+                        <i class="fa fa-cloud-upload"></i>							
+                    </button>                   
+				<a style="float: right;" ><i  id="label_tracking_refresh" class=" icon-sync"></i> </a>   
+			</td>
+		</tr>
+        <tr  id="label_tracking_header_show_label" style="display: none;">
+            <td colspan="1">
+                <div class="input-group" style="position: relative; text-align: center;">
+                    <div style="position: absolute; left: 0; top: 50%; transform: translateY(-50%);" id="label_tracking_div_show_back">
+                        <a href="#" id="label_tracking_btn_back" 
+                            ><i class="icon-arrow-left7" style="font-size: 25px;" data-original-title="Back to main window" data-placement="right"
+                            data-popup="tooltip-custom"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+                        </a>
+                    </div>
+                    <div style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: none;" id="label_tracking_div_detail_back">
+                        <a href="#" id="label_tracking_btn_detail_back" 
+                            ><i class="icon-arrow-left7" style="font-size: 25px;" data-original-title="Back to main window" data-placement="right"
+                            data-popup="tooltip-custom"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+                        </a>
+                    </div>
+                    <div style="margin-left: 550px;">
+                        <span class="text-semibold" style="font-size: 12pt; color: #37474f;" id="label_tracking_title">MD5: </span>
+                        <span class="text-semibold text-primary" style="font-size: 12pt; " id="label_tracking_title_md5">123123132</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <span class="text-semibold" style="font-size: 12pt; color: #37474f;">Label name: </span>
+                        <span class="text-semibold text-primary" style="font-size: 12pt; " id="label_tracking_title_label_name">hoang vinh.lab</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <span class="text-semibold" style="font-size: 12pt; color: #37474f;">Type: </span>
+                        <span class="text-semibold text-primary" style="font-size: 12pt;" id="label_tracking_title_type">Label print</span>
+                    </div> 
+                </div>
+            </td>
+        </tr>
+        <tr  id="label_tracking_header_config_label" style="display: none;" >
+            <td colspan="1">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <textarea readonly type="text" class="form-control border-primary" placeholder="Content" id="label_tracking_area_content"> </textarea>
+                        </div>    
+                        <div class="col-lg-6">
+                            <textarea readonly class="form-control border-primary" placeholder="Message" id="label_tracking_area_message" ></textarea>
+                        </div>                  
+                    </div>
+                    <div class="row" style="margin-top: 10px;">
+                        <div class="col-lg-3">
+                            <input  type="text" class="col-lg-3 form-control border-primary" id="label_tracking_input_fix_content" placeholder="Fixed content">
+                        </div>
+                        <div class="col-lg-3">
+                            <input  type="text" class="form-control border-primary" id="label_tracking_input_prefix" placeholder="Prefix">
+                        </div>
+                        <div class="col-lg-3">
+                            <input  type="text" class="form-control border-primary" id="label_tracking_input_fixed_characters" placeholder="Content includes inappropriate fixed characters">
+                        </div>
+                        <div class="col-lg-3">
+                            <input  type="text" class="form-control border-primary" id="label_tracking_input_font_type" placeholder="Font type or barcode type">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 10px;">
+                        <div class="col-lg-3">
+                            <input  type="text" class="col-lg-3 form-control border-primary" id="label_tracking_input_content_lenght"  placeholder="Content length">
+                        </div>
+                        <div class="col-lg-3">
+                            <input  type="text" class="form-control border-primary" id="label_tracking_input_suffix"  placeholder="Suffix">
+                        </div>
+                        <div class="col-lg-3">
+                            <input  type="text" class="form-control border-primary" id="label_tracking_input_special_characters"  placeholder="Content does not contain inappropriate special characters">
+                        </div>
+                        <div class="col-lg-3" id="label_tracking_div_select_barcode_name">
+                            <!-- <input  type="text" class="form-control border-primary" id="label_tracking_input_barcode_content"  placeholder="Link text to barcode content"> -->
+                            <select class="select border-primary" id="label_tracking_select_link_barcode"  data-placeholder="Link text to barcode content" data-width="100%">                               
+                            </select>           
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 10px;">
+                        <div style="float:right; margin-right: 10px;">              
+                            <button disabled type="button" id="label_tracking_btn_save" class="btn btn-primary">Save
+                                <i class="fa fa-save position-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+	</table>
+	<div id="label_tracking_div_table" >
+		<table id="label_tracking_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>
+	</div>
+
+    <div >
+        <div id="label_tracking_div_sign" class="table-responsive" style="display: none;">
+            <table id="label_track_table_sign" class="table table-bordered table-bordered table-striped table-hover">           
+            </table>
+        </div>
+         <div style="margin-top:20px;text-align:center; display: none;" id="label_tracking_btn_pass_fail">
+                <button id="label_tracking_btn_pass" style="background:green;color:white ;border:1px dashed;border-radius:10px; text-decoration-line:none;padding:5px;margin:0 20px; width: 60px;">
+                    PASS
+                </a>
+                <button id="label_tracking_btn_fail" style="background:red;color:white ;border:1px dashed;border-radius:10px; text-decoration-line:none;padding:5px;margin:0 20px; width: 60px;">
+                    FAIL
+                </a> 
+            </div>
+    </div>
+    
+
+    <div id="label_tracking_div_label_infor" style="display: none;">
+        <!-- <div class="chart-container">
+            <div class="has-fixed-height" id="label_tracking_chart">
+            </div>
+        </div> -->
+        <div class="pre-scrollable">
+            <div class="chart-design col-sm-12" style="width: 1000px;height: 400px;" id="label_tracking_chart">
+            </div>
+        </div>
+
+        <div style="height: 30px;"></div>
+
+        <div class="panel panel-flat" id="">
+            <div class="panel-heading">
+                <h5 class="panel-title col-lg-2">
+                    <span class="text-primary-600">
+                        label information
+                    </span>
+                </h5>                
+            </div>
+            <div style="height: 20px;"></div>
+            <div id="label_tracking_div_show_label" class="table-responsive">
+                <table id="label_track_table_show_label" class="table table-bordered table-bordered table-striped table-hover">               
+                </table>
+            </div>
+        </div>       
+    </div>
+
+    <div class="table-responsive" id="label_tracking_div_label_config" style="display: none;">
+        <table id="label_track_table_label_config" class="table table-bordered table-bordered table-striped table-hover">               
+        </table>
+    </div>
+</div>
+
+<div id="label_tracking_upload_document_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-body">
+			<form class="form-horizontal" id="label_tracking_form_load">
+				<div class="input-group">
+					<input id="label_tracking_table_input_pdf" class="file-input bg-primary" type="file" data-main-class="input-group-s" data-show-caption="true" data-show-upload="false">						
+					<span class="input-group-btn">
+						<button class="btn bg-danger" type="button" id="label_tracking_table_btn_upload_pdf">Upload</button>
+					</span>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts\sfc\all_process\label_tracking.js"></script>
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<script type="text/javascript" src="assets/js/plugins/qrcode/qrcode.js"></script>
+<script type="text/javascript" src="assets/js/plugins/barcode/JsBarcode.all.min.js"></script>
+
+<script type="text/javascript" src="scripts/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="scripts/bootstrap-paginator.js"></script>
+<!-- <script type="text/javascript" src="scripts/sweetalert.min.js"></script> -->
+<script type="text/javascript" src="scripts/bootstrap-suggest.js"></script>
+<!-- <script type="text/javascript" src="scripts/d3.min.js"></script> -->
+<!-- /theme JS files -->
+
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/autosize.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/formatter.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/typeahead/typeahead.bundle.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/typeahead/handlebars.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/passy.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/maxlength.min.js"></script>
+
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="assets/js/pages/form_select2.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>

@@ -1,0 +1,88 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;IQC EGRN Solder Accept</th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <div class="form-group">
+                        <div class="col-lg-2" style="padding: 0">
+                            <input type="file" id="iqc_egrn_solder_accept_btn_choose_file" accept=".xls, .xlsx" class="btn btn-primary form-control"></input>
+                        </div>
+
+                        <div class="col-lg-1" style="margin-left: 10px;">
+                            <button type="button" id="iqc_egrn_solder_accept_btn_import" class="btn btn-primary">
+                                <i class="icon-import" style="padding-right: 4px;"></i>
+                                Import
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-body" style="padding: 0">
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_doc_no" type="text" class="form-control" readonly>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">CUST_KP_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_cust_kp_no" type="text" class="form-control" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">MFR_NAME:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_mfr_name" type="text" class="form-control" readonly>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">MFR_PN:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_mfr_pn" type="text" class="form-control" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">DATE_CODE:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_date_code" type="text" class="form-control" readonly>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">LOT_CODE:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_lot_code" type="text" class="form-control" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">STANDARD_DC:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_egrn_solder_accept_standard_dc" class="form-control" readonly>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                    <div class="col-lg-5">
+                                        <textarea id="iqc_egrn_solder_accept_message"  rows="1" cols="10" class="form-control text-bold" readonly></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+
+                        <div id="iqc_egrn_solder_accept_div_data_table">
+
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_egrn_solder_accept.js"></script>

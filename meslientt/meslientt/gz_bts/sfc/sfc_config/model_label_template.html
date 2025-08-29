@@ -1,0 +1,289 @@
+<div class="panel panel-flat">
+	<table class="table table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="model_label_template-function-name">Function name</span></th>
+			<th>
+                <a href="https://cloud-cns.myfiinet.com:8088/SOP/%e3%80%90sfc%e3%80%91sop-pe-model-label-template/" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>
+            </th>		
+		</tr>
+		<tr class="border-double active">
+			<td colspan="6">
+				<a href="#" data-toggle="modal" data-target="#model_label_template_insert_modal" data-original-title="Add new data" data-placement="bottom" data-popup="tooltip-custom"><i class="icon-add"></i></a>
+			</td>
+			<td style="width: 40%;">
+				<div class="input-group">
+                    <div class="has-feedback has-feedback-left">
+                        <input type="text" id="model_label_template_input_skuno" class="form-control input-xlg" placeholder="Search by SKUNO" maxlength="20">
+                        <div class="form-control-feedback">
+                            <i class="icon-search4 text-muted text-size-base"></i>
+                        </div>
+                    </div>
+                    <div class="input-group-btn">
+                        <button type="submit" id="model_label_template_btnSearch" class="btn btn-primary btn-xlg">Search</button>
+                    </div>
+                </div>
+			</td>
+			<script>
+				$('[data-popup=tooltip-custom]').tooltip({
+					template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+				});
+			</script>
+		</tr>
+	</table>
+	<div id="model_label_template_div_table">
+		<table id="model_label_template_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+			<!-- Content auto load from API response -->
+			
+			<!-- /Content auto load from API response -->
+		</table>
+	</div>
+</div>
+
+<!-- Insert modal -->
+<div id="model_label_template_insert_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Add new Model Label Template</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<!-- init params -->
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APPLYTOSECTION:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_APPLYTOSECTION-i" type="text" class="form-control" value="EVENTPOINT" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APPLYTOFUNCTION:</label>
+						<div class="col-sm-9">
+							<select id="model_label_template_cbb-APPLYTOFUNCTION-i" data-placeholder="Select APPLY TO FUNCTION" class="form-control">
+								<option value="null">---choose---</option>
+								<option value="BOXLABEL">BOXLABEL</option>
+								<option value="CARTON">CARTON</option>
+								<option value="LABELPRINT">LABELPRINT</option>
+								<option value="ONLINEPRINT">ONLINEPRINT</option>
+								<option value="PACKOUT">PACKOUT</option>
+								<option value="SHIPOUT">SHIPOUT</option>
+								<option value="SHIPPING">SHIPPING</option>								
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_SKUNO-i" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTIONNAME:</label>
+						<div class="col-sm-9">
+							<select id="model_label_template_cbb-ACTIONNAME-i" data-placeholder="Select APPLY TO FUNCTION" class="form-control">
+								<option value="null">---choose---</option>
+								<option value="PRINTSSNLABEL">PRINTSSNLABEL</option>
+								<option value="PrintPalletLabel">PrintPalletLabel</option>								
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APPLYTOCATEGORY:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_APPLYTOCATEGORY-i" type="text" class="form-control" value="ASMOTO" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTIONCATEGORY:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_ACTIONCATEGORY-i" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUMODEL:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_SKUMODEL-i" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTIONDESC:</label>
+						<div class="col-sm-9">
+							<select id="model_label_template_cbb-ACTIONDESC-i" data-placeholder="Select APPLY TO FUNCTION" class="form-control">
+								<option value="null">---choose---</option>
+								<option value="LABELPRINT">LABELPRINT</option>
+								<option value="PrintPalletLabel">PrintPalletLabel</option>		
+								<option value="PrintBoxLabel">PrintBoxLabel</option>							
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TEMPLATEFILE:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_TEMPLATEFILE-i" type="text" class="form-control" maxlength="50">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FUNCTION_CODE:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_FUNCTION_CODE-i" type="text" required="required" class="form-control" maxlength="10">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="btnCancelInsertModelLabel" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+				<button id="btnSaveInsertModelLabel" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Insert modal -->
+
+<!-- Update modal -->
+<div id="model_label_template_show_data-update-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Edit Model Label Template</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<!-- init params -->
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APPLYTOSECTION:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_APPLYTOSECTION-u" type="text" class="form-control" value="EVENTPOINT" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APPLYTOFUNCTION:</label>
+						<div class="col-sm-9">
+							<select id="model_label_template_cbb-APPLYTOFUNCTION-u" data-placeholder="Select APPLY TO FUNCTION" class="form-control" disabled>
+								<option value="null">---choose---</option>
+								<option value="BOXLABEL">BOXLABEL</option>
+								<option value="CARTON">CARTON</option>
+								<option value="LABELPRINT">LABELPRINT</option>
+								<option value="ONLINEPRINT">ONLINEPRINT</option>
+								<option value="PACKOUT">PACKOUT</option>
+								<option value="SHIPOUT">SHIPOUT</option>
+								<option value="SHIPPING">SHIPPING</option>								
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUNO:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_SKUNO-u" type="text" class="form-control" maxlength="20" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTIONNAME:</label>
+						<div class="col-sm-9">
+							<select id="model_label_template_cbb-ACTIONNAME-u" data-placeholder="Select APPLY TO FUNCTION" class="form-control">
+								<option value="null">---choose---</option>
+								<option value="PRINTSSNLABEL">PRINTSSNLABEL</option>
+								<option value="PrintPalletLabel">PrintPalletLabel</option>								
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">APPLYTOCATEGORY:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_APPLYTOCATEGORY-u" type="text" class="form-control" value="ASMOTO" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTIONCATEGORY:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_ACTIONCATEGORY-u" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">SKUMODEL:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_SKUMODEL-u" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ACTIONDESC:</label>
+						<div class="col-sm-9">
+							<select id="model_label_template_cbb-ACTIONDESC-u" data-placeholder="Select APPLY TO FUNCTION" class="form-control">
+								<option value="null">---choose---</option>
+								<option value="LABELPRINT">LABELPRINT</option>
+								<option value="PrintPalletLabel">PrintPalletLabel</option>		
+								<option value="PrintBoxLabel">PrintBoxLabel</option>							
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">TEMPLATEFILE:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_TEMPLATEFILE-u" type="text" class="form-control" maxlength="50">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">FUNCTION_CODE:</label>
+						<div class="col-sm-9">
+							<input id="MODEL_LABEL_TEMPLATE_FUNCTION_CODE-u" type="text" required="required" class="form-control" maxlength="10">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="model_label_template_btnCancelUpdate" type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="model_label_template_btnSaveUpdate" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Update modal -->
+
+<!-- Delete modal -->
+<div id="model_label_template_show_data-delete-modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Confirm delete menu</h5>
+			</div>
+
+			<div class="modal-body">
+				Are you sure you want to delete this row?
+			</div>
+
+			<div class="modal-footer">
+				<button id="btnConfirmDelete" type="button" class="btn btn-primary" data-dismiss="modal">Yes</button>
+				<button id="btnCancelDelete" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Delete modal -->
+
+
+<!-- Global stylesheets -->
+<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+
+<!--script type="text/javascript" src="scripts/pages/form_search.js"></script-->
+<script type="text/javascript" src="gz_bts/sfc/sfc_config/model_label_template.js"></script>
+

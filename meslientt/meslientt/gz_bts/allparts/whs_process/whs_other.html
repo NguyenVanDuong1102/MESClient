@@ -1,0 +1,80 @@
+<div id="main-content" >
+    <div class="col-md">
+        <div class="panel panel-success">
+            <table class="table table-bordered table-striped table-lg">
+                <tbody>
+                    <tr class="border-double active">
+                        <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3"
+                                style="font-size: 19px;">
+                            </i>&nbsp;&nbsp;&nbsp;<span id="whs_other_label_function-name">WHS OTHER</span></th>
+                    </tr>
+                    <tr class="border-double active">
+                        <td colspan="6">
+                            <div class="panel-body" style="padding: 0">
+                                <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                                    <fieldset>
+                                        <div class="form-group">
+                                            <label class="control-label col-lg-1 text-bold">TO</label>
+                                            <div class="col-lg-5">
+                                                <select id="cbbTO" class="form-control">
+                                                    <option value="">Choose Action</option>
+                                                    <option value="MRB">MRB</option>
+                                                    <option value="RTV">RTV</option>
+                                                    <option value="COST-OTHER">COST-OTHER</option>
+                                                    <option value="COST-KITTING-F02" disabled>COST-KITTING-F02</option>
+                                                    <option value="NHAN-LIEU-RTV-TU-F02">NHAN-LIEU-RTV-TU-F02</option>
+                                                </select>
+                                            </div>
+
+                                            
+                                            <label class="control-label col-lg-1 text-bold">REASON</label>
+                                            <div class="col-lg-5">
+                                                <input id="whs_other_reason" type="text" class="form-control" readonly>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="control-label col-lg-1 text-bold">SAP DOC</label>
+                                            <div class="col-lg-5">
+                                                <input id="whs_other_sap_doc" type="text" class="form-control" readonly>
+                                            </div>
+                                            
+                                            <label class="control-label col-lg-1 text-bold">S/N</label>
+                                            <div class="col-lg-5">
+                                                <input id="whs_other_tr_sn" type="text" class="form-control" readonly>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="control-label col-lg-1 text-bold">QTY</label>
+                                            <div class="col-lg-5">
+                                                <input id="whs_other_qty" type="number" class="form-control" readonly>
+                                            </div>
+
+                                            <label class="control-label col-lg-1 text-bold">Message</label>
+                                            <div class="col-lg-5">
+                                                <textarea id="whs_other_message"
+                                                    style="resize: vertical; max-width: 100%;" 
+                                                    placeholder="Message" type="text"
+                                                    class="form-control" disabled></textarea>
+                                            </div>
+                                        </div>
+
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div id="whs_other_div_data_table" class="panel-body">
+                <table id="whs_other_data_table"
+                    class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="text/javascript" src="gz_bts/allparts/whs_process/whs_other.js"></script>

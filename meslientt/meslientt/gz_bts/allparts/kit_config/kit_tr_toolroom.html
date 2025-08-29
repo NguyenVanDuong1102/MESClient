@@ -1,0 +1,97 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;KIT TR Toolroom</th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <div class="panel-body" style="padding: 0">
+                        <div class="tabbable">
+                            <ul class="nav nav-tabs nav-tabs-solid nav-tabs-component nav-tabs-lg">
+                                <li class="active"><a href="#solid-rounded-tab1" data-toggle="tab"><i class="icon-square-right" style="padding-right: 4px;"></i>CHECKOUT</a></li>
+                                <li><a href="#solid-rounded-tab2" data-toggle="tab"><i class="icon-square-left" style="padding-right: 4px;"></i>RETURN</a></li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="solid-rounded-tab1">
+                                    <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                                        <fieldset>
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">DIVISION:</label>
+                                                <div class="col-lg-5">
+                                                    <select id="kit_tr_toolroom_division" class="form-control">
+                                                        <option value=""></option>
+                                                    </select>
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">TR_SN:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="kit_tr_toolroom_trsn" type="text" class="form-control">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">CUST_KP_NO:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="kit_tr_toolroom_cust_kp_no" type="text" class="form-control" readonly>
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">MFR_NO:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="kit_tr_toolroom_mfr_no" class="form-control" readonly>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">DATE_CODE:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="kit_tr_toolroom_date_code" class="form-control" readonly>
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                                <div class="col-lg-5">
+                                                    <textarea id="kit_tr_toolroom_message" readonly rows="1" cols="5" class="form-control text-bold"></textarea>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+
+                                    <div id="kit_tr_toolroom_div_data_table_checkout">
+
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane" id="solid-rounded-tab2">
+                                    <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                                        <fieldset>
+                                            <div class="form-group">
+                                                <label class="control-label col-lg-1 text-bold">TR_SN:</label>
+                                                <div class="col-lg-5">
+                                                    <input id="kit_tr_toolroom_trsn_2" type="text" class="form-control">
+                                                </div>
+
+                                                <label class="control-label col-lg-1 text-bold">MESSAGE:</label>
+                                                <div class="col-lg-5">
+                                                    <textarea id="kit_tr_toolroom_message_2" readonly rows="1" cols="5" class="form-control text-bold"></textarea>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+
+                                    <div id="kit_tr_toolroom_div_data_table_return">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/kit_config/kit_tr_toolroom.js"></script>

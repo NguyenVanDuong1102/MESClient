@@ -1,0 +1,53 @@
+{
+    "encoding_rules": {
+        "main": {
+            "import_excel": {
+                "title": "Import excel",
+                "value": "Click this button to import data from excel file"
+            },
+            "add": {
+                "title": "Add",
+                "value": "Click this button to open the add window"
+            },
+            "search": {
+                "title": "Search",
+                "value": "Enter the Route ID in the blank box. Click the Search button or press Enter to search by Route ID."
+            }
+        },
+
+        "insert": {
+            "category": {
+                "title": "Category",
+                "value": "Enter Category, no more than 30 characters"
+            },
+            "key_string": {
+                "title": "Key String",
+                "value": "Enter Key String, no more than 50 characters. Example: AY******"
+            },
+            "length": {
+                "title": "Length",
+                "value": "Enter the length of the Key String"
+            },
+            "route_id": {
+                "title": "Route ID",
+                "value": "Enter the Route ID"
+            },
+            "vendor_code": {
+                "title": "Vendor Code",
+                "value": "Enter Vendor Code, no more than 10 characters. Example: NSN"
+            },
+            "des": {
+                "title": "Description",
+                "value": "Enter a description, no more than 100 characters. Optional if unnecessary"
+            },
+            "cancel": {
+                "title": "Button Cancel",
+                "value": "Click this button to cancel"
+            },
+            "save": {
+                "title": "Button Save",
+                "value": "Click this button to save the entered information"
+            }
+        }
+    }
+}

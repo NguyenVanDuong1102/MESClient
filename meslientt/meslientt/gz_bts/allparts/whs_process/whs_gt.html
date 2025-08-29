@@ -1,0 +1,78 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody><tr class="border-double active">
+                <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;">
+                </i>&nbsp;&nbsp;&nbsp;<span id="function_name" class="WHS-GT"></span></th>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <button id="btnSapStatus" type="button" class="btn btn-primary WHS-GT"  style="margin-left: 20px;">
+                        <i class="icon-folder-open2" style="padding-right: 4px;"></i>
+                        SAP Status
+                    </button>
+    
+                    <button id="btnManualSap" type="button" class="btn btn-primary WHS-GT" data-target="#iqc_kproast_vacuum_pack_modal" data-toggle="modal" style="margin-left: 20px;">
+                        <i class="icon-multitouch" style="padding-right: 4px;"></i>
+                        Manual SAP
+                    </button>
+                </td>
+            </tr>
+            <tr class="border-double active">
+                <td colspan="6">
+                    <div class="panel-body" style="padding: 0">
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">FROM</label>
+                                    <div class="col-lg-5">
+                                        <select id="cbbFROM" class="form-control WHS-GT">
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">TO</label>
+                                    <div class="col-lg-5">
+                                        <input id="txtTO" type="text" class="form-control WHS-GT" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">TRSN</label>
+                                    <div class="col-lg-5">
+                                        <input id="txtTRSN" type="text" class="form-control WHS-GT" readonly>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">CUST KP NO</label>
+                                    <div class="col-lg-5">
+                                        <input id="txtCUST_KP_NO" type="text" class="form-control WHS-GT" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">QTY</label>
+                                    <div class="col-lg-5">
+                                        <input id="txtQTY" type="number" class="form-control WHS-GT" readonly>
+                                    </div>
+                                    
+                                    <label class="control-label col-lg-1 text-bold">DOC</label>
+                                    <div class="col-lg-5">
+                                        <textarea id="txtDOC" style="resize: vertical; max-width: 100%;" type="text" class="form-control WHS-GT" readonly></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+      
+        <div id="div_data_table" class="panel-body WHS-GT">
+            <table id="data_table" class="table datatable-basic WHS-GT table-bordered table-striped table-hover">
+            </table>
+        </div>
+        
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/whs_process/whs_gt.js"></script>

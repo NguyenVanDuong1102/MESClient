@@ -1,0 +1,90 @@
+<div class="panel panel-flat">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th style="font-size: 20px" >
+				<i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span id="rework_to_wo_function_name">Function name</span>  
+                <a  style="float: right; margin-right: 6%;" href="gz_bts/sfc/si_process/download/pcba_rework.xlsx"  data-original-title="Download excel sample file " data-placement="top" data-popup="tooltip-custom">
+                    <i class=" icon-file-download2" id="rework_to_wo_icon_download" ></i>						
+                </a>          
+               
+
+                <a  style="float: right; margin-right: 1%;"  href="#" data-toggle="modal" data-target="#rework_to_wo_import_excel_modal"  data-original-title="Import from Excel file" data-placement="bottom" data-popup="tooltip-custom">
+                    <i class="icon-file-excel" id="icon_show" ></i>						
+                </a>    
+                <script>
+                    $('[data-popup=tooltip-custom]').tooltip({
+                        template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+                    });
+                </script>   
+                 <a href="gz_bts/sfc/sop/si_rework_to_wo.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>           
+			</th>	
+               		           	
+		</tr>
+	</table>
+    <form class="form-horizontal" action="#">
+        <div class="panel panel-flat">            
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Workorderno:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="rework_to_wo_input_wo" class="form-control text-uppercase" maxlength="12">
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Move To:</label>
+                        <div class="col-lg-9" id="rework_to_wo_class_select">
+                            <select data-placeholder="Select your state" class="bootstrap-select" id="rework_to_wo_select_station" data-width="100%">                                                      
+                            </select>
+                        </div>
+                    </div>                  
+                </div>
+ 
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Serial No:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="rework_to_wo_input_sn" class="form-control text-uppercase" maxlength="30">                                               
+                        </div>
+                        
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Message:</label>
+                        <div class="col-lg-9">
+                            <textarea id="rework_to_wo_textarea_message" rows="3" cols="5" class="form-control" placeholder="Message" disabled></textarea>
+                        </div>
+                    </div>
+                </div>                         
+            </div>
+        </div>
+    </form>
+    <div id="rework_to_wo_div_table">
+		<table id="rework_to_wo_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>
+	</div>
+</div>
+
+<div id="rework_to_wo_import_excel_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-body">
+			<form class="form-horizontal" id="rework_to_wo_form_load">
+				<div class="input-group">
+					<input id="rework_to_wo_table_input_excel" class="file-input bg-primary" type="file" data-main-class="input-group-s" data-show-caption="true" data-show-upload="false">						
+					<span class="input-group-btn">
+						<button class="btn bg-danger" type="button" id="rework_to_wo_table_btn_import_excel">Import</button>
+					</span>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="gz_bts/sfc/si_process/si_rework_to_wo.js"></script>
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<!-- /theme JS files -->

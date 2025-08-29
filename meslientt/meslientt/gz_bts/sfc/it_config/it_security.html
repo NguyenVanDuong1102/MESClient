@@ -1,0 +1,126 @@
+<div class="panel panel-flat">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px">
+				<i class="icon-paragraph-justify3"
+					style="font-size: 19px;">
+				</i>&nbsp;&nbsp;&nbsp;
+				<span id="it_security_function_name">Function name</span>
+			</th>
+			<th>
+				
+			</th>
+		</tr>
+		<tr class="active">
+			<td colspan="6">
+				<div class="form-group">
+					<a href="#" data-toggle="modal" data-target="#it_security_sub_modal" data-placement="bottom"
+						data-popup="tooltip-custom"><i class="icon-add"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+					</a>
+					<script>
+						$('[data-popup=tooltip-custom]').tooltip({
+							template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+						});
+					</script>
+				</div>
+			</td>
+			<td style="width: 40%;">
+				<div class="input-group content-group">
+					<div class="has-feedback has-feedback-left">
+						<input type="text" id="it_security_input_ip" class="form-control input-xlg"
+							placeholder="Search by IP" maxlength="15">
+						<div class="form-control-feedback">
+							<i class="icon-search4 text-muted text-size-base"></i>
+						</div>
+					</div>
+
+					<div class="input-group-btn">
+						<button type="submit" id="it_security_btn_search"
+							class="btn btn-primary btn-xlg">Search</button>
+					</div>
+				</div>
+			</td>
+		</tr>
+	</table>
+	<div id="it_security_div_table">
+		<table id="it_security_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>
+	</div>
+</div>
+
+<!-- Insert modal -->
+<div id="it_security_sub_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Add new config security</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group" id="it_security_div_type">
+						<label class="text-semibold control-label col-sm-3">Type: <span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+                            <select data-placeholder="Select your state" class="bootstrap-select" id="it_security_select_type" data-width="100%">            
+                                <option value="WEB" selected>WEB</option>            
+                                <option value="APP">APP</option>                                         
+                            </select>
+						</div>
+					</div>
+					<div class="form-group" id="it_security_div_ip">
+						<label class="text-semibold control-label col-sm-3" >IP: <span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="it_security_ip"  type="text" maxlength="20" class="form-control">
+						</div>
+					</div>
+					<div class="form-group" id="it_security_div_off_check" style="display: none;">
+						<label class="text-semibold control-label col-sm-3">Off CHECK: <span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+                            <select data-placeholder="Select your state" class="bootstrap-select" id="it_security_offCheck" data-width="100%">            
+                                <option value="1" selected>1 Days</option>            
+                                <option value="3" >3 Days</option>  
+								<option value="7" >7 Days</option>                                      
+                            </select>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Note:</label>
+						<div class="col-sm-9">
+                            <textarea id="it_security_textarea_note" rows="3" cols="5" class="form-control" style="font-size: 15px;font-weight: 500;"
+                            placeholder="Message"></textarea>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="it_security_btn_cancel" type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="it_security_btn_save" type="button" class="btn btn-primary">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Insert modal -->
+
+
+
+
+<!-- Global stylesheets -->
+<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+
+<!--script type="text/javascript" src="scripts/pages/form_search.js"></script-->
+<script type="text/javascript" src="gz_bts\sfc\it_config\it_security.js"></script>
+
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<!-- /theme JS files -->

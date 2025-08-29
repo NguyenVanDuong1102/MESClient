@@ -1,0 +1,558 @@
+<style>
+    .item {
+        width: 100px;
+        height: 50px;
+        position: absolute;
+        color: #ffffff;
+        font-size: 10px !important;
+        text-align: center;
+        border-radius: 8px;
+        background-color: #1C84C6;
+    }
+
+
+    .item h5 {
+        margin-top: 18px;
+        font-size: 12px;
+    }
+
+    .chart-design {
+        width: 1000px;
+        height: 400px;
+    }
+
+    .pre-scrollable {
+        max-height: 200px;
+    }
+
+    #S_RouteName {
+        margin-bottom: 10px;
+    }
+
+    /* Safari */
+    @-webkit-keyframes spin {
+        0% {
+            -webkit-transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+        }
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .ui-autocomplete {
+        display: block;
+        z-index: 99999;
+        max-height: 100px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        color: #555;
+        position: fixed;
+        list-style-type: none;
+        background-color: #ffffff;
+        /*left: 80px !important;*/
+        border: 1px solid rgba(0, 0, 0, .15);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+        border-radius: 4px;
+        /*opacity: 0.8;*/
+    }
+
+    .ui-autocomplete li {
+        margin: 0px;
+        cursor: pointer
+    }
+
+    .ui-autocomplete li:hover {
+        background: #5897fb;
+        color: white;
+    }
+
+    .ui-helper-hidden-accessible {
+        display: none;
+    }
+</style>
+
+<div class="loading"><div class="loader"></div></div>
+
+<div class="panel panel-flat">
+    <table class="table table-lg">
+        <tr class="border-double active">
+            <th style="font-size: 20px">
+                <i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span
+                    id="route_config_function_name">Route Config</span>
+            </th>
+            <th>
+                <a href="https://cloud-cns.myfiinet.com:8088/SOP/%e3%80%90all%e3%80%91sop-route-config/" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>
+            </th>	
+        </tr>
+        <tr class="active">
+			<td>
+                <div class="form-group">					
+					<a class="" href="#" data-toggle="modal" data-target="#route_config_import_excel_modal" title data-original-title="Import from Excel" data-placement="right" data-popup="tooltip-custom">
+						<i class="icon-import"></i>&nbsp;
+					</a> 									
+                </div>								              
+			</td>
+            <td style="width: 40%;">
+                <div class="input-group content-group">
+                    <div class="has-feedback has-feedback-left">
+                        <input type="text" id="route_config_input_route_id" class="form-control route-config-typeahead-basic input-xlg" placeholder="Search by Route ID" maxlength="30">
+                        <div class="form-control-feedback">
+                            <i class="icon-search4 text-muted text-size-base"></i>                            
+                        </div>                                                
+                    </div>
+
+                    <div class="input-group-btn">
+                        <button type="submit" id="route_config_btn_search" class="btn btn-primary btn-xlg">Load</button>
+                    </div>
+                </div>
+            </td>            
+		</tr>
+    </table>
+    <div class="form-group">
+        <form role="" class="form-horizontal">            
+            <button type="button" class="btn btn-primary" set-lan="html:AddStation" id="route_config_btn_add_station" data-toggle="modal" data-target="#route_config_new_station_modal" disabled>Add Station</button>
+            <button type="button" class="btn btn-primary" set-lan="html:AddRoute" data-toggle="modal" data-target="#route_config_add_route_modal">Add Route</button>
+            <button type="button" class="btn btn-primary" set-lan="html:save" id="route_config_btn_save" disabled>Save</button>
+            <button type="button" class="btn btn-primary" set-lan="html:CopyRoute" id="route_config_btn_copy_route" data-toggle="modal" data-target="#route_config_copy_route_modal" disabled>Copy Route</button>
+            <button type="button" class="btn btn-primary" data-toggle="modal" id="route_config_btn_delete_route" data-target="#route_config_delete_route_modal" disabled>Delete Route</button>
+            <!--<button type="button" class="btn btn-primary" set-lan="html:Confirm" id="Confirm" onclick="ConfirmRoute()">Confirm</button>-->
+        </form>
+    </div>
+    <div class="ibox-content panel panel-flat" style="display: none;" id="route_config_div_panel">
+        <div class="pre-scrollable ">
+            <div id="route_config_flow_panel" class="chart-design col-sm-12">
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12">
+        <div style="height: 20px;">
+        </div>
+    </div>
+</div>
+
+
+<div class="panel panel-table" style="display: none;">
+    <h3 set-lan="html:RouteInformation"><i class="icon-archive"></i>&nbsp;&nbsp;Route Information</h3>
+	<div id="route_config_div_table">
+		<table id="route_config_table_infor" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+		</table> 
+	</div>    
+</div>
+
+<div id="route_config_import_excel_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-body">
+			<form class="form-horizontal" id="route_config_form_load">
+				<div class="input-group">
+					<input id="route_config_input_excel" class="route-config-file-input bg-primary" type="file" data-main-class="input-group-s" data-show-caption="true" data-show-upload="false">						
+					<span class="input-group-btn">
+						<button class="btn bg-danger" type="button" id="route_config_btn_import">Import</button>
+					</span>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!--edit station modal  id has st2 suffixs-->
+<div class="modal fade" id="route_config_edit_station_modal" tabindex="1" role="dialog">
+    <div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-success">
+				<button type="button" class="close" data-dismiss="modal" onclick="">
+					&times;
+				</button>
+				<h5 class="modal-title">Edit station</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal form-validate-jquery" action="#">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Route ID: <span class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="route_config_route_id_st2" type="text" class="form-control" disabled/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Point: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="route_config_event_point_st2" type="text" class="form-control" required
+								placeholder="DISPENCE_GEL" maxlength="30" minlength="1"/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Seq No: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="route_config_event_seqno_st2" type="number" class="form-control" required
+								placeholder="10" max="99999" min="0" onkeypress="if(this.value.length==5) return false;"/>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Feature:</label>
+						<div class="col-sm-9">
+							<!-- <input id="event_feature_st2" type="text" class="form-control" placeholder="NORMAL" maxlength="20"/> -->
+							<select id="route_config_event_feature_st2" class="form-control select">
+                                <option value="NORMAL">NORMAL</option>
+                                <option value="JOBSTART">JOBSTART</option>
+                                <option value="JOBFINISH">JOBFINISH</option>
+                            </select>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Description:</label>
+						<div class="col-sm-9">
+							<input id="route_config_event_desc_st2" type="text" class="form-control" placeholder="OUTPUT" maxlength="100"/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">By pass route: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">							
+							<select id="route_config_by_pass_st2" class="select form-control">
+								<option value="0">0</option>
+								<option value="1">1</option>
+							</select>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">RR Event Point:</label>
+						<div class="col-sm-9">
+							<input id="route_config_rr_event_point_st2" type="text" class="form-control"
+								placeholder="AAA" maxlength="30"/>
+						</div>
+					</div>
+                    
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Not Check Finish: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<!-- <input id="route_config_not_check_finish_st2" type="text" class="form-control" required
+								placeholder="0" maxlength="1"/> -->
+							<select id="route_config_not_check_finish_st2" class="select form-control">
+								<option value="0">0</option>
+								<option value="1">1</option>
+							</select>
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Virtual Station:<span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">							
+                            <select id="route_config_virtual_station_st2" class="select form-control">
+                                <option value="N">N</option>
+                                <option value="Y">Y</option>
+                            </select>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal" onclick="">
+					Cancel
+				</button>
+				<button id="route_config_btn_edit_station" type="button" class="btn btn-primary" data-dismiss="modal">
+					Edit
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!--/edit station modal-->
+
+<!--copy station-->
+<!-- <div class="modal fade" id="CopyRouteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="CopyRouteModalLabel">New message</h4>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="recipient-name" class="control-label" set-lan="html:NowRouteName">NowRouteName:</label>
+                        <input type="text" readonly="readonly" class="form-control" id="NowRouteName">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipient-name" class="control-label" set-lan="html:NewRouteName">NewRouteName:</label>
+                        <input type="text" class="form-control" id="NewRouteName">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" set-lan="html:close">Close</button>
+                <button type="button" class="btn btn-primary" id="SaveCopyRoute" set-lan="html:ok">OK</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+<!--Add new station modal, id has st1 suffixs-->
+<div id="route_config_new_station_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal" onclick="">
+					&times;
+				</button>
+				<h5 class="modal-title">Add new station</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal form-validate-jquery" action="#">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Route ID: <span class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="route_config_route_id_st1" type="text" class="form-control" disabled/>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Point: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="route_config_event_point_st1" type="text" class="form-control" required
+								placeholder="DISPENCE_GEL" maxlength="30" minlength="1"/>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Seq No: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">
+							<input id="route_config_event_seqno_st1" type="number" class="form-control" required
+								placeholder="10" max="99999" min="1" pattern="/^-?\d+\.?\d*$/" onkeypress="if(this.value.length==5) return false;"/>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Feature:</label>
+						<div class="col-sm-9">							
+                            <select id="route_config_event_feature_st1" class="form-control select">
+                                <option value="NORMAL">NORMAL</option>
+                                <option value="JOBSTART">JOBSTART</option>
+                                <option value="JOBFINISH">JOBFINISH</option>
+                            </select>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Event Description:</label>
+						<div class="col-sm-9">
+							<input id="route_config_event_desc_st1" type="text" class="form-control" placeholder="OUTPUT" maxlength="100"/>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">RR Event Point:</label>
+						<div class="col-sm-9">
+							<input id="route_config_rr_event_point_st1" type="text" class="form-control"
+								placeholder="AAA" maxlength="30"/>
+						</div>
+					</div>
+                    
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Not Check Finish: <span
+								class="text-danger-600">*</span></label>
+						<div class="col-sm-9">							
+                            <select id="route_config_not_check_finish_st1" class="select form-control">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Virtual Station:<span
+                            class="text-danger-600">*</span></label>
+						<div class="col-sm-9">							
+                            <select id="route_config_virtual_station_st1" class="select form-control">
+                                <option value="N">N</option>
+                                <option value="Y">Y</option>
+                            </select>
+						</div>
+					</div>
+
+                    <!-- <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Next Station of Virtual Station:</label>
+						<div class="col-sm-9">
+                            <select class="form-control m-b Virtual-Station select-border-color border-warning" id="next_route_config_virtual_station_st1"></select>							
+						</div>
+					</div> -->
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal" onclick="">
+					Cancel
+				</button>
+				<button type="button" class="btn btn-primary" data-dismiss="modal" onclick="create_new_station_route_config()">
+					Add
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Add new station modal -->
+
+<!--Add new route modal, id has ro1 suffixs-->>
+<div id="route_config_add_route_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog modal-xs">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal" onclick="">
+					&times;
+				</button>
+				<h5 class="modal-title">Add new route</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal" action="#">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-4">Route ID: <span class="text-danger-600">*</span></label>
+						<div class="col-sm-8">
+							<input id="route_config_route_id_ro1" type="text" class="form-control" placeholder="Input new route id" maxlength="30"/>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button  type="button" class="btn btn-link" data-dismiss="modal">
+					Cancel
+				</button>
+				<button  type="button" class="btn btn-primary" data-dismiss="modal" onclick="add_route_config()">
+					Add
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Delete route modal -->
+<div id="route_config_delete_route_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Confirm delete route</h5>
+			</div>
+
+			<div class="modal-body">Are you sure you want to delete this route?</div>
+
+			<div class="modal-footer">
+				<button id="route_config_btn_confirm_delete" type="button" class="btn btn-danger" data-dismiss="modal">
+					Yes
+				</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">
+					Cancel
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Delete route modal -->
+
+<!--Copy route modal, id has ro2 suffixs-->
+<div id="route_config_copy_route_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content">
+			<div class="modal-header bg-primary">
+				<button type="button" class="close" data-dismiss="modal">
+					&times;
+				</button>
+				<h5 class="modal-title">Copy route</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal" action="#">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-4">Route ID:</label>
+						<div class="col-sm-8">
+							<input id="route_config_route_id_ro2" type="text" class="form-control" disabled/>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-4">New Route ID: <span class="text-danger-600">*</span></label>
+						<div class="col-sm-8">
+							<input id="route_config_new_route_id_ro2" type="text" class="form-control" placeholder="Input new route id" maxlength="30"/>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button  type="button" class="btn btn-link" data-dismiss="modal">
+					Cancel
+				</button>
+				<button id="route_config_btn_copy_ro" type="button" class="btn btn-primary" data-dismiss="modal">
+					Copy
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Global stylesheets -->
+<!-- <link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/plugins/bootstrapTable/bootstrap-table.min.css" rel="stylesheet" type="text/css">
+<link href="assets/css/plugins/sweetalert/sweetalert.css" rel="stylesheet" type="text/css"> -->
+
+<!-- <link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css"> -->
+<link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/font-awesome.css" rel="stylesheet" type="text/css">
+<link href="assets/css/jquery.contextMenu.min.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+
+<!-- Theme JS files -->
+<!-- <script type="text/javascript" src="scripts/jquery.jsPlumb-1.4.0-all.js"></script> -->
+<!-- <script type="text/javascript" src="scripts/jquery-ui.min.js"></script> -->
+<script type="text/javascript" src="scripts/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="scripts/bootstrap-paginator.js"></script>
+<!-- <script type="text/javascript" src="scripts/sweetalert.min.js"></script> -->
+<script type="text/javascript" src="scripts/bootstrap-suggest.js"></script>
+<!-- <script type="text/javascript" src="scripts/d3.min.js"></script> -->
+<!-- /theme JS files -->
+
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/autosize.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/formatter.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/typeahead/typeahead.bundle.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/typeahead/handlebars.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/passy.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/maxlength.min.js"></script>
+<!-- <script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script> -->
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+
+<script type="text/javascript" src="gz_bts/sfc/pe_config/route_config.js"></script>

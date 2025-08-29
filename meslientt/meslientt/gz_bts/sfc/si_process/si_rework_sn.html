@@ -1,0 +1,76 @@
+<div class="panel panel-flat">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th style="font-size: 20px">
+				<i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span id="rework_by_sn_function_name">Function name</span>
+			</th>
+            <th>
+                <a href="gz_bts/sfc/sop/si_rework_sn.pdf"
+                    target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP"
+                    data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+                </a>
+            </th>			
+		</tr>
+	</table>
+    <form class="form-horizontal" action="#">
+        <div class="panel panel-flat">            
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Serial No:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="rework_by_sn_input_sn" class="form-control text-uppercase" maxlength="30">
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">To Station:</label>
+                        <div class="col-lg-9">
+                            <select data-placeholder="Select your state" class="select form-control" id="rework_by_sn_select_station">
+                                <option selected></option>                                                                                  
+                            </select>
+                        </div>
+                    </div>                  
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Current Station:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="rework_by_sn_current_station" class="form-control" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Route ID:</label>
+                        <div class="col-lg-9">
+                            <input type="text" id="rework_by_sn_route_id" class="form-control" disabled>
+                        </div>
+                    </div>                  
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Message:</label>
+                        <div class="col-lg-9">
+                            <textarea id="rework_by_sn_textarea_message" rows="3" cols="5" class="form-control" placeholder="Message" disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <button type="button" id="rework_by_sn_btn_submit" class="btn btn-primary" disabled>Submit 
+                        <i class="icon-arrow-right14 position-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div id="rework_by_sn_div_table">
+        <table id="rework_by_sn_table" class="table datatable-basic pre-scrollable table-bordered table-striped table-hover">
+        </table> 
+    </div>	
+</div>
+
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/datatables.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="gz_bts/sfc/si_process/si_rework_sn.js"></script>

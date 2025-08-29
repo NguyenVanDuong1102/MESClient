@@ -1,0 +1,223 @@
+<div class="panel panel-flat">
+	<table class="table table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px">
+				<i class="icon-paragraph-justify3"
+					style="font-size: 19px;">
+				</i>&nbsp;&nbsp;&nbsp;
+				<span id="me_gel_usage_function_name">Function name</span>
+			</th>
+			<th>
+				<!-- <a href="" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a> -->
+			</th>
+		</tr>
+		<tr class="active">
+			<td colspan="6">
+				<div class="form-group">
+					<a href="#" data-toggle="modal" data-target="#me_gel_usage_insert_modal"
+						data-original-title="Insert new" data-placement="bottom"
+						data-popup="tooltip-custom"><i class="icon-add"></i> &nbsp;&nbsp;&nbsp;&nbsp;
+					</a>
+                    <!-- <a class="" href="#" data-toggle="modal" data-target="#gross_weight_import_excel_modal"
+                        data-original-title="Import from Excel file" data-placement="bottom" data-popup="tooltip-custom">
+                        <i class="icon-file-excel" id="gross_weight_icon_show"></i>
+                    </a>
+					<script>
+						$('[data-popup=tooltip-custom]').tooltip({
+							template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+						});
+					</script> -->
+				</div>
+			</td>
+			<td style="width: 40%;">
+				<div class="input-group content-group">
+					<div class="has-feedback has-feedback-left">
+						<input type="text" id="me_gel_usage_input_skuno" class="form-control input-xlg"
+							placeholder="Search by Skuno" maxlength="20">
+						<div class="form-control-feedback">
+							<i class="icon-search4 text-muted text-size-base"></i>
+						</div>
+					</div>
+
+					<div class="input-group-btn">
+						<button type="submit" id="me_gel_usage_btn_search"
+							class="btn btn-primary btn-xlg">Search</button>
+					</div>
+				</div>
+			</td>
+		</tr>
+	</table>
+	<div id="me_gel_usage_div_table">
+		<table id="me_gel_usage_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">		
+		</table>
+	</div>
+</div>
+
+<!-- Insert modal -->
+<div id="me_gel_usage_insert_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Add new</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Station:</label>
+						<div class="col-sm-9">
+                            <select data-placeholder="Select your state" class="bootstrap-select" id="me_gel_usage_station_i" data-width="100%"> 
+                                <option></option>            
+                                <option>DISPENSE_GEL</option>         
+                                <option>DISPENSE_GEL_1</option>       
+                                <option>DISPENSE_GEL_2</option>                                     
+                            </select>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Skuno:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_skuno_i" type="text"  maxlength="20" class="form-control" >
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Gel PN:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_gel_pn_i" type="text"  maxlength="20" class="form-control" >
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Gel Usage:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_gel_usage_i" type="number" min="0" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Tolerance percentage:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_tolerance_percentage_i" type="number" min="0" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="me_gel_usage_btn_cancel_insert" type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="me_gel_usage_btn_save_insert" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Insert modal -->
+
+<!-- Update modal -->
+<div id="me_gel_usage_update_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Edit gel usage</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Station:</label>
+                        <div class="col-sm-9">
+                            <select data-placeholder="Select your state" class="bootstrap-select" id="me_gel_usage_station" data-width="100%"> 
+                                <option></option>            
+                                <option>DISPENSE_GEL</option>         
+                                <option>DISPENSE_GEL_1</option>       
+                                <option>DISPENSE_GEL_2</option>                                     
+                            </select>
+                        </div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Skuno:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_skuno" type="text" maxlength="20" class="form-control" disabled>
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Gel PN:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_gel_pn" type="text" maxlength="20" class="form-control">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Gel usage:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_gel_usage" type="number" min="0" class="form-control">
+						</div>
+					</div>
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Tolerance percentage:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_tolerance_percentage" type="number" min="0" class="form-control">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Status:</label>
+						<div class="col-sm-9">
+							<input id="me_gel_usage_status" type="text" maxlength="1" class="form-control">
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="me_gel_usage_btn_save_update" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Update modal -->
+
+<!-- Delete modal -->
+<div id="me_gel_usage_delete_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Confirm delete config</h5>
+			</div>
+
+			<div class="modal-body">
+				Are you sure you want to delete this row?
+			</div>
+
+			<div class="modal-footer">
+				<button id="me_gel_usage_btn_confirm_delete" type="button" class="btn btn-primary" data-dismiss="modal">Yes</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Insert excel modal -->
+<!-- <div id="gross_weight_import_excel_modal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-body">
+            <form class="form-horizontal" id="gross_weight_form_load">
+                <div class="input-group">
+                    <input id="gross_weight_input_excel" class="file-input bg-primary" type="file"
+                        data-main-class="input-group-s" data-show-caption="true" data-show-upload="false">
+                    <span class="input-group-btn">
+                        <button class="btn bg-danger" type="button"
+                            id="gross_weight_btn_import_excel">Import</button>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> -->
+<!-- /Insert excel modal -->
+
+<script type="text/javascript" src="gz_bts/sfc/me_config/me_gel_usage.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>

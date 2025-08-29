@@ -1,0 +1,89 @@
+<div id="main-content"><div class="col-md">
+    <div class="panel panel-success">
+        <table class="table table-bordered table-striped table-lg">
+            <tbody>
+                <tr class="border-double active">
+                    <th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="iqc_mrb_waive_function_name">IQC MRB Waive</span></th>
+                </tr>
+                <tr class="border-double active">
+                    <td colspan="6">
+                        <button type="button" id="iqc_mrb_waive_btn_save" class="btn btn-primary">
+                            <i class="icon-checkbox-checked2" style="padding-right: 4px;"></i>
+                            Save
+                        </button>
+
+                        <form class="form-horizontal" action="#" style="margin-top: 40px;">
+                            <fieldset>
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">DOC_NO:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_mrb_waive_doc_no" type="text" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">CUST_KP_NO:</label>
+                                    <div class="col-lg-5">
+                                        <select id="iqc_mrb_waive_cust_kp_no" class="form-control">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">MFR_KP_NO:</label>
+                                    <div class="col-lg-5">
+                                        <select id="iqc_mrb_waive_mfr_kp_no" class="form-control">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">MFR_NAME:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_mrb_waive_mfr_name" type="text" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">MOVE_QTY:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_mrb_waive_move_qty" type="number" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">COUNT:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_mrb_waive_count" type="text" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">QTY:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_mrb_waive_qty" type="number" class="form-control">
+                                    </div>
+
+                                    <label class="control-label col-lg-1 text-bold">CUST_NAME:</label>
+                                    <div class="col-lg-5">
+                                        <select id="iqc_mrb_waive_cust_name" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-lg-1 text-bold">WAIVE_REASON:</label>
+                                    <div class="col-lg-5">
+                                        <input id="iqc_mrb_waive_reason" type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="iqc_mrb_waive_div_data_table" class="panel-body">
+            <table id="iqc_mrb_waive_data_table" class="table datatable-basic datatable-button-init-basic table-bordered table-striped">
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="gz_bts/allparts/iqc_config/iqc_mrb_waive.js"></script>

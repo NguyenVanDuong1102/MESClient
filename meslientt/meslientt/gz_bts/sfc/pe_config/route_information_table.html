@@ -1,0 +1,296 @@
+<div class="panel panel-flat">
+	<table class="table table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="route_information_table-function-name">Function name</span></th>
+			<th>
+                <a href="gz_bts/sfc/sop/route_information_table.pdf" target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP" data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;" ></i>		
+                </a>
+            </th>	
+		</tr>
+		<tr class="border-double active" >
+			<td colspan="6">
+				<a href="#" data-toggle="modal" data-target="#route_information_table_insert_modal" data-original-title="Insert new data" data-placement="bottom" data-popup="tooltip-custom">
+					<i class="icon-add"></i>&nbsp;&nbsp;&nbsp;&nbsp;
+				</a>
+				<a class="" href="#" data-toggle="modal" data-target="#route_information_table_import_excel_modal" data-original-title="Import from Excel file" data-placement="right" data-popup="tooltip-custom">
+					<i class="icon-file-excel" id="icon_show"></i>						
+				</a>
+			</td>
+			<td style="width: 40%;">
+				<div class="input-group">
+                    <div class="has-feedback has-feedback-left">
+                        <input type="text" id="route_information_table_input_routeid" class="form-control input-xlg" placeholder="Search by ROUTEID" maxlength="30">
+                        <div class="form-control-feedback">
+                            <i class="icon-search4 text-muted text-size-base"></i>
+                        </div>
+                    </div>
+                    <div class="input-group-btn">
+                        <button type="submit" id="route_information_table_btnSearch" class="btn btn-primary btn-xlg">Search</button>
+                    </div>
+                </div>
+			</td>
+			<script>
+				$('[data-popup=tooltip-custom]').tooltip({
+					template: '<div class="tooltip"><div class="bg-teal"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div></div>'
+				});
+			</script>
+		</tr>
+	</table>
+	<div id="route_information_table_div_table">
+		<table id="route_information_table_show_data" class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+			<!-- Content auto load from API response -->
+			
+			<!-- /Content auto load from API response -->
+		</table>
+	</div>
+</div>
+
+<!-- Insert modal -->
+<div id="route_information_table_insert_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Add new event</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<!-- init params -->
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ROUTEID:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_ROUTEID-i" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTPOINT:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTPOINT-i" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTSEQNO:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTSEQNO-i"  type="number" min="0" required="required" class="form-control" maxlength="5">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTFEATURE:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTFEATURE-i" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTDESC:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTDESC-i" type="text" class="form-control" maxlength="100">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">NEXTEVENTPOINT:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_NEXTEVENTPOINT-i" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+               
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">NOTCHECKFINISH:</label>
+						<div class="col-sm-9">
+							<select id="route_information_table_cbb-NOTCHECKFINISH-i"  class="form-control">
+								<option value="0">0</option>
+								<option value="1">1</option>								
+							</select>
+						</div>
+					</div>
+					
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">VIRTUALSTATION:</label>
+						<div class="col-sm-9">
+							<select id="route_information_table_cbb-VIRTUALSTATION-i"  class="form-control">
+								<option value="N">N</option>
+								<option value="Y">Y</option>								
+							</select>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">BYPASSROUTE:</label>
+						<div class="col-sm-9">
+							<select id="route_information_table_cbb-BYPASSROUTE-i"  class="form-control">
+								<option value="0">0</option>
+								<option value="1">1</option>								
+							</select>
+						</div>
+					</div>
+					
+					
+					
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="route_information_table_btnCancelInsert" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+				<button id="route_information_table_btnSaveInsert" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+					
+
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Insert modal -->
+
+<!-- Update modal -->
+<div id="route_information_table_update_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Edit Event</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<!-- init params -->
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">ROUTEID:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_ROUTEID-u" type="text" class="form-control" maxlength="30" disabled>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTPOINT:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTPOINT-u" type="text" class="form-control" maxlength="30" disabled>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTSEQNO:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTSEQNO-u"  type="number" min="0" required="required" class="form-control" maxlength="5">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTFEATURE:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTFEATURE-u" type="text" class="form-control" maxlength="20">
+						</div>
+					</div>
+					
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">EVENTDESC:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_EVENTDESC-u" type="text" class="form-control" maxlength="100">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">NEXTEVENTPOINT:</label>
+						<div class="col-sm-9">
+							<input id="route_information_table_NEXTEVENTPOINT-u" type="text" class="form-control" maxlength="30">
+						</div>
+					</div>
+               
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">NOTCHECKFINISH:</label>
+						<div class="col-sm-9">
+							<select id="route_information_table_cbb-NOTCHECKFINISH-u"  class="form-control">
+								<option value="0">0</option>
+								<option value="1">1</option>								
+							</select>
+						</div>
+					</div>
+					
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">VIRTUALSTATION:</label>
+						<div class="col-sm-9">
+							<select id="route_information_table_cbb-VIRTUALSTATION-u"  class="form-control">
+								<option value="N">N</option>
+								<option value="Y">Y</option>								
+							</select>
+						</div>
+					</div>
+
+                    <div class="form-group">
+						<label class="text-semibold control-label col-sm-3">BYPASSROUTE:</label>
+						<div class="col-sm-9">
+							<select id="route_information_table_cbb-BYPASSROUTE-u"  class="form-control">
+								<option value="0">0</option>
+								<option value="1">1</option>								
+							</select>
+						</div>
+					</div>
+
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button id="route_information_table_btnCancelUpdate" type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button id="route_information_table_btnSaveUpdate" type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Update modal -->
+
+<!-- Delete modal -->
+<div id="route_information_table_delete_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Confirm delete menu</h5>
+			</div>
+
+			<div class="modal-body">
+				Are you sure you want to delete this row?
+			</div>
+
+			<div class="modal-footer">
+				<button id="route_information_table_btnConfirmDelete" type="button" class="btn btn-primary" data-dismiss="modal">Yes</button>
+				<button id="route_information_table_btnCancelDelete" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Delete modal -->
+
+<!-- Import Excel modal -->
+<div id="route_information_table_import_excel_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-body">
+			<form class="form-horizontal" id="form_load">
+				<div class="input-group">
+					<input id="route_information_table_input_excel" class="file-input bg-primary" type="file" data-main-class="input-group-s" data-show-caption="true" data-show-upload="false">						
+					<span class="input-group-btn">
+						<button class="btn bg-danger" type="button" id="route_information_table_btn_import_excel">Import</button>
+					</span>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+<!-- Import Excel modal -->
+
+<!-- Global stylesheets -->
+<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+
+
+<!--script type="text/javascript" src="scripts/pages/form_search.js"></script-->
+<script type="text/javascript" src="gz_bts/sfc/pe_config/route_information_table.js"></script>
+

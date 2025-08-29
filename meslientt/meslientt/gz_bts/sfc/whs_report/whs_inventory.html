@@ -1,0 +1,86 @@
+<div class="panel panel-flat">
+    <table class="table table-lg">
+        <tr class="border-double active">
+            <th style="font-size: 20px">
+                <i class="icon-paragraph-justify3" style="font-size: 19px">&nbsp;&nbsp;&nbsp;<span
+                        id="whs_inventory_function_name">Function name</span>
+            </th>
+            <th>
+                <a href="gz_bts/sfc/sop/whs_inventory.html"
+                    target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP"
+                    data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+                </a>
+            </th>
+        </tr>
+    </table>
+    <form class="form-horizontal" action="#">
+        <div class="panel-body">
+            <div class="row ">
+                <div class="form-group col-lg-12">
+                    <div class="col-lg-1">
+                        <label class="col-lg-11 control-label" style="background-color: #e9ecef;">Inventory Date
+                            :</label>
+                    </div>
+
+                    <div class="col-lg-3">
+                        <input type="date" id="whs_inventory_input_date" value="" class="form-control ">
+                    </div>
+                    <div class="col-lg-4">
+                        <button id="whs_inventory_btn_history" class="btn btn-primary"
+                            style="background-color: #0dcaf0;">History</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <button id="whs_inventory_btn_loadwhs" class="btn btn-primary"
+                            style="background-color: #dc3545;">Load WHS
+                            Data</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <button id="whs_inventory_btn_loadsap" class="btn btn-primary"
+                            style="background-color: #dc3545;">Load SAP Data</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row ">
+                <div class="form-group col-lg-12">
+                    <div class="col-lg-4">
+                        <button id="whs_inventory_btn_datatracking" class="btn btn-primary">Data Tracking</button>
+                        <button id="whs_inventory_btn_reason" class="btn btn-primary">Reason</button>
+                        <button id="whs_inventory_btn_finish" class="btn btn-primary">Finish</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+    <div id="whs_inventory-div_table-data">
+        <table id="whs_inventory-show-data-data"    >
+
+            <!-- Content auto load from API response -->
+            <!-- /Content auto load from API response -->
+        </table>
+    </div>
+    <div id="whs_inventory-div_table-reason">
+        <table id="whs_inventory-show-data-reason"   >
+        </table>
+    </div>
+    <div id="whs_inventory-div_table-total">
+        <table id="whs_inventory-show-data-total">
+        </table>
+    </div>
+    <div id="whs_inventory-div_table-finish">
+        <table id="whs_inventory-show-data-finish">
+            
+        </table>
+    </div>
+
+    
+</div>
+
+
+
+<script type="text/javascript" src="gz_bts/sfc/whs_report/whs_inventory.js"></script>
+
+
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_select.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_bootstrap_select.js"></script>
+<!-- /theme JS files -->

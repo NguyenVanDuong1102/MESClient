@@ -1,0 +1,75 @@
+<div class="panel panel-flat">
+    <table class="table  table-striped table-hover table-lg">
+        <tr class="border-double active">
+            <th colspan="3" style="font-size: 20px"><i class="icon-paragraph-justify3"
+                    style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;<span id="rework-rap-function-name">Function
+                    name</span>
+                </th>
+                    <th>
+                        <a href="gz_bts/sfc/sop/si_rework_rap.pdf"
+                            target="_blank" style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP"
+                            data-placement="left" data-popup="tooltip-custom">
+                            <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+                        </a>
+                    </th>
+        </tr>
+        <tr class="border-double active">
+            
+            <td  colspan="3" style="width: 50%;">
+				<div class="input-group " style="width: 100%;" >
+                    <div class="has-feedback has-feedback-left">
+                        <label class="text-semibold control-label col-sm-1" style="font-size: 20px; padding-top: 7px;">SN:</label>
+                        <div class="col-sm-10">
+                        <input type="text" id="rework-rap-SN" class="form-control input-xlg" placeholder="Rework SN Fail RAP To LBTS" maxlength="15" >  
+                        </div>           
+                    </div>
+			</td>
+            <td style="width: 50%;">
+                <div class="input-group-btn">
+                    <button type="submit" id="rework-rap-btn_rework" class="btn btn-primary btn-xlg">Submit</button>
+                </div>
+            </td>
+           
+
+           
+        </tr>
+        <tr> 
+            <td   colspan="6" style="width: 100%;">
+            <div class="form-group" >            
+                    <div class="col-sm-9">
+                    <label style="font-size: 20px;" id="rework-rap-message"></label>
+                    </div>
+            </div>
+        </td></tr>
+
+    </table>
+    <div id="rework-rap-div_table">
+        <table id="rework-rap-show-data"
+            class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+
+
+            <!-- Content auto load from API response -->
+            <!-- /Content auto load from API response -->
+        </table>
+    </div>
+</div>
+
+<!-- Insert modal -->
+
+<!-- /Insert modal -->
+<!-- Update modal -->
+
+<!-- /Insert excel modal -->
+<!-- Global stylesheets -->
+<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+<script type="text/javascript" src="Assets/js/plugins/tables/datatables/extensions/xlsx.full.min.js"></script>
+
+<script type="text/javascript" src="Assets/js/plugins/uploaders/fileinput.min.js"></script>
+
+<!--script type="text/javascript" src="scripts/pages/form_search.js"></script-->
+<script type="text/javascript" src="gz_bts/sfc/si_process/si_rework_rap.js"></script>

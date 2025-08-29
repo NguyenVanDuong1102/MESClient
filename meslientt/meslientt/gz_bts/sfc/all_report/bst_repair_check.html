@@ -1,0 +1,70 @@
+<div class="panel panel-flat bst-repair-check" id="div_load">
+    <table class="table table-striped table-hover table-lg">
+        <tr class=" active">
+            <th colspan="6" style="font-size: 20px">
+                <i class="icon-paragraph-justify3" style="font-size: 19px;">
+                </i>&nbsp;&nbsp;&nbsp;
+                <span id="function_name" class="bst-repair-check">Function name</span>
+            </th>
+        </tr>
+    </table>
+
+    <table class="table table-striped table-hover table-borderless">
+        <tr>
+            <td>
+                <div class="form-group col-lg-3">
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="">SN</button>
+                        </span>
+                        <input type="text" class="form-control bst-repair-check" id="input_sn">
+                    </div>
+                </div>
+                <div class="form-group col-lg-3">
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="button">Date from</button>
+                        </span>
+                        <input type="text" id="input_date_from" class="form-control bst-repair-check" value="2024/04/06 01:00:00">
+                    </div>
+                </div> 
+                <div class="form-group col-lg-3">
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="button">Date to</button>
+                        </span>
+                        <input type="text" id="input_date_to" class="form-control bst-repair-check" value="2024/04/08 01:00:00">
+                    </div>
+                </div>   
+                <div class="form-group col-lg-3">
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="button">Status</button>
+                        </span>
+                        <select class="form-control bst-repair-check" id="sl_event_point">
+                            <option value="0" selected="true">Repaired</option>
+                            <option value="1" >Under Repair</option>
+                        </select>
+                    </div>
+                </div>   
+            </td>
+            <td>
+                <div class="form-group">
+                    <div class="input-group">
+                        <button class="btn btn-primary bst-repair-check" id="btn_search" type="button">Search</button>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div id="div_table" class="bst-repair-check">
+        <table id="data_table"
+            class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover bst-repair-check">            
+        </table>
+    </div>
+</div>
+
+
+<script type="text/javascript" src="gz_bts/sfc/all_report/bst_repair_check.js"></script>
+<script type="text/javascript" src="assets/js/plugins/pickers/daterangepicker.js"></script>

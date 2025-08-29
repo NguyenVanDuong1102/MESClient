@@ -1,0 +1,86 @@
+<div class="panel panel-flat" id="mainForm">
+    <table class="table table-striped table-hover table-lg">
+        <tr class="border-double active">
+            <th colspan="6" style="font-size: 20px">
+                <div style="display: flex; align-items: center;">
+                    <i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;
+                    <span id="function_name" style="white-space: nowrap;" class=" tracking-kit-to-line">Function name</span>
+                    <marquee style="WIDTH: 500px; margin-left: 100px;" scrolldelay="100">
+                        <img src="assets/images/gg.gif" width="30px" height="20px" />&nbsp;
+                        <font color="#ff0000" style="font-size: 15px;">Welcome to Cloud MES APS 3.0</font>
+                    </marquee>
+                </div>                
+            </th>
+        </tr>
+    </table>
+    <div class="row" style="padding-top: 20px;">       
+        <div class="form-group col-lg-3" style="padding-left: 30px;">
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button" id="skuno-button">SKUNO</button>
+                </span>
+                <input id="txtSKUNO" type="text" class="form-control tracking-kit-to-line typeahead-basic-for-skuno" placeholder="Example: 473095A.203" maxlength="30"
+                style="float: none;">
+            </div>
+        </div>        
+        <div class="form-group col-lg-3" style="padding-left: 30px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">WO</button>
+                </span>
+                <div>
+                    <input id="txtWO" type="text" class="form-control tracking-kit-to-line " placeholder="Example: 002583000092" maxlength="30">
+                </div>
+            </div>      
+        </div>   
+        <div class="form-group col-lg-2" style="font-size: 17px;padding-left: 20px;">                
+            <div class="input-group" style="padding-top: 4px;">
+                <label style="display: flex; align-items: center;">
+                    <input id="checkbox_Input" type="checkbox" class="styled tracking-kit-to-line" style="margin-right: 5px; transform: scale(1.5);">
+                    <span>Input</span>
+                </label>				
+            </div>
+        </div>             
+        <div class="form-group col-lg-2">
+            <button id="btnSearch" class="btn btn-primary d-block tracking-kit-to-line">Query</button>
+        </div>
+    </div>
+    <div class="row" >
+        <div class="form-group col-lg-3" style="padding-left: 30px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">DateFrom</button>
+                </span>
+                <div >
+                    <input id="txtDateFrom" type="text" class="form-control tracking-kit-to-line" >
+                </div>
+            </div>		
+        </div>
+        <div class="form-group col-lg-3" style="padding-left: 30px;">                
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">DateTo</button>
+                </span>
+                <div >
+                    <input id="txtDateTo" type="text" class="form-control tracking-kit-to-line" >
+                </div>
+            </div>		
+        </div>
+        <div class="form-group col-lg-2" style="font-size: 17px;padding-left: 20px;">                
+            <div class="input-group" style="padding-top: 4px;">
+                <label style="display: flex; align-items: center;">
+                    <input id="checkbox_Time" type="checkbox" class="styled tracking-kit-to-line" style="margin-right: 5px; transform: scale(1.5);">
+                    <span>Time</span>
+                </label>				
+            </div>
+        </div>            
+   </div>
+    <div id="div_table" class=" tracking-kit-to-line">
+        <table id="show_data" class="table table-bordered tracking-kit-to-line">
+            <!-- Content auto load from API response -->
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/typeahead/typeahead.bundle.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/iqc_report/tracking_kitting_to_line.js"></script>

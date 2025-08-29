@@ -1,0 +1,110 @@
+<div class="panel panel-flat" id="me_setup_sheet_div_manin">
+    <table class="table table-lg">
+        <tr class="border-double active">
+            <th style="font-size: 20px">
+                <i class="icon-paragraph-justify3" style="font-size: 19px"></i>&nbsp;&nbsp;&nbsp;<span
+                    id="me_setup_sheet_function_name"></span>
+            </th>
+            <th>
+                <a href="gz_bts/sfc/sop/si_rework_sn.pdf" target="_blank"
+                    style="position: absolute;left: 95%;top: 80px;" title data-original-title="SOP"
+                    data-placement="left" data-popup="tooltip-custom">
+                    <i class="icon-question4" style="color: black; font-size: x-large;"></i>
+                </a>
+            </th>
+        </tr>
+    </table>
+    <form class="form-horizontal" action="#">
+        <div class="panel panel-flat">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">LINE:</label>
+                        <div class="col-lg-9">
+                            <select data-placeholder="-----Select Line-----" class="select-search"
+                                id="me_setup_sheet_select_line">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Product:</label>
+                        <div class="col-lg-9">
+                            <select data-placeholder="-----Select Product-----" class="select-search"
+                                id="me_setup_sheet_product">
+                                <option selected></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="control-label col-lg-3">Machine:</label>
+                        <div class="col-lg-9">
+                            <select class="select" id="me_setup_sheet_select_machine" multiple="multiple"
+                                data-placeholder="-----Select Machine-----" data-width="100%">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Version:</label>
+                        <div class="col-lg-9">
+                            <select data-placeholder="-----Select Version-----" class="select form-control"
+                                id="me_setup_sheet_version">
+                                <option selected></option>
+                            </select>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="col-lg-3 control-label">Desc:</label>
+                        <div class="col-lg-9">
+                            <input id="me_setup_sheet_desc" type="text" class="form-control" placeholder="Message"   disabled>
+                        </div>
+                    </div>
+                    <div class="form-group col-lg-6" style="text-align: right;">
+                        <label class="col-lg-3 control-label"></label>
+                        <div class="col-lg-9">
+                            <form id="me_setup_sheet_uploadForm" enctype="multipart/form-data" class=" col-lg-6"
+                                style="text-align: right;">
+                                <input id="me_setup_sheet_fileInput" name="file"
+                                    class="btn btn-outline btn-primary file-outline bg-primary col-lg-6" type="file">
+                            </form>
+                            <button class="btn" id="btn_import" type="button"
+                                style="background-color: #26A69A; color: white;"
+                                onclick="me_setup_sheet_upload_submit()"><i class="icon-file-upload2"></i>
+                                Import</button>
+                            <button class="btn" id="btn_save" type="button"
+                                style="background-color: #26A69A; color: white;"
+                                onclick="me_setup_sheet_SaveClick()"><i class=" icon-checkmark4"></i>
+                                Save</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </form>
+    <div id="me_setup_sheet_div_table">
+        <table id="me-setup-sheet-show-data" >
+        </table>
+    </div>
+    <div id="me_setup_sheet_feeder_div_table">
+        <table id="me-setup-sheet-feeder-show-data"  >
+        </table>
+    </div>
+</div>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/datatables.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/buttons.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/notifications/sweet_alert.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/jszip/jszip.min.js"></script>
+<script type="text/javascript" src="assets/js/pages/datatables_extension_buttons_init.js"></script>
+<script type="text/javascript" src="assets/js/plugins/xlsx/xlsx.full.min.js"></script>
+<script type="text/javascript" src="gz_bts/allparts/me_config/me_setup_sheet.js"></script>
+<script type="text/javascript" src="assets/js/pages/form_select2.js"></script>

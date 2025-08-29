@@ -1,0 +1,291 @@
+<div class="panel panel-flat">
+	<table class="table table-bordered table-striped table-hover table-lg">
+		<tr class="border-double active">
+			<th colspan="6" style="font-size: 20px"><i class="icon-paragraph-justify3" style="font-size: 19px;"></i>&nbsp;&nbsp;&nbsp;Function name</th>
+		</tr>
+		<tr class="border-double active">
+			<td colspan="6">
+				<a href="#" data-toggle="modal" data-target="#options_modal"><i class="icon-add"></i></a>&nbsp;&nbsp;&nbsp;
+				<a href="#" data-toggle="modal" data-target="#options_modal"><i class="icon-search4"></i></a>
+			</td>
+		</tr>
+	</table>
+	<table class="table datatable-basic datatable-button-init-basic table-bordered table-striped table-hover">
+		<thead>
+			<tr>
+				<th>First Name</th>
+				<th>Last Name</th>
+				<th>Job Title</th>
+				<th>DOB</th>
+				<th>Status</th>
+				<th class="text-center">Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- Content auto load from API response -->
+			<tr>
+				<td>Marth</td>
+				<td><a href="#">Enright</a></td>
+				<td>Traffic Court Referee</td>
+				<td>22 Jun 1972</td>
+				<td><span class="label label-success">Active</span></td>
+				<td>
+					<ul class="icons-list" style="text-align: center;">
+						<li class="text-primary-600"><a href="#" data-toggle="modal" data-target="#edit_modal"><i class="icon-pencil7"></i></a></li>
+						<li class="text-danger-600"><a href="#" data-toggle="modal" data-target="#remove_modal"><i class="icon-trash"></i></a></li>
+						<!--li class="text-teal-600"><a href="#" data-toggle="modal" data-target="#options_modal"><i class="icon-cog7"></i></a></li-->
+					</ul>
+				</td>
+			</tr>
+			<tr>
+				<td>Jackelyn</td>
+				<td>Weible</td>
+				<td><a href="#">Airline Transport Pilot</a></td>
+				<td>3 Oct 1981</td>
+				<td><span class="label label-default">Inactive</span></td>
+				<td>
+					<ul class="icons-list" style="text-align: center;">
+						<li class="text-primary-600"><a href="#" data-toggle="modal" data-target="#options_modal"><i class="icon-pencil7"></i></a></li>
+						<li class="text-danger-600"><a href="#" data-toggle="modal" data-target="#remove_modal"><i class="icon-trash"></i></a></li>
+						<!--li class="text-teal-600"><a href="#" data-toggle="modal" data-target="#options_modal"><i class="icon-cog7"></i></a></li-->
+					</ul>
+				</td>
+			</tr>
+			<!-- /Content auto load from API response -->
+		</tbody>
+	</table>
+</div>
+<!-- Edit modal -->
+<div id="edit_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Edit table</h5>
+			</div>
+
+			<div class="modal-body">
+				<div class="table-responsive">
+					<table class="table">
+						<thead>
+							<tr>
+								<th>First Name</th>
+								<th>Last Name</th>
+								<th>Username</th>
+								<th class="col-xs-1">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><input type="text" class="form-control" value="Mark"></td>
+								<td><input type="text" class="form-control" value="Otto"></td>
+								<td><input type="text" class="form-control" value="@mdo"></td>
+								<td class="text-center">
+									<ul class="icons-list">
+										<li><a href="#"><i class="icon-plus22"></i></a></li>
+										<li><a href="#"><i class="icon-cross3"></i></a></li>
+									</ul>
+								</td>
+							</tr>
+							<tr>
+								<td><input type="text" class="form-control" value="Jacob"></td>
+								<td><input type="text" class="form-control" value="Thornton"></td>
+								<td><input type="text" class="form-control" value="@fat"></td>
+								<td class="text-center">
+									<ul class="icons-list">
+										<li><a href="#"><i class="icon-plus22"></i></a></li>
+										<li><a href="#"><i class="icon-cross3"></i></a></li>
+									</ul>
+								</td>
+							</tr>
+							<tr>
+								<td><input type="text" class="form-control" value="Larry"></td>
+								<td><input type="text" class="form-control" value="the Bird"></td>
+								<td><input type="text" class="form-control" value="@twitter"></td>
+								<td class="text-center">
+									<ul class="icons-list">
+										<li><a href="#"><i class="icon-plus22"></i></a></li>
+										<li><a href="#"><i class="icon-cross3"></i></a></li>
+									</ul>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal">Close</button>
+				<button type="button" class="btn btn-primary" data-dismiss="modal">Save changes</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /edit modal -->
+
+
+<!-- Remove modal -->
+<div id="remove_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Confirm action</h5>
+			</div>
+
+			<div class="modal-body">
+				You are about to remove this row. Are you sure?
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-primary" data-dismiss="modal">Yes, remove</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">No, thanks</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /remove modal -->
+
+
+<!-- Options modal -->
+<div id="options_modal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h5 class="modal-title">Row options</h5>
+			</div>
+
+			<div class="modal-body">
+				<form class="form-horizontal">
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Allow select:</label>
+						<div class="col-sm-9">
+							<select class="select">
+								<option value="single" selected="selected">Single</option>
+								<option value="multiple">Multiple</option>
+								<option value="disabled">Disabled</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Allow edit:</label>
+						<div class="col-sm-9">
+							<select class="select">
+								<option value="inline">Edit inline</option>
+								<option value="modal" selected="selected">Edit in modal</option>
+								<option value="popover">Edit in popover</option>
+								<option value="disabled">Disabled</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Add status:</label>
+						<div class="col-sm-9">
+							<select class="select">
+								<option value="completed" selected="selected">Completed</option>
+								<option value="progress">In progress</option>
+								<option value="assigned">Assigned</option>
+								<option value="created">Created</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Set priority:</label>
+						<div class="col-sm-9">
+							<select class="select-actions">
+								<option value="urgent" data-icon="radio-checked text-danger" selected="selected">Urgent</option>
+								<option value="high" data-icon="radio-checked text-primary">High</option>
+								<option value="normal" data-icon="radio-checked text-success">Normal</option>
+								<option value="low" data-icon="radio-checked text-info">Low</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3" for="enable-controls">Enable controls:</label>
+						<div class="col-sm-9">
+							<div class="checkbox switchery-sm">
+								<input type="checkbox" class="display-controls" id="enable-controls" checked="checked">
+							</div>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="text-semibold control-label col-sm-3">Controls:</label>
+						<div class="col-sm-9">
+							<select class="select-actions select-sm" id="available_controls" multiple="multiple">
+								<option value="edit" data-icon="pencil7" selected="selected">Edit</option>
+								<option value="remove" data-icon="trash" selected="selected">Remove</option>
+								<option value="options" data-icon="cog4" selected="selected">Options</option>
+								<option value="add" data-icon="plus22">Add</option>
+								<option value="add" data-icon="versions">Copy</option>
+								<option value="select" data-icon="check">Select</option>
+								<option value="mark" data-icon="file-download">Export</option>
+								<option value="mark" data-icon="file-upload">Import</option>
+								<option value="mark" data-icon="printer">Print</option>
+							</select>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary" data-dismiss="modal">Save settings</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /options modal -->
+
+<!-- Global stylesheets -->
+<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+<link href="assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="assets/css/core.css" rel="stylesheet" type="text/css">
+<link href="assets/css/components.css" rel="stylesheet" type="text/css">
+<link href="assets/css/colors.css" rel="stylesheet" type="text/css">
+<!-- /global stylesheets -->
+
+<script type="text/javascript" src="scripts/pages/form_search.js"></script>
+<script type="text/javascript" src="scripts/pages/system_management/function_manage.js"></script>
+
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/core/libraries/jquery_ui/interactions.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/styling/uniform.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/styling/switchery.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/selectboxit.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/bootstrap_multiselect.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/inputs/touchspin.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/uploaders/fileinput.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/editable/editable.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/extensions/contextmenu.js"></script>
+<script type="text/javascript" src="assets/js/plugins/visualization/sparkline.min.js"></script>
+<script type="text/javascript" src="assets/js/core/app.js"></script>
+<script type="text/javascript" src="assets/js/pages/table_elements.js"></script>
+<!-- /theme JS files -->
+
+<script type="text/javascript" src="assets/js/pages/datatables_basic.js"></script>
+
+<!-- Core JS files -->
+<script type="text/javascript" src="assets/js/core/libraries/jquery.min.js"></script>
+<script type="text/javascript" src="assets/js/core/libraries/bootstrap.min.js"></script>
+<!-- /core JS files -->
+
+<!-- Theme JS files -->
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/datatables.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/buttons.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/forms/selects/select2.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/notifications/sweet_alert.min.js"></script>
+<script type="text/javascript" src="assets/js/core/app.js"></script>
+<script type="text/javascript" src="assets/js/pages/datatables_extension_buttons_init.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/jszip/jszip.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/pdfmake/pdfmake.min.js"></script>
+<script type="text/javascript" src="assets/js/plugins/tables/datatables/extensions/pdfmake/vfs_fonts.min.js"></script>
+<script type="text/javascript" src="assets/js/core/app.js"></script>
+<script type="text/javascript" src="assets/js/pages/datatables_extension_buttons_html5.js"></script>
+<!-- /theme JS files -->
